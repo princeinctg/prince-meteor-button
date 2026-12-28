@@ -131,3 +131,7 @@ export declare function createSantaButton(
 export declare function createKingButton(
   options?: MeteorButtonOptions
 ): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createWaveButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;

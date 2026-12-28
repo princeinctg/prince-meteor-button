@@ -253,11 +253,14 @@ function createTomJerryButton(options) {
 function createSparkleButton(options) {
   return createMeteorButton(Object.assign({ icon: "sparkle" }, options || {}));
 }
+function createWaveButton(options) {
+  return createKingButton(options);
+}
 function createKingButton(options) {
   return createMeteorButton(Object.assign({ icon: "king", color: "#16a34a", colorTo: "#22c55e" }, options || {}));
 }
 function createSantaButton(options) {
   return createMeteorButton(Object.assign({ icon: "santa" }, options || {}));
 }
-module.exports = { createMeteorButton: createMeteorButton, createRocketButton: createRocketButton, createSatelliteButton: createSatelliteButton, createStarButton: createStarButton, createCarButton: createCarButton, createPlaneButton: createPlaneButton, createGunButton: createGunButton, createTrainButton: createTrainButton, createShipButton: createShipButton, createHeartButton: createHeartButton, createFireButton: createFireButton, createMoonButton: createMoonButton, createSunButton: createSunButton, createCrownButton: createCrownButton, createBallButton: createBallButton, createButterflyButton: createButterflyButton, createTomJerryButton: createTomJerryButton, createSparkleButton: createSparkleButton, createSantaButton: createSantaButton, createKingButton: createKingButton };
+module.exports = { createMeteorButton: createMeteorButton, createRocketButton: createRocketButton, createSatelliteButton: createSatelliteButton, createStarButton: createStarButton, createCarButton: createCarButton, createPlaneButton: createPlaneButton, createGunButton: createGunButton, createTrainButton: createTrainButton, createShipButton: createShipButton, createHeartButton: createHeartButton, createFireButton: createFireButton, createMoonButton: createMoonButton, createSunButton: createSunButton, createCrownButton: createCrownButton, createBallButton: createBallButton, createButterflyButton: createButterflyButton, createTomJerryButton: createTomJerryButton, createSparkleButton: createSparkleButton, createSantaButton: createSantaButton, createKingButton: createKingButton, createWaveButton: createWaveButton };
 module.exports.default = createMeteorButton;

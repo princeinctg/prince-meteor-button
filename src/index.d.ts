@@ -133,3 +133,6 @@ export declare const PrinceSanta: typeof SantaButton;
 
 export declare function KingButton(props: MeteorButtonProps): JSX.Element;
 export declare const PrinceKing: typeof KingButton;
+
+export declare const PrinceWave: typeof KingButton;
+export declare const WaveButton: typeof KingButton;

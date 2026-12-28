@@ -593,9 +593,11 @@ function SantaButton(props) {
 module.exports.SantaButton = SantaButton;
 module.exports.PrinceSanta = SantaButton;
 
-// PrinceKing: crown orbits, button color keeps changing around the radius
+// PrinceWave: radius light orbits, button color keeps changing around the radius
 function KingButton(props) {
   return MeteorButton(Object.assign({ icon: "king", color: "#16a34a", colorTo: "#22c55e" }, props || {}));
 }
 module.exports.KingButton = KingButton;
 module.exports.PrinceKing = KingButton;
+module.exports.PrinceWave = KingButton;
+module.exports.WaveButton = KingButton;

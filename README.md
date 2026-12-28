@@ -290,16 +290,16 @@ import { PrinceSanta } from "prince-meteor-button";
 ```
 
 
-### 20. PrinceKing 👑
+### 20. PrinceWave 🌊
 
 Radius light keeps changing color and the button wobbles like water 🌊 (no crown, no star). Developer can select any color (then it stays that color):
 
 ```jsx
-<PrinceKing color="#2563eb" colorTo="#7c3aed" textColor="#ffffff">Enroll Now</PrinceKing>
+<PrinceWave color="#2563eb" colorTo="#7c3aed" textColor="#ffffff">Enroll Now</PrinceWave>
 ```
 
 ```jsx
-import { PrinceKing } from "prince-meteor-button";
+import { PrinceWave } from "prince-meteor-button";
 
-<PrinceKing>Enroll Now</PrinceKing>
+<PrinceWave>Enroll Now</PrinceWave>
 ```
