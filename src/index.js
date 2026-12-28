@@ -560,15 +560,32 @@ function MeteorButton(props) {
             React.createElement("path", { d: "M -11 7 L 13 -2 L -9 -3 Z", fill: "#e5e7eb", stroke: "#374151", strokeWidth: 1 }),
             React.createElement("circle", { cx: -12, cy: 8, r: 4.5, fill: "none", stroke: "#dc2626", strokeWidth: 2.4 })),
           React.createElement("circle", { cx: -4, cy: 0, r: 2, fill: "#111827" })),
-    // PrinceDogWalk: man walks holding dog leash around radius
+    // PrinceDogWalk: man + dog walking, leash dog neck to man hand
     icon !== "dogwalk"
       ? null
       : React.createElement("g", null,
-          React.createElement("path", { d: path, fill: "none", stroke: "#92400e", strokeWidth: 2, strokeLinecap: "round", pathLength: 100, strokeDasharray: "7 93", style: { animation: "prince-meteor-trail " + speed + "s linear infinite" + (direction === "left" ? " reverse" : "") } }),
-          React.createElement("text", { fontSize: 21, textAnchor: "middle", dominantBaseline: "central" }, "\uD83D\uDEB6",
-            React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path })),
-          React.createElement("text", { fontSize: 20, textAnchor: "middle", dominantBaseline: "central" }, "\uD83D\uDC15",
-            React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.93 + "s", repeatCount: "indefinite", path: path }))),
+          React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path }),
+          React.createElement("line", { x1: 14, y1: -2, x2: -14, y2: -4, stroke: "#92400e", strokeWidth: 2 }),
+          React.createElement("circle", { cx: -14, cy: -4, r: 3, fill: "none", stroke: "#dc2626", strokeWidth: 2 }),
+          React.createElement("circle", { cx: 22, cy: -14, r: 5, fill: "#fbbf24" }),
+          React.createElement("line", { x1: 22, y1: -9, x2: 20, y2: 4, stroke: "#1d4ed8", strokeWidth: 4, strokeLinecap: "round" }),
+          React.createElement("line", { x1: 21, y1: -5, x2: 14, y2: -2, stroke: "#f59e0b", strokeWidth: 3, strokeLinecap: "round" }),
+          React.createElement("g", null,
+            React.createElement("animateTransform", { attributeName: "transform", type: "rotate", dur: "0.5s", repeatCount: "indefinite", values: "-22 20 4;22 20 4;-22 20 4" }),
+            React.createElement("line", { x1: 20, y1: 4, x2: 20, y2: 16, stroke: "#111827", strokeWidth: 3.4, strokeLinecap: "round" })),
+          React.createElement("g", null,
+            React.createElement("animateTransform", { attributeName: "transform", type: "rotate", dur: "0.5s", repeatCount: "indefinite", values: "22 20 4;-22 20 4;22 20 4" }),
+            React.createElement("line", { x1: 20, y1: 4, x2: 20, y2: 16, stroke: "#374151", strokeWidth: 3.4, strokeLinecap: "round" })),
+          React.createElement("ellipse", { cx: -22, cy: 2, rx: 13, ry: 7, fill: "#d97706" }),
+          React.createElement("circle", { cx: -11, cy: -4, r: 6, fill: "#f59e0b" }),
+          React.createElement("path", { d: "M -15 -9 L -12 -15 L -8 -9 Z", fill: "#92400e" }),
+          React.createElement("path", { d: "M -34 0 Q -42 -8 -38 -14", fill: "none", stroke: "#92400e", strokeWidth: 3, strokeLinecap: "round" }),
+          React.createElement("g", null,
+            React.createElement("animateTransform", { attributeName: "transform", type: "rotate", dur: "0.4s", repeatCount: "indefinite", values: "-24 -30 7;24 -30 7;-24 -30 7" }),
+            React.createElement("line", { x1: -30, y1: 7, x2: -30, y2: 16, stroke: "#92400e", strokeWidth: 3, strokeLinecap: "round" })),
+          React.createElement("g", null,
+            React.createElement("animateTransform", { attributeName: "transform", type: "rotate", dur: "0.4s", repeatCount: "indefinite", values: "24 -16 7;-24 -16 7;24 -16 7" }),
+            React.createElement("line", { x1: -16, y1: 7, x2: -16, y2: 16, stroke: "#92400e", strokeWidth: 3, strokeLinecap: "round" }))),
     // PrinceSparkle: smaller sparkles follow around the radius
     icon !== "sparkle"
       ? null
