@@ -545,8 +545,17 @@ function MeteorButton(props) {
     // PrinceTorn: scissors orbit torn button
     icon !== "torn"
       ? null
-      : React.createElement("text", { fontSize: 19, textAnchor: "middle", dominantBaseline: "central" }, "\u2702\uFE0F",
-          React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path, rotate: "auto" })),
+      : React.createElement("g", null,
+          React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path, rotate: "auto" }),
+          React.createElement("g", null,
+            React.createElement("animateTransform", { attributeName: "transform", type: "rotate", dur: "0.45s", repeatCount: "indefinite", values: "-16;4;-16" }),
+            React.createElement("path", { d: "M -11 -7 L 13 2 L -9 3 Z", fill: "#d1d5db", stroke: "#374151", strokeWidth: 1 }),
+            React.createElement("circle", { cx: -12, cy: -8, r: 4.5, fill: "none", stroke: "#dc2626", strokeWidth: 2.4 })),
+          React.createElement("g", null,
+            React.createElement("animateTransform", { attributeName: "transform", type: "rotate", dur: "0.45s", repeatCount: "indefinite", values: "16;-4;16" }),
+            React.createElement("path", { d: "M -11 7 L 13 -2 L -9 -3 Z", fill: "#e5e7eb", stroke: "#374151", strokeWidth: 1 }),
+            React.createElement("circle", { cx: -12, cy: 8, r: 4.5, fill: "none", stroke: "#dc2626", strokeWidth: 2.4 })),
+          React.createElement("circle", { cx: -4, cy: 0, r: 2, fill: "#111827" })),
     // PrinceSparkle: smaller sparkles follow around the radius
     icon !== "sparkle"
       ? null
