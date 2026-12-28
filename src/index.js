@@ -531,7 +531,7 @@ function MeteorButton(props) {
       : React.createElement("g", { stroke: "rgba(0,0,0,.35)", strokeWidth: 1.6, fill: "none" },
           React.createElement("path", { d: "M " + box.w * 0.18 + " " + box.h * 0.2 + " L " + box.w * 0.3 + " " + box.h * 0.45 + " L " + box.w * 0.24 + " " + box.h * 0.7 }),
           React.createElement("path", { d: "M " + box.w * 0.82 + " " + box.h * 0.25 + " L " + box.w * 0.72 + " " + box.h * 0.5 + " L " + box.w * 0.8 + " " + box.h * 0.78 }),
-          design === "static"
+          design === "plain" ? null : design === "static"
             ? React.createElement("text", { x: box.w - 30, y: box.h / 2, fontSize: 19, textAnchor: "middle", dominantBaseline: "central", stroke: "none" }, "\uD83E\uDEA8")
             : React.createElement("text", { fontSize: 19, textAnchor: "middle", dominantBaseline: "central", stroke: "none" }, "\uD83E\uDEA8",
                 React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path }))),
