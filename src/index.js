@@ -475,7 +475,7 @@ function MeteorButton(props) {
           React.createElement("rect", { x: 0, y: box.h * 0.72, width: box.w, height: box.h * 0.14, fill: "rgba(176,124,88,.75)" }),
           React.createElement("ellipse", { cx: box.w * 0.78, cy: box.h * 0.62, rx: 24, ry: 13, fill: "#ea580c" }),
           React.createElement("ellipse", { cx: box.w * 0.78, cy: box.h * 0.62, rx: 14, ry: 8, fill: "#c2410c" }),
-          React.createElement("path", { d: path, fill: "none", stroke: "#fdba74", strokeWidth: 3, strokeLinecap: "round", pathLength: 100, strokeDasharray: "14 86", style: { filter: "drop-shadow(0 0 6px #fb923c)", animation: "prince-meteor-trail " + speed + "s linear infinite" + (direction === "left" ? " reverse" : "") } }),
+          React.createElement("path", { d: path, fill: "none", stroke: "#fff7ed", strokeWidth: 4, strokeLinecap: "round", pathLength: 100, strokeDasharray: "14 86", style: { filter: "drop-shadow(0 0 6px #fb923c)", animation: "prince-meteor-trail " + speed + "s linear infinite" + (direction === "left" ? " reverse" : "") } }),
           React.createElement("text", { fontSize: 19, textAnchor: "middle", dominantBaseline: "central" }, "\uD83D\uDEF0\uFE0F",
             React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path }))),
     // PrinceSparkle: smaller sparkles follow around the radius
@@ -747,7 +747,7 @@ module.exports.PrinceEarth = EarthButton;
 
 // PrinceJupiter: Jupiter-color button
 function JupiterButton(props) {
-  return MeteorButton(Object.assign({ icon: "jupiter", color: "#e7c9a9", colorTo: "#b07c58", textColor: "#431407" }, props || {}));
+  return MeteorButton(Object.assign({ icon: "jupiter", color: "#e7c9a9", colorTo: "#b07c58", textColor: "#ffffff" }, props || {}));
 }
 module.exports.JupiterButton = JupiterButton;
 module.exports.PrinceJupiter = JupiterButton;
