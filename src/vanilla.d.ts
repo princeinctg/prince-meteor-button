@@ -12,8 +12,8 @@ export interface MeteorButtonOptions {
   size?: "sm" | "md" | "lg";
   speed?: number;
   radius?: number;
-  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king";
-  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king";
+  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown";
+  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown";
   carModel?: "sedan" | "sports" | "truck" | "bmw";
   textSize?: number;
   carColor?: string;
@@ -133,5 +133,9 @@ export declare function createKingButton(
 ): HTMLButtonElement | HTMLAnchorElement;
 
 export declare function createWaveButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createPrinceKingButton(
   options?: MeteorButtonOptions
 ): HTMLButtonElement | HTMLAnchorElement;

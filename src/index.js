@@ -294,7 +294,7 @@ function MeteorButton(props) {
                     dominantBaseline: "central",
                     style: { filter: "drop-shadow(0 0 6px " + meteorColor + ")" }
                   },
-                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "sparkle" ? "\u2728" : icon === "king" ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
+                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
                 )
               ),
           React.createElement("animateMotion", {
@@ -382,6 +382,16 @@ function MeteorButton(props) {
               React.createElement("text", { fontSize: 17, textAnchor: "middle", dominantBaseline: "central" }, "\uD83E\uDD8C")),
             React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.12 + "s", repeatCount: "indefinite", path: path }))
         ),
+    // PrinceKing: code-drawn crown (mukut) orbits, crownColor changeable
+    icon !== "kingcrown"
+      ? null
+      : React.createElement("g", null,
+          React.createElement("path", { d: "M -15 9 L -17 -7 L -6 1 L 0 -12 L 6 1 L 17 -7 L 15 9 Z", fill: crownColor, stroke: "rgba(0,0,0,.25)", strokeWidth: 1, strokeLinejoin: "round" }),
+          React.createElement("rect", { x: -15, y: 9, width: 30, height: 4.5, rx: 2, fill: crownColor, stroke: "rgba(0,0,0,.25)" }),
+          React.createElement("circle", { cx: 0, cy: 3, r: 2.6, fill: "#ef4444" }),
+          React.createElement("circle", { cx: -8, cy: 5, r: 2, fill: "#3b82f6" }),
+          React.createElement("circle", { cx: 8, cy: 5, r: 2, fill: "#22c55e" }),
+          React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path })),
     // PrinceSparkle: smaller sparkles follow around the radius
     icon !== "sparkle"
       ? null
@@ -598,6 +608,11 @@ function KingButton(props) {
   return MeteorButton(Object.assign({ icon: "king", color: "#16a34a", colorTo: "#22c55e" }, props || {}));
 }
 module.exports.KingButton = KingButton;
-module.exports.PrinceKing = KingButton;
 module.exports.PrinceWave = KingButton;
 module.exports.WaveButton = KingButton;
+
+// PrinceKing: crown (mukut) orbits the radius
+function CrownKingButton(props) {
+  return MeteorButton(Object.assign({ icon: "kingcrown", color: "#7c3aed", colorTo: "#db2777" }, props || {}));
+}
+module.exports.PrinceKing = CrownKingButton;

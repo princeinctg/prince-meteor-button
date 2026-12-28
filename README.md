@@ -303,3 +303,14 @@ import { PrinceWave } from "prince-meteor-button";
 
 <PrinceWave>Enroll Now</PrinceWave>
 ```
+
+
+### 21. PrinceKing 👑
+
+Crown (mukut) orbits the radius. Developer can change button color, size, direction and crown color:
+
+```jsx
+import { PrinceKing } from "prince-meteor-button";
+
+<PrinceKing crownColor="#f59e0b">Enroll Now</PrinceKing>
+```
