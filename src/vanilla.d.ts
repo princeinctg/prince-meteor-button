@@ -12,8 +12,8 @@ export interface MeteorButtonOptions {
   size?: "sm" | "md" | "lg";
   speed?: number;
   radius?: number;
-  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn";
-  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn";
+  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar";
+  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar";
   carModel?: "sedan" | "sports" | "truck" | "bmw";
   textSize?: number;
   carColor?: string;
@@ -153,5 +153,9 @@ export declare function createMoonlightButton(
 ): HTMLButtonElement | HTMLAnchorElement;
 
 export declare function createSaturnButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createMoonStarButton(
   options?: MeteorButtonOptions
 ): HTMLButtonElement | HTMLAnchorElement;

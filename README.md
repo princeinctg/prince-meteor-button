@@ -358,3 +358,14 @@ import { PrinceSaturn } from "prince-meteor-button";
 
 <PrinceSaturn>Enroll Now</PrinceSaturn>
 ```
+
+
+### 26. PrinceMoonStar 🌙⭐
+
+Moon + stars inside the button — they twinkle, they do not orbit:
+
+```jsx
+import { PrinceMoonStar } from "prince-meteor-button";
+
+<PrinceMoonStar>Enroll Now</PrinceMoonStar>
+```
