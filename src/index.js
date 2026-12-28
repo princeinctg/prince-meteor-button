@@ -526,7 +526,7 @@ function MeteorButton(props) {
           React.createElement("text", { fontSize: 20, textAnchor: "middle", dominantBaseline: "central" }, "\u2B50",
             React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path }))),
     // PrinceStone: stone cracks inside, rock orbits
-    icon !== "stone"
+    icon !== "stone" || design === "smooth"
       ? null
       : React.createElement("g", { stroke: "rgba(0,0,0,.65)", strokeWidth: 2.6, fill: "none" },
           React.createElement("path", { d: "M " + box.w * 0.18 + " " + box.h * 0.2 + " L " + box.w * 0.3 + " " + box.h * 0.45 + " L " + box.w * 0.24 + " " + box.h * 0.7 }),
@@ -608,7 +608,7 @@ function MeteorButton(props) {
     return function () { if (a) { a.pause(); a.src = ""; } };
   }, []);
 
-  var className = "prince-meteor-btn" + (icon === "stone" ? " prince-stone-btn" : icon === "king" ? (" prince-king-water" + (!props.color ? " prince-king-btn" : "")) : "") + (props.className ? " " + props.className : "");
+  var className = "prince-meteor-btn" + (icon === "stone" && design !== "smooth" ? " prince-stone-btn" : icon === "king" ? (" prince-king-water" + (!props.color ? " prince-king-btn" : "")) : "") + (props.className ? " " + props.className : "");
 
   if (props.href) {
     return React.createElement(

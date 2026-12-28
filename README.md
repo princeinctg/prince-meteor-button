@@ -420,3 +420,4 @@ import { PrinceStone } from "prince-meteor-button";
 
 Stone alternate: `<PrinceStone design="static" />` — stone does not orbit.
 Stone plain: `<PrinceStone design="plain" />` — no stone inside, only stone shape.
+Stone smooth: `<PrinceStone design="smooth" />` — broken removed, normal shape.
