@@ -177,6 +177,7 @@ function MeteorButton(props) {
   var wheelColor = props.wheelColor || "#111827";
   var carModel = props.carModel || "sedan"; // sedan | sports | truck | bmw
   var bulletColor = props.bulletColor || "#fbbf24";
+  var crownColor = props.crownColor || "#f59e0b";
   var direction = (props.direction === "left" || props.direction === "counterclockwise" || props.direction === "ccw" || props.direction === "reverse") ? "left" : "right"; // any button, any direction // developer: left or right
   var gunColor = props.gunColor || "#111827"; // gun modify: color
   var gunSize = props.gunSize || 1; // gun modify: size
@@ -291,7 +292,7 @@ function MeteorButton(props) {
                     dominantBaseline: "central",
                     style: { filter: "drop-shadow(0 0 6px " + meteorColor + ")" }
                   },
-                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "sparkle" ? "\u2728" : icon === "king" ? "\uD83D\uDC51" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
+                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "sparkle" ? "\u2728" : icon === "king" ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
                 )
               ),
           React.createElement("animateMotion", {
@@ -379,6 +380,16 @@ function MeteorButton(props) {
               React.createElement("text", { fontSize: 17, textAnchor: "middle", dominantBaseline: "central" }, "\uD83E\uDD8C")),
             React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.12 + "s", repeatCount: "indefinite", path: path }))
         ),
+    // PrinceKing: code-drawn crown, developer can change crownColor
+    icon !== "king"
+      ? null
+      : React.createElement("g", null,
+          React.createElement("path", { d: "M -15 9 L -17 -7 L -6 1 L 0 -12 L 6 1 L 17 -7 L 15 9 Z", fill: crownColor, stroke: "rgba(0,0,0,.25)", strokeWidth: 1, strokeLinejoin: "round" }),
+          React.createElement("rect", { x: -15, y: 9, width: 30, height: 4.5, rx: 2, fill: crownColor, stroke: "rgba(0,0,0,.25)" }),
+          React.createElement("circle", { cx: 0, cy: 3, r: 2.6, fill: "#ef4444" }),
+          React.createElement("circle", { cx: -8, cy: 5, r: 2, fill: "#3b82f6" }),
+          React.createElement("circle", { cx: 8, cy: 5, r: 2, fill: "#22c55e" }),
+          React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path })),
     // PrinceSparkle: smaller sparkles follow around the radius
     icon !== "sparkle"
       ? null
@@ -429,7 +440,7 @@ function MeteorButton(props) {
   Object.keys(props).forEach(function (k) {
     if (
       ["children", "text", "color", "colorTo", "textColor", "meteorColor",
-       "size", "speed", "radius", "icon", "model", "carModel", "textSize", "fontSize", "iconColor", "carColor", "carSize", "iconSize", "windowColor", "wheelColor", "bulletColor", "gunColor", "gunSize", "showTarget", "direction", "sound", "music", "musicUrl", "soundUrl", "autoMusic", "loopMusic", "className", "style"].indexOf(k) === -1
+       "size", "speed", "radius", "icon", "model", "carModel", "textSize", "fontSize", "iconColor", "carColor", "carSize", "iconSize", "windowColor", "wheelColor", "bulletColor", "gunColor", "gunSize", "showTarget", "direction", "sound", "music", "musicUrl", "soundUrl", "autoMusic", "loopMusic", "crownColor", "className", "style"].indexOf(k) === -1
     ) {
       rest[k] = props[k];
     }

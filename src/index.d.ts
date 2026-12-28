@@ -64,6 +64,8 @@ export interface MeteorButtonProps
   autoMusic?: boolean;
   /** Loop the custom music */
   loopMusic?: boolean;
+  /** PrinceKing crown (mukut) color */
+  crownColor?: string;
   href?: string;
   /** Your own classes — Tailwind CSS works */
   className?: string;

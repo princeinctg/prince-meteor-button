@@ -42,6 +42,8 @@ export interface MeteorButtonOptions {
   autoMusic?: boolean;
   /** Loop the custom music */
   loopMusic?: boolean;
+  /** PrinceKing crown (mukut) color */
+  crownColor?: string;
   href?: string;
   type?: string;
   disabled?: boolean;
