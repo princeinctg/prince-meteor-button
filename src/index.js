@@ -30,7 +30,7 @@ var CSS = [
   "@keyframes prince-king-color{to{filter:hue-rotate(360deg)}}",
   "@keyframes prince-king-water{0%,100%{border-radius:999px 999px 999px 999px;transform:translateY(0) scale(1,1)}25%{border-radius:60% 40% 55% 45%/100% 100% 100% 100%;transform:translateY(-2px) scale(1.02,.97)}50%{border-radius:45% 55% 40% 60%/100% 100% 100% 100%;transform:translateY(1px) scale(.98,1.03)}75%{border-radius:55% 45% 60% 40%/100% 100% 100% 100%;transform:translateY(-1px) scale(1.01,.98)}}",
   ".prince-king-water{animation:prince-king-water 3s ease-in-out infinite}",
-  ".prince-stone-btn{border-radius:42% 58% 38% 62%/58% 42% 64% 36% !important;box-shadow:inset -8px -10px 18px rgba(0,0,0,.45),inset 6px 8px 14px rgba(255,255,255,.35),0 14px 28px -12px rgba(0,0,0,.6) !important}",
+  ".prince-stone-btn{border-radius:42% 58% 38% 62%/58% 42% 64% 36% !important;clip-path:polygon(6% 22%,18% 6%,38% 12%,55% 2%,74% 10%,90% 4%,98% 28%,94% 52%,100% 74%,86% 92%,66% 84%,48% 98%,30% 88%,12% 96%,2% 72%,8% 48%,0% 34%);box-shadow:inset -8px -10px 18px rgba(0,0,0,.45),inset 6px 8px 14px rgba(255,255,255,.35),0 14px 28px -12px rgba(0,0,0,.6) !important}",
   ".prince-king-btn{animation:prince-king-color 4s linear infinite}",
   "@media (prefers-reduced-motion:reduce){.prince-meteor-btn__orbit *{animation:none!important}}"
 ].join("");
