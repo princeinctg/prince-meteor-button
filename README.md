@@ -288,3 +288,14 @@ import { PrinceSanta } from "prince-meteor-button";
 
 <PrinceSanta>Enroll Now</PrinceSanta>
 ```
+
+
+### 20. PrinceKing 👑
+
+Crown orbits the radius and the button color keeps changing:
+
+```jsx
+import { PrinceKing } from "prince-meteor-button";
+
+<PrinceKing>Enroll Now</PrinceKing>
+```

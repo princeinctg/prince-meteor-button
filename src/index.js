@@ -27,6 +27,8 @@ var CSS = [
   ".prince-meteor-btn:focus-visible{outline:3px solid rgba(168,85,247,.55);outline-offset:3px}",
   ".prince-meteor-btn__orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}",
   ".prince-meteor-btn__label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px}",
+  "@keyframes prince-king-color{to{filter:hue-rotate(360deg)}}",
+  ".prince-king-btn{animation:prince-king-color 4s linear infinite}",
   "@media (prefers-reduced-motion:reduce){.prince-meteor-btn__orbit *{animation:none!important}}"
 ].join("");
 
@@ -289,7 +291,7 @@ function MeteorButton(props) {
                     dominantBaseline: "central",
                     style: { filter: "drop-shadow(0 0 6px " + meteorColor + ")" }
                   },
-                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "sparkle" ? "\u2728" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
+                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "sparkle" ? "\u2728" : icon === "king" ? "\uD83D\uDC51" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
                 )
               ),
           React.createElement("animateMotion", {
@@ -450,7 +452,7 @@ function MeteorButton(props) {
     return function () { if (a) { a.pause(); a.src = ""; } };
   }, []);
 
-  var className = "prince-meteor-btn" + (props.className ? " " + props.className : "");
+  var className = "prince-meteor-btn" + (icon === "king" ? " prince-king-btn" : "") + (props.className ? " " + props.className : "");
 
   if (props.href) {
     return React.createElement(
@@ -587,3 +589,10 @@ function SantaButton(props) {
 }
 module.exports.SantaButton = SantaButton;
 module.exports.PrinceSanta = SantaButton;
+
+// PrinceKing: crown orbits, button color keeps changing around the radius
+function KingButton(props) {
+  return MeteorButton(Object.assign({ icon: "king", color: "#16a34a", colorTo: "#22c55e" }, props || {}));
+}
+module.exports.KingButton = KingButton;
+module.exports.PrinceKing = KingButton;
