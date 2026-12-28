@@ -12,8 +12,8 @@ export interface MeteorButtonOptions {
   size?: "sm" | "md" | "lg";
   speed?: number;
   radius?: number;
-  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets";
-  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets";
+  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino";
+  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino";
   carModel?: "sedan" | "sports" | "truck" | "bmw";
   textSize?: number;
   carColor?: string;
@@ -141,5 +141,9 @@ export declare function createPrinceKingButton(
 ): HTMLButtonElement | HTMLAnchorElement;
 
 export declare function createPlanetsButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createDinoButton(
   options?: MeteorButtonOptions
 ): HTMLButtonElement | HTMLAnchorElement;

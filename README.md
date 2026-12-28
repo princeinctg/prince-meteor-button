@@ -325,3 +325,14 @@ import { PrincePlanets } from "prince-meteor-button";
 
 <PrincePlanets>Enroll Now</PrincePlanets>
 ```
+
+
+### 23. PrinceDino 🦖🥚
+
+Dinosaur egg design inside the button, dinosaur + egg orbit the radius:
+
+```jsx
+import { PrinceDino } from "prince-meteor-button";
+
+<PrinceDino>Enroll Now</PrinceDino>
+```
