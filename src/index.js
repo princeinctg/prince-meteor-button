@@ -213,7 +213,7 @@ function MeteorButton(props) {
       "aria-hidden": "true"
     },
     // Faint full border (meteor only — rocket button shows only the rocket)
-    icon !== "meteor"
+    (icon !== "meteor" && icon !== "king")
       ? null
       : React.createElement("path", {
       d: path,
@@ -224,7 +224,7 @@ function MeteorButton(props) {
       vectorEffect: "non-scaling-stroke"
     }),
     // Glowing trail chasing the meteor (meteor only)
-    icon !== "meteor"
+    (icon !== "meteor" && icon !== "king")
       ? null
       : React.createElement("path", {
       d: path,
@@ -241,7 +241,7 @@ function MeteorButton(props) {
       }
     }),
     // Meteor head — or a rocket flying around the radius
-    icon !== "meteor"
+    (icon !== "meteor" && icon !== "king")
       ? React.createElement(
           "g",
           null,
@@ -382,16 +382,6 @@ function MeteorButton(props) {
               React.createElement("text", { fontSize: 17, textAnchor: "middle", dominantBaseline: "central" }, "\uD83E\uDD8C")),
             React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.12 + "s", repeatCount: "indefinite", path: path }))
         ),
-    // PrinceKing: code-drawn crown, developer can change crownColor
-    icon !== "king"
-      ? null
-      : React.createElement("g", null,
-          React.createElement("path", { d: "M -15 9 L -17 -7 L -6 1 L 0 -12 L 6 1 L 17 -7 L 15 9 Z", fill: crownColor, stroke: "rgba(0,0,0,.25)", strokeWidth: 1, strokeLinejoin: "round" }),
-          React.createElement("rect", { x: -15, y: 9, width: 30, height: 4.5, rx: 2, fill: crownColor, stroke: "rgba(0,0,0,.25)" }),
-          React.createElement("circle", { cx: 0, cy: 3, r: 2.6, fill: "#ef4444" }),
-          React.createElement("circle", { cx: -8, cy: 5, r: 2, fill: "#3b82f6" }),
-          React.createElement("circle", { cx: 8, cy: 5, r: 2, fill: "#22c55e" }),
-          React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path })),
     // PrinceSparkle: smaller sparkles follow around the radius
     icon !== "sparkle"
       ? null
