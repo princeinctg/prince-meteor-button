@@ -462,10 +462,9 @@ function MeteorButton(props) {
           React.createElement("ellipse", { cx: box.w * 0.66, cy: box.h * 0.62, rx: 30, ry: 14, fill: "rgba(34,197,94,.5)" }),
           React.createElement("ellipse", { cx: box.w * 0.52, cy: box.h * 0.3, rx: 18, ry: 9, fill: "rgba(74,222,128,.5)" }),
           React.createElement("ellipse", { cx: box.w * 0.82, cy: box.h * 0.34, rx: 14, ry: 8, fill: "rgba(34,197,94,.45)" }),
-          React.createElement("text", { fontSize: 21, textAnchor: "middle", dominantBaseline: "central" }, "\uD83C\uDF0D",
-            React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path })),
-          React.createElement("text", { fontSize: 15, textAnchor: "middle", dominantBaseline: "central" }, "\uD83C\uDF19",
-            React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.94 + "s", repeatCount: "indefinite", path: path }))),
+          React.createElement("path", { d: path, fill: "none", stroke: "#7dd3fc", strokeWidth: 3, strokeLinecap: "round", pathLength: 100, strokeDasharray: "14 86", style: { filter: "drop-shadow(0 0 6px #38bdf8)", animation: "prince-meteor-trail " + speed + "s linear infinite" + (direction === "left" ? " reverse" : "") } }),
+          React.createElement("text", { fontSize: 20, textAnchor: "middle", dominantBaseline: "central" }, "\uD83D\uDEF0\uFE0F",
+            React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path }))),
     // PrinceSparkle: smaller sparkles follow around the radius
     icon !== "sparkle"
       ? null
@@ -728,7 +727,7 @@ module.exports.PrinceMoonStar = MoonStarButton;
 
 // PrinceEarth: earth-like button
 function EarthButton(props) {
-  return MeteorButton(Object.assign({ icon: "earth", color: "#0284c7", colorTo: "#0369a1" }, props || {}));
+  return MeteorButton(Object.assign({ icon: "earth", color: "#0ea5e9", colorTo: "#075985" }, props || {}));
 }
 module.exports.EarthButton = EarthButton;
 module.exports.PrinceEarth = EarthButton;
