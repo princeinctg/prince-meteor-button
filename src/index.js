@@ -606,7 +606,7 @@ function MeteorButton(props) {
     return function () { if (a) { a.pause(); a.src = ""; } };
   }, []);
 
-  var className = "prince-meteor-btn" + (icon === "stone" ? " prince-stone-btn" : icon === "king" ? (" prince-king-water" + (!props.color ? " prince-king-btn" : "")) : "")) + (props.className ? " " + props.className : "");
+  var className = "prince-meteor-btn" + (icon === "stone" ? " prince-stone-btn" : icon === "king" ? (" prince-king-water" + (!props.color ? " prince-king-btn" : "")) : "") + (props.className ? " " + props.className : "");
 
   if (props.href) {
     return React.createElement(

@@ -115,7 +115,7 @@ function createMeteorButton(options) {
   else btn.type = options.type || "button";
   if (options.disabled) btn.disabled = true;
   btn.setAttribute("data-developer", "Prince \u2014 Bangladesh");
-  btn.className = "prince-meteor-btn" + (icon === "stone" ? " prince-stone-btn" : icon === "king" ? (" prince-king-water" + (!options.color ? " prince-king-btn" : "")) : "")) + (options.className ? " " + options.className : "");
+  btn.className = "prince-meteor-btn" + (icon === "stone" ? " prince-stone-btn" : icon === "king" ? (" prince-king-water" + (!options.color ? " prince-king-btn" : "")) : "") + (options.className ? " " + options.className : "");
   btn.style.padding = size.padding;
   btn.style.fontSize = (options.textSize || options.fontSize || parseInt(size.fontSize, 10)) + "px";
   btn.style.color = textColor;
