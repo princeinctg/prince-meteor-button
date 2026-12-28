@@ -1,0 +1,589 @@
+"use client";
+/**
+ * prince-meteor-button
+ * Developer: Prince — Bangladesh (npm: prince-on-github)
+ * Made in Bangladesh
+ */
+"use strict";
+
+/**
+ * prince-meteor-button
+ * A glowing meteor orbits the border of the button.
+ * Works with React, Next.js and Tailwind CSS (pass className).
+ * No CSS file needed — styles are built in.
+ */
+
+var React = require("react");
+
+var STYLE_ID = "prince-meteor-button-style";
+
+var CSS = [
+  "@keyframes prince-meteor-trail{to{stroke-dashoffset:-100}}",
+  "@keyframes prince-meteor-pulse{0%,100%{opacity:1}50%{opacity:.55}}",
+  ".prince-meteor-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:700;line-height:1;text-decoration:none;transition:transform .15s ease,filter .15s ease;isolation:isolate}",
+  ".prince-meteor-btn:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}",
+  ".prince-meteor-btn:active:not(:disabled){transform:translateY(0) scale(.98)}",
+  ".prince-meteor-btn:disabled{opacity:.55;cursor:not-allowed}",
+  ".prince-meteor-btn:focus-visible{outline:3px solid rgba(168,85,247,.55);outline-offset:3px}",
+  ".prince-meteor-btn__orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}",
+  ".prince-meteor-btn__label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px}",
+  "@media (prefers-reduced-motion:reduce){.prince-meteor-btn__orbit *{animation:none!important}}"
+].join("");
+
+function ensureStyle() {
+  if (typeof document === "undefined") return;
+  if (document.getElementById(STYLE_ID)) return;
+  var el = document.createElement("style");
+  el.id = STYLE_ID;
+  el.textContent = CSS;
+  document.head.appendChild(el);
+}
+
+
+// PrinceSanta jingle-bell sound (no audio file needed, WebAudio)
+function playJingle() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = playJingle.ctx || (playJingle.ctx = new AC());
+    if (ctx.state === "suspended") ctx.resume();
+    var notes = [659,659,659, 659,659,659, 659,784,523,587,659, 698,698,698,698,659,659,659,659,587,587,659,587,784];
+    var t = ctx.currentTime + 0.02;
+    notes.forEach(function (f, i) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.25);
+      t += (i === 2 || i === 5 || i === 10) ? 0.34 : 0.17;
+    });
+  } catch (e) {}
+}
+
+
+function playMusicUrl(url, loop) {
+  try {
+    var a = new Audio(url);
+    a.loop = !!loop;
+    var pr = a.play();
+    if (pr && pr.catch) pr.catch(function () {});
+    return a;
+  } catch (e) { return null; }
+}
+
+var SIZES = {
+  sm: { padding: "10px 22px", fontSize: 14 },
+  md: { padding: "14px 34px", fontSize: 16 },
+  lg: { padding: "18px 46px", fontSize: 19 }
+};
+
+/**
+ * MeteorButton
+ *
+ * Props:
+ *  children / text   Button label. Default: "Enroll Now"
+ *  color             Background gradient start color. Default "#7c3aed"
+ *  colorTo           Background gradient end color.   Default "#db2777"
+ *  textColor         Label color.                     Default "#ffffff"
+ *  meteorColor       Meteor + trail color.            Default "#fde68a"
+ *  size              "sm" | "md" | "lg".              Default "md"
+ *  speed             Seconds per orbit.               Default 3
+ *  radius            Border radius in px.             Default 999 (pill)
+ *  href              If set, renders an <a> instead of <button>
+ *  className         Your own classes (Tailwind works)
+ *  style             Extra inline styles
+ *  ...rest           onClick, type, disabled, aria-label, etc.
+ */
+function orbitPath(w, h, radius, inset, direction) {
+  // Exact rounded-rectangle path for the button's real size, so the meteor
+  // follows the radius smoothly on both sides with no stretching/wobble.
+  inset = inset == null ? 1.5 : inset;
+  var r = Math.max(2, Math.min(radius, h / 2 - inset, w / 2 - inset));
+  var x0 = inset, y0 = inset, x1 = w - inset, y1 = h - inset;
+  if (direction === "left") {
+    // Counter-clockwise: developer chose left direction
+    return (
+      "M " + (x1 - r) + " " + y0 +
+      " H " + (x0 + r) +
+      " A " + r + " " + r + " 0 0 0 " + x0 + " " + (y0 + r) +
+      " V " + (y1 - r) +
+      " A " + r + " " + r + " 0 0 0 " + (x0 + r) + " " + y1 +
+      " H " + (x1 - r) +
+      " A " + r + " " + r + " 0 0 0 " + x1 + " " + (y1 - r) +
+      " V " + (y0 + r) +
+      " A " + r + " " + r + " 0 0 0 " + (x1 - r) + " " + y0 + " Z"
+    );
+  }
+  return (
+    "M " + (x0 + r) + " " + y0 +
+    " H " + (x1 - r) +
+    " A " + r + " " + r + " 0 0 1 " + x1 + " " + (y0 + r) +
+    " V " + (y1 - r) +
+    " A " + r + " " + r + " 0 0 1 " + (x1 - r) + " " + y1 +
+    " H " + (x0 + r) +
+    " A " + r + " " + r + " 0 0 1 " + x0 + " " + (y1 - r) +
+    " V " + (y0 + r) +
+    " A " + r + " " + r + " 0 0 1 " + (x0 + r) + " " + y0 + " Z"
+  );
+}
+
+function MeteorButton(props) {
+  props = props || {};
+  ensureStyle();
+
+  var btnRef = React.useRef(null);
+  var sizeState = React.useState({ w: 200, h: 48 });
+  var box = sizeState[0];
+  var setBox = sizeState[1];
+  React.useEffect(function () {
+    var el = btnRef.current;
+    if (!el) return;
+    function measure() {
+      var r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        setBox(function (prev) {
+          return Math.abs(prev.w - r.width) < 0.5 && Math.abs(prev.h - r.height) < 0.5
+            ? prev
+            : { w: r.width, h: r.height };
+        });
+      }
+    }
+    measure();
+    if (typeof ResizeObserver !== "undefined") {
+      var ro = new ResizeObserver(measure);
+      ro.observe(el);
+      return function () { ro.disconnect(); };
+    }
+    window.addEventListener("resize", measure);
+    return function () { window.removeEventListener("resize", measure); };
+  }, []);
+
+  var size = SIZES[props.size] || SIZES.md;
+  var color = props.color || "#7c3aed";
+  var colorTo = props.colorTo || "#db2777";
+  var textColor = props.textColor || "#ffffff";
+  var meteorColor = props.meteorColor || "#fde68a";
+  var speed = props.speed || 3;
+  var radius = props.radius == null ? 999 : props.radius;
+  var label = props.children != null ? props.children : (props.text || "Enroll Now");
+  var icon = props.model || props.icon || "meteor"; // model change: meteor|rocket|satellite|star|car|plane
+  var iconColor = props.carColor || props.iconColor || "#ef4444"; // car color, developer's choice
+  var carSize = props.carSize || props.iconSize || 1; // 0.7 small, 1 normal, 1.4 big
+  var windowColor = props.windowColor || "#bae6fd";
+  var wheelColor = props.wheelColor || "#111827";
+  var carModel = props.carModel || "sedan"; // sedan | sports | truck | bmw
+  var bulletColor = props.bulletColor || "#fbbf24";
+  var direction = (props.direction === "left" || props.direction === "counterclockwise" || props.direction === "ccw" || props.direction === "reverse") ? "left" : "right"; // any button, any direction // developer: left or right
+  var gunColor = props.gunColor || "#111827"; // gun modify: color
+  var gunSize = props.gunSize || 1; // gun modify: size
+  var showTarget = props.showTarget === true; // target OFF by default (King dislikes it)
+  var CAR_MODELS = {'sedan': ['M -14 3 L -13 -1 Q -12.5 -3.5 -9 -4 L -5 -8.5 Q -4 -10.5 -1 -10.5 L 4 -10.5 Q 6.5 -10.5 8.5 -7.5 L 11 -4 L 13.5 -3 Q 15 -2.5 15 0 L 15 3 Q 15 4.5 13.5 4.5 L 11.5 4.5 A 3.6 3.6 0 0 0 4.5 4.5 L -4.5 4.5 A 3.6 3.6 0 0 0 -11.5 4.5 L -13 4.5 Q -14.5 4.5 -14 3 Z', 'M -3.5 -9 L -0.5 -9 L -0.5 -4.5 L -6 -4.5 Z M 1 -9 L 3.8 -9 Q 5.5 -9 7 -6.5 L 8.5 -4.5 L 1 -4.5 Z'], 'sports': ['M -15 3 L -14.5 0 Q -14 -2 -9 -2.8 L -3 -6.8 Q -1.5 -8 2 -7.8 L 7 -6.5 Q 12 -4.5 14.5 -2 Q 15.8 -1 15.8 1.2 L 15.8 3 Q 15.8 4.5 14.3 4.5 L 12 4.5 A 3.6 3.6 0 0 0 5 4.5 L -4 4.5 A 3.6 3.6 0 0 0 -11 4.5 L -13.5 4.5 Q -15 4.5 -15 3 Z', 'M -1 -6.8 L 2.5 -6.6 Q 6 -5.8 9 -3.8 L 1 -3.6 Z M -5.5 -3.6 L -2 -6.6 L -2.5 -3.6 Z'], 'truck': ['M -15 4 L -15 -9 Q -15 -10.5 -13.5 -10.5 L 0 -10.5 Q 1.5 -10.5 1.5 -9 L 1.5 -2.5 L 5 -2.5 L 8 -7.5 Q 9 -9 11 -9 L 13 -9 Q 15 -9 15 -6.5 L 15 4 Q 15 5 13.8 5 L 12 5 A 3.6 3.6 0 0 0 5 5 L -5 5 A 3.6 3.6 0 0 0 -12 5 L -13.8 5 Q -15 5 -15 4 Z', 'M 6.5 -3.8 L 9 -7.8 L 13.5 -7.8 L 13.5 -3.8 Z']};
+  CAR_MODELS.bmw = ['M -16 3 L -15.5 -0.5 Q -15 -3 -10 -3.8 L -5 -8 Q -3.5 -9.8 0 -9.8 L 4.5 -9.8 Q 7 -9.8 9.5 -6.8 L 12 -4.2 L 15.5 -3.2 Q 17 -2.6 17 0 L 17 3 Q 17 4.6 15.4 4.6 L 13.2 4.6 A 3.7 3.7 0 0 0 5.8 4.6 L -5.8 4.6 A 3.7 3.7 0 0 0 -13.2 4.6 L -14.6 4.6 Q -16.2 4.6 -16 3 Z', 'M -3.8 -8.8 L -0.4 -8.8 L -0.4 -4.6 L -6.4 -4.6 Z M 0.8 -8.8 L 4.2 -8.8 Q 6.2 -8.8 8.2 -6.2 L 9.8 -4.6 L 0.8 -4.6 Z', 'M 14.2 -2.2 L 16.4 -1.8 L 16.4 1.6 L 14.6 1.8 Q 13.8 0 14.2 -2.2 Z M 11.8 -3.4 L 14 -2.9 L 13.6 -1.4 L 11.6 -2 Z'];
+  var carShape = CAR_MODELS[carModel] || CAR_MODELS.sedan; // "meteor" | "rocket" | "satellite" | "star" | "car" | "plane"
+
+  var style = Object.assign(
+    {
+      padding: size.padding,
+      fontSize: props.textSize || props.fontSize || size.fontSize,
+      color: textColor,
+      borderRadius: radius,
+      background: "linear-gradient(135deg," + color + "," + colorTo + ")",
+      boxShadow: "0 10px 30px -8px " + color
+    },
+    props.style || {}
+  );
+
+  // Everything runs exactly on top of the radius border (inset 0),
+  // including the meteor (ulka pindo) and its trail.
+  var path = orbitPath(box.w, box.h, radius, 0, direction);
+
+  var orbit = React.createElement(
+    "svg",
+    {
+      key: "orbit",
+      className: "prince-meteor-btn__orbit",
+      viewBox: "0 0 " + box.w + " " + box.h,
+      "aria-hidden": "true"
+    },
+    // Faint full border (meteor only — rocket button shows only the rocket)
+    icon !== "meteor"
+      ? null
+      : React.createElement("path", {
+      d: path,
+      fill: "none",
+      stroke: meteorColor,
+      strokeOpacity: 0.35,
+      strokeWidth: 2,
+      vectorEffect: "non-scaling-stroke"
+    }),
+    // Glowing trail chasing the meteor (meteor only)
+    icon !== "meteor"
+      ? null
+      : React.createElement("path", {
+      d: path,
+      fill: "none",
+      stroke: meteorColor,
+      strokeWidth: 3,
+      strokeLinecap: "round",
+      pathLength: 100,
+      strokeDasharray: "14 86",
+      vectorEffect: "non-scaling-stroke",
+      style: {
+        filter: "drop-shadow(0 0 5px " + meteorColor + ")",
+        animation: "prince-meteor-trail " + speed + "s linear infinite" + (direction === "left" ? " reverse" : "")
+      }
+    }),
+    // Meteor head — or a rocket flying around the radius
+    icon !== "meteor"
+      ? React.createElement(
+          "g",
+          null,
+          // The rocket emoji points diagonally up-right; rotate it 45deg so
+          // its nose faces the direction of travel instead of moving crooked.
+          icon === "car"
+            ? React.createElement(
+                "g",
+                { transform: "scale(" + carSize + ")", style: { filter: "drop-shadow(0 2px 3px rgba(0,0,0,.35))" } },
+                // Car body — fill is the developer-chosen carColor
+                React.createElement("path", {
+                  d: carShape[0],
+                  fill: iconColor
+                }),
+                // Windows
+                React.createElement("path", {
+                  d: carShape[1],
+                  fill: windowColor
+                }),
+                carShape[2]
+                  ? React.createElement("path", { d: carShape[2], fill: "#111827" })
+                  : null,
+                // Wheels
+                React.createElement("circle", { cx: -8, cy: 4.5, r: 3.2, fill: wheelColor }),
+                React.createElement("circle", { cx: 8, cy: 4.5, r: 3.2, fill: wheelColor }),
+                React.createElement("circle", { cx: -8, cy: 4.5, r: 1.3, fill: "#e5e7eb" }),
+                React.createElement("circle", { cx: 8, cy: 4.5, r: 1.3, fill: "#e5e7eb" })
+              )
+            : icon === "gun"
+            ? React.createElement(
+                "g",
+                { transform: "scale(" + gunSize + ")", style: { filter: "drop-shadow(0 2px 3px rgba(0,0,0,.4))" } },
+                React.createElement("path", { d: "M -13 -6 H 12 Q 15 -6 15 -3.5 L 15 -2 Q 15 0 12.5 0 H -1 L 1 8.5 Q 1.4 10.6 -0.8 11 L -4.5 11.4 Q -6.6 11.6 -7.2 9.5 L -9 0 H -13 Q -14.5 0 -14.5 -2 L -14.5 -4 Q -14.5 -6 -13 -6 Z", fill: gunColor }),
+                React.createElement("path", { d: "M -12 -4.2 H 13 M -6 2 L -4.8 9 M 3 0.8 Q 5 3 3.4 5.4", fill: "none", stroke: "rgba(255,255,255,.55)", strokeWidth: 1.2, strokeLinecap: "round" }),
+                React.createElement(
+                  "text",
+                  { x: 19, y: -3, fontSize: 13, textAnchor: "middle", dominantBaseline: "central" },
+                  "\uD83D\uDCA5",
+                  React.createElement("animate", { attributeName: "opacity", dur: "0.9s", repeatCount: "indefinite", values: "1;0.15;1" })
+                )
+              )
+            : React.createElement(
+                "g",
+                { transform: icon === "rocket" || icon === "plane" ? "rotate(45)" : undefined },
+                React.createElement(
+                  "text",
+                  {
+                    fontSize: 17,
+                    textAnchor: "middle",
+                    dominantBaseline: "central",
+                    style: { filter: "drop-shadow(0 0 6px " + meteorColor + ")" }
+                  },
+                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "sparkle" ? "\u2728" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
+                )
+              ),
+          React.createElement("animateMotion", {
+            dur: speed + "s",
+            repeatCount: "indefinite",
+            rotate: icon === "rocket" || icon === "car" || icon === "plane" || icon === "gun" || icon === "train" ? "auto" : 0,
+            path: path
+          })
+        )
+      : React.createElement(
+          "circle",
+          {
+            r: 4,
+            fill: "#ffffff",
+            style: {
+              filter:
+                "drop-shadow(0 0 6px " + meteorColor + ") drop-shadow(0 0 12px " + meteorColor + ")",
+              animation: "prince-meteor-pulse 1s ease-in-out infinite"
+            }
+          },
+          React.createElement("animateMotion", {
+            dur: speed + "s",
+            repeatCount: "indefinite",
+            path: path
+          })
+        ),
+    // PrinceGun target: bullet hits it every lap (thik marbe)
+    icon !== "gun" || !showTarget
+      ? null
+      : React.createElement(
+          "g",
+          null,
+          React.createElement(
+            "text",
+            { x: Math.min(radius, box.h / 2), y: 0, fontSize: 18, textAnchor: "middle", dominantBaseline: "central" },
+            "\uD83C\uDFAF"
+          ),
+          React.createElement(
+            "text",
+            { x: Math.min(radius, box.h / 2), y: 0, fontSize: 20, textAnchor: "middle", dominantBaseline: "central", opacity: 0 },
+            "\uD83D\uDCA5",
+            React.createElement("animate", {
+              attributeName: "opacity",
+              dur: speed + "s",
+              repeatCount: "indefinite",
+              values: "0;0;1;0;0",
+              keyTimes: "0;0.88;0.91;0.97;1"
+            })
+          )
+        ),
+    // PrinceGun: the fired bullet orbits the radius ahead of the gun
+    icon !== "gun"
+      ? null
+      : React.createElement(
+          "g",
+          null,
+          React.createElement("line", { x1: -11, y1: 0, x2: -4, y2: 0, stroke: bulletColor, strokeWidth: 2, strokeLinecap: "round", opacity: 0.7 }),
+          React.createElement("ellipse", { rx: 4, ry: 2, fill: bulletColor, style: { filter: "drop-shadow(0 0 5px " + bulletColor + ")" } }),
+          React.createElement("animateMotion", {
+            dur: speed + "s",
+            begin: "-" + speed * 0.09 + "s",
+            repeatCount: "indefinite",
+            rotate: "auto",
+            path: path
+          })
+        ),
+    // PrinceSanta: 2 reindeer pull Santa (sitting on sleigh, gift behind)
+    icon !== "santa"
+      ? null
+      : React.createElement(
+          "g",
+          null,
+          React.createElement("g", null,
+            React.createElement("g", { transform: "translate(0 -10)" },
+              React.createElement("text", { fontSize: 19, textAnchor: "middle", dominantBaseline: "central" }, "\uD83C\uDF85")),
+            React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path })),
+          React.createElement("text", { fontSize: 16, textAnchor: "middle", dominantBaseline: "central" }, "\uD83C\uDF81",
+            React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.955 + "s", repeatCount: "indefinite", path: path })),
+          React.createElement("g", null,
+            React.createElement("g", { transform: "scale(-1 1)" },
+              React.createElement("text", { fontSize: 17, textAnchor: "middle", dominantBaseline: "central" }, "\uD83E\uDD8C")),
+            React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.07 + "s", repeatCount: "indefinite", path: path })),
+          React.createElement("g", null,
+            React.createElement("g", { transform: "scale(-1 1)" },
+              React.createElement("text", { fontSize: 17, textAnchor: "middle", dominantBaseline: "central" }, "\uD83E\uDD8C")),
+            React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.12 + "s", repeatCount: "indefinite", path: path }))
+        ),
+    // PrinceSparkle: smaller sparkles follow around the radius
+    icon !== "sparkle"
+      ? null
+      : React.createElement(
+          "g",
+          null,
+          React.createElement("text", { fontSize: 12, textAnchor: "middle", dominantBaseline: "central" }, "\u2728",
+            React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.93 + "s", repeatCount: "indefinite", path: path })),
+          React.createElement("text", { fontSize: 10, textAnchor: "middle", dominantBaseline: "central" }, "\u2728",
+            React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.5 + "s", repeatCount: "indefinite", path: path }))
+        ),
+    // PrinceTomJerry: Jerry runs ahead, Tom chases him around the radius
+    icon !== "tomjerry"
+      ? null
+      : React.createElement(
+          "text",
+          { fontSize: 16, textAnchor: "middle", dominantBaseline: "central" },
+          "\uD83D\uDC2D",
+          React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.07 + "s", repeatCount: "indefinite", path: path })
+        ),
+    // PrinceTrain bogies follow the engine around the radius
+    icon !== "train"
+      ? null
+      : React.createElement(
+          "g",
+          null,
+          React.createElement(
+            "text",
+            { fontSize: 16, textAnchor: "middle", dominantBaseline: "central" },
+            "\uD83D\uDE83",
+            React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.94 + "s", repeatCount: "indefinite", rotate: "auto", path: path })
+          ),
+          React.createElement(
+            "text",
+            { fontSize: 16, textAnchor: "middle", dominantBaseline: "central" },
+            "\uD83D\uDE83",
+            React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.88 + "s", repeatCount: "indefinite", rotate: "auto", path: path })
+          )
+        )
+  );
+
+  var content = [
+    orbit,
+    React.createElement("span", { key: "label", className: "prince-meteor-btn__label" }, label)
+  ];
+
+  var rest = {};
+  Object.keys(props).forEach(function (k) {
+    if (
+      ["children", "text", "color", "colorTo", "textColor", "meteorColor",
+       "size", "speed", "radius", "icon", "model", "carModel", "textSize", "fontSize", "iconColor", "carColor", "carSize", "iconSize", "windowColor", "wheelColor", "bulletColor", "gunColor", "gunSize", "showTarget", "direction", "sound", "music", "musicUrl", "soundUrl", "autoMusic", "loopMusic", "className", "style"].indexOf(k) === -1
+    ) {
+      rest[k] = props[k];
+    }
+  });
+
+  var musicUrl = props.music || props.musicUrl || props.soundUrl || (typeof props.sound === "string" ? props.sound : null);
+  var soundOn = props.sound != null ? !!props.sound : icon === "santa";
+  if (musicUrl || soundOn) {
+    var userClick = rest.onClick;
+    rest.onClick = function (e) {
+      if (musicUrl) playMusicUrl(musicUrl, props.loopMusic); else playJingle();
+      if (userClick) userClick(e);
+    };
+  }
+  // Auto music: tries to start on load (browser may block until first click)
+  React.useEffect(function () {
+    if (!props.autoMusic) return;
+    var a = musicUrl ? playMusicUrl(musicUrl, props.loopMusic !== false) : null;
+    if (!musicUrl) playJingle();
+    return function () { if (a) { a.pause(); a.src = ""; } };
+  }, []);
+
+  var className = "prince-meteor-btn" + (props.className ? " " + props.className : "");
+
+  if (props.href) {
+    return React.createElement(
+      "a",
+      Object.assign({}, rest, { ref: btnRef, className: className, style: style, "data-developer": "Prince \u2014 Bangladesh" }),
+      content
+    );
+  }
+  return React.createElement(
+    "button",
+    Object.assign({ type: "button" }, rest, { ref: btnRef, className: className, style: style, "data-developer": "Prince \u2014 Bangladesh" }),
+    content
+  );
+}
+
+module.exports = MeteorButton;
+module.exports.default = MeteorButton;
+module.exports.MeteorButton = MeteorButton;
+module.exports.PrinceMeteorButton = MeteorButton;
+module.exports.orbitPath = orbitPath;
+
+// Second button: a rocket orbits the radius instead of the meteor dot.
+function RocketButton(props) {
+  return MeteorButton(Object.assign({ icon: "rocket" }, props || {}));
+}
+module.exports.RocketButton = RocketButton;
+module.exports.PrinceRocketButton = RocketButton;
+module.exports.PrinceRocket = RocketButton;
+
+// Third button: only a satellite orbits the radius.
+function SatelliteButton(props) {
+  return MeteorButton(Object.assign({ icon: "satellite" }, props || {}));
+}
+module.exports.SatelliteButton = SatelliteButton;
+module.exports.PrinceSatellite = SatelliteButton;
+module.exports.PrinceMeteor = MeteorButton;
+
+// Fourth button: only a twinkling star orbits the radius.
+function StarButton(props) {
+  return MeteorButton(Object.assign({ icon: "star" }, props || {}));
+}
+module.exports.StarButton = StarButton;
+module.exports.PrinceStar = StarButton;
+
+// Fifth button: only a car drives around the radius.
+function CarButton(props) {
+  return MeteorButton(Object.assign({ icon: "car" }, props || {}));
+}
+module.exports.CarButton = CarButton;
+module.exports.PrinceCar = CarButton;
+
+// Sixth button: only a plane flies around the radius.
+function PlaneButton(props) {
+  return MeteorButton(Object.assign({ icon: "plane" }, props || {}));
+}
+module.exports.PlaneButton = PlaneButton;
+module.exports.PrincePlane = PlaneButton;
+
+// Seventh button: a gun fires and its bullet orbits the radius.
+function GunButton(props) {
+  return MeteorButton(Object.assign({ icon: "gun" }, props || {}));
+}
+module.exports.GunButton = GunButton;
+module.exports.PrinceGun = GunButton;
+
+// Eighth button: a train with bogies runs around the radius.
+function TrainButton(props) {
+  return MeteorButton(Object.assign({ icon: "train" }, props || {}));
+}
+module.exports.TrainButton = TrainButton;
+module.exports.PrinceTrain = TrainButton;
+
+function ShipButton(props) {
+  return MeteorButton(Object.assign({ icon: "ship" }, props || {}));
+}
+module.exports.ShipButton = ShipButton;
+module.exports.PrinceShip = ShipButton;
+
+function HeartButton(props) {
+  return MeteorButton(Object.assign({ icon: "heart" }, props || {}));
+}
+module.exports.HeartButton = HeartButton;
+module.exports.PrinceHeart = HeartButton;
+
+function FireButton(props) {
+  return MeteorButton(Object.assign({ icon: "fire" }, props || {}));
+}
+module.exports.FireButton = FireButton;
+module.exports.PrinceFire = FireButton;
+
+function MoonButton(props) {
+  return MeteorButton(Object.assign({ icon: "moon" }, props || {}));
+}
+module.exports.MoonButton = MoonButton;
+module.exports.PrinceMoon = MoonButton;
+
+function SunButton(props) {
+  return MeteorButton(Object.assign({ icon: "sun" }, props || {}));
+}
+module.exports.SunButton = SunButton;
+module.exports.PrinceSun = SunButton;
+
+function CrownButton(props) {
+  return MeteorButton(Object.assign({ icon: "crown" }, props || {}));
+}
+module.exports.CrownButton = CrownButton;
+module.exports.PrinceCrown = CrownButton;
+
+function BallButton(props) {
+  return MeteorButton(Object.assign({ icon: "ball" }, props || {}));
+}
+module.exports.BallButton = BallButton;
+module.exports.PrinceBall = BallButton;
+
+function ButterflyButton(props) {
+  return MeteorButton(Object.assign({ icon: "butterfly" }, props || {}));
+}
+module.exports.ButterflyButton = ButterflyButton;
+module.exports.PrinceButterfly = ButterflyButton;
+function TomJerryButton(props) {
+  return MeteorButton(Object.assign({ icon: "tomjerry" }, props || {}));
+}
+module.exports.TomJerryButton = TomJerryButton;
+module.exports.PrinceTomJerry = TomJerryButton;
+
+function SparkleButton(props) {
+  return MeteorButton(Object.assign({ icon: "sparkle" }, props || {}));
+}
+module.exports.SparkleButton = SparkleButton;
+module.exports.PrinceSparkle = SparkleButton;
+
+function SantaButton(props) {
+  return MeteorButton(Object.assign({ icon: "santa" }, props || {}));
+}
+module.exports.SantaButton = SantaButton;
+module.exports.PrinceSanta = SantaButton;

@@ -1,0 +1,290 @@
+# ☄️ prince-meteor-button
+
+A unique animated button with a **glowing meteor orbiting its border** — the meteor travels around the button's radius with a light trail, like a shooting star circling your call-to-action.
+
+Works with **React**, **Next.js**, **Tailwind CSS** and **plain JavaScript**. Zero dependencies, no CSS file to import. Developers can change the **text, colors, size and speed**.
+
+## Install
+
+```bash
+npm install prince-meteor-button
+```
+
+## React / Next.js
+
+```jsx
+import { PrinceMeteor } from "prince-meteor-button";
+
+export default function Page() {
+  return (
+    <PrinceMeteor onClick={() => alert("Welcome!")}>
+      Enroll Now
+    </PrinceMeteor>
+  );
+}
+```
+
+## Change text and colors
+
+```jsx
+<MeteorButton
+  text="Buy Now"
+  color="#059669"
+  colorTo="#0ea5e9"
+  textColor="#ffffff"
+  meteorColor="#fde68a"
+  size="lg"
+  speed={2.5}
+  radius={16}
+>
+  Buy Now
+</MeteorButton>
+```
+
+## 🚀 Rocket button (second button)
+
+Same button, but **only a rocket orbits the radius** — no meteor dot, no trail:
+
+```jsx
+import { PrinceRocket } from "prince-meteor-button";
+
+<PrinceRocket>Enroll Now</PrinceRocket>
+```
+
+Or use the `icon` prop on the main button: `<MeteorButton icon="rocket">Enroll Now</MeteorButton>`
+
+Plain JavaScript: `createRocketButton({ text: "Enroll Now" })` from `prince-meteor-button/vanilla`.
+
+## 🛰️ Satellite button (third button)
+
+Only a **satellite orbits the radius**:
+
+```jsx
+import { PrinceSatellite } from "prince-meteor-button";
+
+<PrinceSatellite>Enroll Now</PrinceSatellite>
+```
+
+## ⭐ Star button (fourth button)
+
+Only a **star orbits the radius**:
+
+```jsx
+import { PrinceStar } from "prince-meteor-button";
+
+<PrinceStar>Enroll Now</PrinceStar>
+```
+
+## 🚗 Car button (fifth button)
+
+Only a **car drives on top of the radius**. The developer can fully customize the car — `carColor`, `carSize`, `windowColor`, `wheelColor` and `speed`:
+
+```jsx
+import { PrinceCar } from "prince-meteor-button";
+
+<PrinceCar
+  carColor="#2563eb"
+  carSize={1.3}
+  windowColor="#e0f2fe"
+  wheelColor="#111827"
+  speed={4}
+>
+  Enroll Now
+</PrinceCar>
+```
+
+## ✈️ Plane button (sixth button)
+
+Only a **plane flies around the radius**:
+
+```jsx
+import { PrincePlane } from "prince-meteor-button";
+
+<PrincePlane>Enroll Now</PrincePlane>
+```
+
+## 🎨 Customize text, size and model
+
+Every button: change the **text, text color, size and model**:
+
+```jsx
+<PrinceCar
+  textColor="#fef08a"
+  textSize={20}
+  size="lg"
+  carModel="sports"
+  carColor="#dc2626"
+>
+  Enroll Now
+</PrinceCar>
+
+{/* Change the whole button model */}
+<PrinceMeteor model="plane">Enroll Now</PrinceMeteor>
+```
+
+- `textColor` — text color
+- `size` — `"sm" | "md" | "lg"`, or `textSize={20}` for exact px
+- `model` — `"meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun"`
+- `carModel` — `"sedan" | "sports" | "truck" | "bmw"` (BMW-style luxury sedan)
+
+## ↔️ Direction: left or right
+
+Every button (all 19) can orbit in **any direction** the developer chooses — `right` / `clockwise` (default) or `left` / `counterclockwise` / `reverse`:
+
+```jsx
+<PrinceTrain direction="right">Enroll Now</PrinceTrain>
+<PrinceTrain direction="left">Enroll Now</PrinceTrain>
+```
+
+## With Tailwind CSS
+
+```jsx
+<MeteorButton className="shadow-2xl tracking-wide uppercase">
+  Get Started
+</MeteorButton>
+```
+
+## As a link
+
+```jsx
+<MeteorButton href="/enroll">Enroll Now</MeteorButton>
+```
+
+## Plain JavaScript (no React)
+
+```js
+const { createMeteorButton } = require("prince-meteor-button/vanilla");
+
+const btn = createMeteorButton({
+  text: "Enroll Now",
+  color: "#7c3aed",
+  colorTo: "#db2777",
+  onClick: () => alert("Welcome!"),
+});
+document.body.appendChild(btn);
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` / `children` | string / node | `"Enroll Now"` | Button label |
+| `color` | string | `"#7c3aed"` | Background gradient start |
+| `colorTo` | string | `"#db2777"` | Background gradient end |
+| `textColor` | string | `"#ffffff"` | Label color |
+| `meteorColor` | string | `"#fde68a"` | Meteor and trail color |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Button size |
+| `speed` | number | `3` | Seconds for one full orbit |
+| `radius` | number | `999` | Border radius in px (999 = pill) |
+| `icon` | `"meteor" \| "rocket"` | `"meteor"` | Orbiting head: meteor dot or rocket |
+| `href` | string | — | Render as a link instead of a button |
+| `className` | string | — | Your own classes (Tailwind works) |
+| `style` | object | — | Extra inline styles |
+| `onClick`, `type`, `disabled`, … | — | — | All normal button props |
+
+## Notes
+
+- Respects `prefers-reduced-motion` — the meteor stops for users who ask for less motion.
+- Keyboard focus ring included.
+- TypeScript types included.
+
+## License
+
+MIT © Prince — Made in Bangladesh 🇧🇩
+
+
+### 7. PrinceGun 🔫
+
+A gun fires, its **bullet orbits the radius** (target is off by default; `showTarget` turns it on):
+
+```jsx
+import { PrinceGun } from "prince-meteor-button";
+
+<PrinceGun
+  gunColor="#dc2626"
+  gunSize={1.2}
+  bulletColor="#fbbf24"
+  showTarget={false}
+  speed={3}
+>
+  Enroll Now
+</PrinceGun>
+```
+
+
+### 8. PrinceTrain 🚂
+
+A train with two bogies runs around the radius:
+
+```jsx
+import { PrinceTrain } from "prince-meteor-button";
+
+<PrinceTrain>Enroll Now</PrinceTrain>
+```
+
+
+### 9–12. PrinceShip 🚢 · PrinceHeart ❤️ · PrinceFire 🔥 · PrinceMoon 🌙
+
+```jsx
+import { PrinceShip, PrinceHeart, PrinceFire, PrinceMoon } from "prince-meteor-button";
+
+<PrinceShip>Enroll Now</PrinceShip>
+<PrinceHeart>Enroll Now</PrinceHeart>
+<PrinceFire>Enroll Now</PrinceFire>
+<PrinceMoon>Enroll Now</PrinceMoon>
+```
+
+
+### 13–16. PrinceSun ☀️ · PrinceCrown 👑 · PrinceBall ⚽ · PrinceButterfly 🦋
+
+```jsx
+import { PrinceSun, PrinceCrown, PrinceBall, PrinceButterfly } from "prince-meteor-button";
+
+<PrinceSun>Enroll Now</PrinceSun>
+<PrinceCrown>Enroll Now</PrinceCrown>
+<PrinceBall>Enroll Now</PrinceBall>
+<PrinceButterfly>Enroll Now</PrinceButterfly>
+```
+
+
+### 17. PrinceTomJerry 🐱🐭
+
+Tom chases Jerry around the radius:
+
+```jsx
+import { PrinceTomJerry } from "prince-meteor-button";
+
+<PrinceTomJerry>Enroll Now</PrinceTomJerry>
+```
+
+
+### 18. PrinceSparkle ✨
+
+Sparkles twinkle around the radius:
+
+```jsx
+import { PrinceSparkle } from "prince-meteor-button";
+
+<PrinceSparkle>Enroll Now</PrinceSparkle>
+```
+
+
+### 19. PrinceSanta 🎅
+
+A reindeer pulls Santa Claus in his sleigh car 🛷 around the radius:
+
+Click korle **jingle-bell sound** ashbe 🔔 Developer chaile **nijer music** dite parbe, **auto music**-o on korte parbe:
+
+```jsx
+<PrinceSanta music="https://example.com/my-music.mp3">Enroll Now</PrinceSanta>
+<PrinceSanta music="https://example.com/my-music.mp3" autoMusic loopMusic>Enroll Now</PrinceSanta>
+<PrinceSanta sound={false}>Enroll Now</PrinceSanta>
+```
+
+Note: browser auto music majhe majhe block kore — prothom click er por theke bajbe.
+
+```jsx
+import { PrinceSanta } from "prince-meteor-button";
+
+<PrinceSanta>Enroll Now</PrinceSanta>
+```

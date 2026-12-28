@@ -1,0 +1,127 @@
+/**
+ * prince-meteor-button
+ * Developer: Prince — Bangladesh (npm: prince-on-github)
+ * Made in Bangladesh
+ */
+export interface MeteorButtonOptions {
+  text?: string;
+  color?: string;
+  colorTo?: string;
+  textColor?: string;
+  meteorColor?: string;
+  size?: "sm" | "md" | "lg";
+  speed?: number;
+  radius?: number;
+  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa";
+  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa";
+  carModel?: "sedan" | "sports" | "truck" | "bmw";
+  textSize?: number;
+  carColor?: string;
+  iconColor?: string;
+  carSize?: number;
+  iconSize?: number;
+  windowColor?: string;
+  wheelColor?: string;
+  /** Bullet color for PrinceGun. Default "#fbbf24" */
+  bulletColor?: string;
+  /** Gun color for PrinceGun. Default "#111827" */
+  gunColor?: string;
+  /** Gun size: 0.8 small, 1 normal, 1.3 big. Default 1 */
+  gunSize?: number;
+  /** Show the target the bullet hits. Default false */
+  showTarget?: boolean;
+  /** Orbit direction: "right" (clockwise, default) or "left" */
+  direction?: "left" | "right" | "clockwise" | "counterclockwise" | "ccw" | "reverse";
+  /** Click sound (jingle bells). Default ON for PrinceSanta, OFF for others */
+  sound?: boolean | string;
+  /** Developer's own music file URL — plays instead of jingle bells */
+  music?: string;
+  musicUrl?: string;
+  soundUrl?: string;
+  /** Try to start music automatically on load (browser may block until click) */
+  autoMusic?: boolean;
+  /** Loop the custom music */
+  loopMusic?: boolean;
+  href?: string;
+  type?: string;
+  disabled?: boolean;
+  className?: string;
+  onClick?: (event: Event) => void;
+}
+
+export declare function createMeteorButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export default createMeteorButton;
+
+export declare function createRocketButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createSatelliteButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createStarButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createCarButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createPlaneButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+export declare function createGunButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createTrainButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createShipButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createHeartButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createFireButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createMoonButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createSunButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createCrownButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createBallButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createButterflyButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createTomJerryButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createSparkleButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createSantaButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;

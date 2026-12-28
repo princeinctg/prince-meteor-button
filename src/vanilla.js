@@ -1,0 +1,255 @@
+/**
+ * prince-meteor-button
+ * Developer: Prince — Bangladesh (npm: prince-on-github)
+ * Made in Bangladesh
+ */
+"use strict";
+
+/**
+ * Plain JavaScript version — no React needed.
+ *
+ *   const { createMeteorButton } = require("prince-meteor-button/vanilla");
+ *   const btn = createMeteorButton({ text: "Enroll Now", onClick: () => alert("Hi!") });
+ *   document.body.appendChild(btn);
+ */
+
+var STYLE_ID = "prince-meteor-button-style";
+var CSS = [
+  "@keyframes prince-meteor-trail{to{stroke-dashoffset:-100}}",
+  "@keyframes prince-meteor-pulse{0%,100%{opacity:1}50%{opacity:.55}}",
+  ".prince-meteor-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:700;line-height:1;text-decoration:none;transition:transform .15s ease,filter .15s ease;isolation:isolate}",
+  ".prince-meteor-btn:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}",
+  ".prince-meteor-btn:active:not(:disabled){transform:translateY(0) scale(.98)}",
+  ".prince-meteor-btn:disabled{opacity:.55;cursor:not-allowed}",
+  ".prince-meteor-btn__orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}",
+  ".prince-meteor-btn__label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px}",
+  "@media (prefers-reduced-motion:reduce){.prince-meteor-btn__orbit *{animation:none!important}}"
+].join("");
+
+function ensureStyle(doc) {
+  if (doc.getElementById(STYLE_ID)) return;
+  var el = doc.createElement("style");
+  el.id = STYLE_ID;
+  el.textContent = CSS;
+  doc.head.appendChild(el);
+}
+
+
+function playMusicUrl(url, loop) {
+  try {
+    var a = new Audio(url);
+    a.loop = !!loop;
+    var pr = a.play();
+    if (pr && pr.catch) pr.catch(function () {});
+    return a;
+  } catch (e) { return null; }
+}
+
+var SIZES = {
+  sm: { padding: "10px 22px", fontSize: "14px" },
+  md: { padding: "14px 34px", fontSize: "16px" },
+  lg: { padding: "18px 46px", fontSize: "19px" }
+};
+
+
+// PrinceSanta jingle-bell sound (no audio file needed, WebAudio)
+function playJingle() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = playJingle.ctx || (playJingle.ctx = new AC());
+    if (ctx.state === "suspended") ctx.resume();
+    var notes = [659,659,659, 659,659,659, 659,784,523,587,659, 698,698,698,698,659,659,659,659,587,587,659,587,784];
+    var t = ctx.currentTime + 0.02;
+    notes.forEach(function (f, i) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.25);
+      t += (i === 2 || i === 5 || i === 10) ? 0.34 : 0.17;
+    });
+  } catch (e) {}
+}
+
+function createMeteorButton(options) {
+  options = options || {};
+  if (typeof document === "undefined") {
+    throw new Error("createMeteorButton needs a browser document");
+  }
+  ensureStyle(document);
+
+  var size = SIZES[options.size] || SIZES.md;
+  var color = options.color || "#7c3aed";
+  var colorTo = options.colorTo || "#db2777";
+  var textColor = options.textColor || "#ffffff";
+  var meteorColor = options.meteorColor || "#fde68a";
+  var speed = options.speed || 3;
+  var icon = options.model || options.icon || "meteor";
+  var iconColor = options.carColor || options.iconColor || "#ef4444";
+  var carSize = options.carSize || options.iconSize || 1;
+  var windowColor = options.windowColor || "#bae6fd";
+  var wheelColor = options.wheelColor || "#111827";
+  var carModel = options.carModel || "sedan";
+  var bulletColor = options.bulletColor || "#fbbf24";
+  var direction = (options.direction === "left" || options.direction === "counterclockwise" || options.direction === "ccw" || options.direction === "reverse") ? "left" : "right"; // any button, any direction
+  var gunColor = options.gunColor || "#111827";
+  var gunSize = options.gunSize || 1;
+  var showTarget = options.showTarget === true;
+  var CAR_MODELS = {'sedan': ['M -14 3 L -13 -1 Q -12.5 -3.5 -9 -4 L -5 -8.5 Q -4 -10.5 -1 -10.5 L 4 -10.5 Q 6.5 -10.5 8.5 -7.5 L 11 -4 L 13.5 -3 Q 15 -2.5 15 0 L 15 3 Q 15 4.5 13.5 4.5 L 11.5 4.5 A 3.6 3.6 0 0 0 4.5 4.5 L -4.5 4.5 A 3.6 3.6 0 0 0 -11.5 4.5 L -13 4.5 Q -14.5 4.5 -14 3 Z', 'M -3.5 -9 L -0.5 -9 L -0.5 -4.5 L -6 -4.5 Z M 1 -9 L 3.8 -9 Q 5.5 -9 7 -6.5 L 8.5 -4.5 L 1 -4.5 Z'], 'sports': ['M -15 3 L -14.5 0 Q -14 -2 -9 -2.8 L -3 -6.8 Q -1.5 -8 2 -7.8 L 7 -6.5 Q 12 -4.5 14.5 -2 Q 15.8 -1 15.8 1.2 L 15.8 3 Q 15.8 4.5 14.3 4.5 L 12 4.5 A 3.6 3.6 0 0 0 5 4.5 L -4 4.5 A 3.6 3.6 0 0 0 -11 4.5 L -13.5 4.5 Q -15 4.5 -15 3 Z', 'M -1 -6.8 L 2.5 -6.6 Q 6 -5.8 9 -3.8 L 1 -3.6 Z M -5.5 -3.6 L -2 -6.6 L -2.5 -3.6 Z'], 'truck': ['M -15 4 L -15 -9 Q -15 -10.5 -13.5 -10.5 L 0 -10.5 Q 1.5 -10.5 1.5 -9 L 1.5 -2.5 L 5 -2.5 L 8 -7.5 Q 9 -9 11 -9 L 13 -9 Q 15 -9 15 -6.5 L 15 4 Q 15 5 13.8 5 L 12 5 A 3.6 3.6 0 0 0 5 5 L -5 5 A 3.6 3.6 0 0 0 -12 5 L -13.8 5 Q -15 5 -15 4 Z', 'M 6.5 -3.8 L 9 -7.8 L 13.5 -7.8 L 13.5 -3.8 Z']};
+  CAR_MODELS.bmw = ['M -16 3 L -15.5 -0.5 Q -15 -3 -10 -3.8 L -5 -8 Q -3.5 -9.8 0 -9.8 L 4.5 -9.8 Q 7 -9.8 9.5 -6.8 L 12 -4.2 L 15.5 -3.2 Q 17 -2.6 17 0 L 17 3 Q 17 4.6 15.4 4.6 L 13.2 4.6 A 3.7 3.7 0 0 0 5.8 4.6 L -5.8 4.6 A 3.7 3.7 0 0 0 -13.2 4.6 L -14.6 4.6 Q -16.2 4.6 -16 3 Z', 'M -3.8 -8.8 L -0.4 -8.8 L -0.4 -4.6 L -6.4 -4.6 Z M 0.8 -8.8 L 4.2 -8.8 Q 6.2 -8.8 8.2 -6.2 L 9.8 -4.6 L 0.8 -4.6 Z', 'M 14.2 -2.2 L 16.4 -1.8 L 16.4 1.6 L 14.6 1.8 Q 13.8 0 14.2 -2.2 Z M 11.8 -3.4 L 14 -2.9 L 13.6 -1.4 L 11.6 -2 Z'];
+  var carShape = CAR_MODELS[carModel] || CAR_MODELS.sedan;
+  var radius = options.radius == null ? 999 : options.radius;
+
+  var btn = document.createElement(options.href ? "a" : "button");
+  if (options.href) btn.href = options.href;
+  else btn.type = options.type || "button";
+  if (options.disabled) btn.disabled = true;
+  btn.setAttribute("data-developer", "Prince \u2014 Bangladesh");
+  btn.className = "prince-meteor-btn" + (options.className ? " " + options.className : "");
+  btn.style.padding = size.padding;
+  btn.style.fontSize = (options.textSize || options.fontSize || parseInt(size.fontSize, 10)) + "px";
+  btn.style.color = textColor;
+  btn.style.borderRadius = radius + "px";
+  btn.style.background = "linear-gradient(135deg," + color + "," + colorTo + ")";
+  btn.style.boxShadow = "0 10px 30px -8px " + color;
+  if (options.onClick) btn.addEventListener("click", options.onClick);
+
+  function orbitPath(w, h) {
+    var inset = 0; // everything runs on top of the radius, meteor too
+    var r = Math.max(2, Math.min(radius, h / 2 - inset, w / 2 - inset));
+    var x0 = inset, y0 = inset, x1 = w - inset, y1 = h - inset;
+    if (direction === "left") {
+      return (
+        "M " + (x1 - r) + " " + y0 + " H " + (x0 + r) +
+        " A " + r + " " + r + " 0 0 0 " + x0 + " " + (y0 + r) +
+        " V " + (y1 - r) +
+        " A " + r + " " + r + " 0 0 0 " + (x0 + r) + " " + y1 +
+        " H " + (x1 - r) +
+        " A " + r + " " + r + " 0 0 0 " + x1 + " " + (y1 - r) +
+        " V " + (y0 + r) +
+        " A " + r + " " + r + " 0 0 0 " + (x1 - r) + " " + y0 + " Z"
+      );
+    }
+    return (
+      "M " + (x0 + r) + " " + y0 + " H " + (x1 - r) +
+      " A " + r + " " + r + " 0 0 1 " + x1 + " " + (y0 + r) +
+      " V " + (y1 - r) +
+      " A " + r + " " + r + " 0 0 1 " + (x1 - r) + " " + y1 +
+      " H " + (x0 + r) +
+      " A " + r + " " + r + " 0 0 1 " + x0 + " " + (y1 - r) +
+      " V " + (y0 + r) +
+      " A " + r + " " + r + " 0 0 1 " + (x0 + r) + " " + y0 + " Z"
+    );
+  }
+  function draw(w, h) {
+    var path = orbitPath(w, h);
+    btn.innerHTML =
+      '<svg class="prince-meteor-btn__orbit" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' +
+      (icon === "car"
+        ? '<g><g transform="scale(' + carSize + ')" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))">' +
+          '<path d="' + carShape[0] + '" fill="' + iconColor + '"/>' +
+          '<path d="' + carShape[1] + '" fill="' + windowColor + '"/>' +
+          (carShape[2] ? '<path d="' + carShape[2] + '" fill="#111827"/>' : '') +
+          '<circle cx="-8" cy="4.5" r="3.2" fill="' + wheelColor + '"/><circle cx="8" cy="4.5" r="3.2" fill="' + wheelColor + '"/>' +
+          (carShape[2] ? '<path d="' + carShape[2] + '" fill="#111827"/>' : '') +
+          '<circle cx="-8" cy="4.5" r="1.3" fill="#e5e7eb"/><circle cx="8" cy="4.5" r="1.3" fill="#e5e7eb"/></g>' +
+          '<animateMotion dur="' + speed + 's" repeatCount="indefinite" rotate="auto" path="' + path + '"/></g>'
+        : icon === "gun"
+        ? (showTarget ? '<text x="' + Math.min(radius, h / 2) + '" y="0" font-size="18" text-anchor="middle" dominant-baseline="central">\uD83C\uDFAF</text>' +
+          '<text x="' + Math.min(radius, h / 2) + '" y="0" font-size="20" text-anchor="middle" dominant-baseline="central" opacity="0">\uD83D\uDCA5<animate attributeName="opacity" dur="' + speed + 's" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.88;0.91;0.97;1"/></text>' : '') +
+          '<g><g transform="scale(' + gunSize + ')"><path d="M -13 -6 H 12 Q 15 -6 15 -3.5 L 15 -2 Q 15 0 12.5 0 H -1 L 1 8.5 Q 1.4 10.6 -0.8 11 L -4.5 11.4 Q -6.6 11.6 -7.2 9.5 L -9 0 H -13 Q -14.5 0 -14.5 -2 L -14.5 -4 Q -14.5 -6 -13 -6 Z" fill="' + gunColor + '"/><path d="M -12 -4.2 H 13 M -6 2 L -4.8 9 M 3 0.8 Q 5 3 3.4 5.4" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-linecap="round"/><text x="19" y="-3" font-size="13" text-anchor="middle" dominant-baseline="central">\uD83D\uDCA5<animate attributeName="opacity" dur="0.9s" repeatCount="indefinite" values="1;0.15;1"/></text></g><animateMotion dur="' + speed + 's" repeatCount="indefinite" rotate="auto" path="' + path + '"/></g>' +
+          '<g><line x1="-11" y1="0" x2="-4" y2="0" stroke="' + bulletColor + '" stroke-width="2" stroke-linecap="round" opacity="0.7"/><ellipse rx="4" ry="2" fill="' + bulletColor + '"/><animateMotion dur="' + speed + 's" begin="-' + speed * 0.09 + 's" repeatCount="indefinite" rotate="auto" path="' + path + '"/></g>'
+        : icon === "train"
+        ? '<g><text font-size="17" text-anchor="middle" dominant-baseline="central">\uD83D\uDE82</text><animateMotion dur="' + speed + 's" repeatCount="indefinite" rotate="auto" path="' + path + '"/></g>' +
+          '<text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83D\uDE83<animateMotion dur="' + speed + 's" begin="-' + speed * 0.94 + 's" repeatCount="indefinite" rotate="auto" path="' + path + '"/></text>' +
+          '<text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83D\uDE83<animateMotion dur="' + speed + 's" begin="-' + speed * 0.88 + 's" repeatCount="indefinite" rotate="auto" path="' + path + '"/></text>'
+        : icon !== "meteor"
+        ? '<g>' + (icon === "rocket" || icon === "plane" ? '<g transform="rotate(45)">' : '<g>') + '<text font-size="17" text-anchor="middle" dominant-baseline="central" style="filter:drop-shadow(0 0 6px ' + meteorColor + ')">' + (icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "sparkle" ? "\u2728" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F") + '</text></g><animateMotion dur="' + speed + 's" repeatCount="indefinite" rotate="' + (icon === "rocket" || icon === "plane" ? "auto" : "0") + '" path="' + path + '"/></g>' + (icon === "tomjerry" ? '<text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83D\uDC2D<animateMotion dur="' + speed + 's" begin="-' + speed * 0.07 + 's" repeatCount="indefinite" path="' + path + '"/></text>' : icon === "santa" ? '<g><g transform="translate(0 -10)"><text font-size="19" text-anchor="middle" dominant-baseline="central">\uD83C\uDF85</text></g><animateMotion dur="' + speed + 's" repeatCount="indefinite" path="' + path + '"/></g><text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83C\uDF81<animateMotion dur="' + speed + 's" begin="-' + speed * 0.955 + 's" repeatCount="indefinite" path="' + path + '"/></text><g><g transform="scale(-1 1)"><text font-size="17" text-anchor="middle" dominant-baseline="central">\uD83E\uDD8C</text></g><animateMotion dur="' + speed + 's" begin="-' + speed * 0.07 + 's" repeatCount="indefinite" path="' + path + '"/></g><g><g transform="scale(-1 1)"><text font-size="17" text-anchor="middle" dominant-baseline="central">\uD83E\uDD8C</text></g><animateMotion dur="' + speed + 's" begin="-' + speed * 0.12 + 's" repeatCount="indefinite" path="' + path + '"/></g>' : icon === "sparkle" ? '<text font-size="12" text-anchor="middle" dominant-baseline="central">\u2728<animateMotion dur="' + speed + 's" begin="-' + speed * 0.93 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="10" text-anchor="middle" dominant-baseline="central">\u2728<animateMotion dur="' + speed + 's" begin="-' + speed * 0.5 + 's" repeatCount="indefinite" path="' + path + '"/></text>' : '')
+        : '<circle r="4" fill="#ffffff" style="filter:drop-shadow(0 0 6px ' + meteorColor + ') drop-shadow(0 0 12px ' + meteorColor + ');animation:prince-meteor-pulse 1s ease-in-out infinite"><animateMotion dur="' + speed + 's" repeatCount="indefinite" path="' + path + '"/></circle>') +
+      '</svg>' +
+      '<span class="prince-meteor-btn__label"></span>';
+    btn.querySelector(".prince-meteor-btn__label").textContent = options.text || "Enroll Now";
+  }
+  draw(200, 48);
+  if (typeof ResizeObserver !== "undefined") {
+    var lastW = 0, lastH = 0;
+    new ResizeObserver(function () {
+      var r = btn.getBoundingClientRect();
+      if (r.width > 0 && (Math.abs(r.width - lastW) > 0.5 || Math.abs(r.height - lastH) > 0.5)) {
+        lastW = r.width; lastH = r.height;
+        draw(r.width, r.height);
+      }
+    }).observe(btn);
+  }
+  var musicUrl = options.music || options.musicUrl || options.soundUrl || (typeof options.sound === "string" ? options.sound : null);
+  var soundOn = options.sound != null ? !!options.sound : icon === "santa";
+  if ((musicUrl || soundOn) && btn.addEventListener) {
+    btn.addEventListener("click", function () {
+      if (musicUrl) playMusicUrl(musicUrl, options.loopMusic); else playJingle();
+    });
+  }
+  if (options.autoMusic) {
+    if (musicUrl) playMusicUrl(musicUrl, options.loopMusic !== false); else playJingle();
+  }
+  return btn;
+}
+
+function createRocketButton(options) {
+  return createMeteorButton(Object.assign({ icon: "rocket" }, options || {}));
+}
+function createSatelliteButton(options) {
+  return createMeteorButton(Object.assign({ icon: "satellite" }, options || {}));
+}
+function createStarButton(options) {
+  return createMeteorButton(Object.assign({ icon: "star" }, options || {}));
+}
+function createCarButton(options) {
+  return createMeteorButton(Object.assign({ icon: "car" }, options || {}));
+}
+function createPlaneButton(options) {
+  return createMeteorButton(Object.assign({ icon: "plane" }, options || {}));
+}
+function createGunButton(options) {
+  return createMeteorButton(Object.assign({ icon: "gun" }, options || {}));
+}
+function createTrainButton(options) {
+  return createMeteorButton(Object.assign({ icon: "train" }, options || {}));
+}
+function createShipButton(options) {
+  return createMeteorButton(Object.assign({ icon: "ship" }, options || {}));
+}
+function createHeartButton(options) {
+  return createMeteorButton(Object.assign({ icon: "heart" }, options || {}));
+}
+function createFireButton(options) {
+  return createMeteorButton(Object.assign({ icon: "fire" }, options || {}));
+}
+function createMoonButton(options) {
+  return createMeteorButton(Object.assign({ icon: "moon" }, options || {}));
+}
+function createSunButton(options) {
+  return createMeteorButton(Object.assign({ icon: "sun" }, options || {}));
+}
+function createCrownButton(options) {
+  return createMeteorButton(Object.assign({ icon: "crown" }, options || {}));
+}
+function createBallButton(options) {
+  return createMeteorButton(Object.assign({ icon: "ball" }, options || {}));
+}
+function createButterflyButton(options) {
+  return createMeteorButton(Object.assign({ icon: "butterfly" }, options || {}));
+}
+function createTomJerryButton(options) {
+  return createMeteorButton(Object.assign({ icon: "tomjerry" }, options || {}));
+}
+function createSparkleButton(options) {
+  return createMeteorButton(Object.assign({ icon: "sparkle" }, options || {}));
+}
+function createSantaButton(options) {
+  return createMeteorButton(Object.assign({ icon: "santa" }, options || {}));
+}
+module.exports = { createMeteorButton: createMeteorButton, createRocketButton: createRocketButton, createSatelliteButton: createSatelliteButton, createStarButton: createStarButton, createCarButton: createCarButton, createPlaneButton: createPlaneButton, createGunButton: createGunButton, createTrainButton: createTrainButton, createShipButton: createShipButton, createHeartButton: createHeartButton, createFireButton: createFireButton, createMoonButton: createMoonButton, createSunButton: createSunButton, createCrownButton: createCrownButton, createBallButton: createBallButton, createButterflyButton: createButterflyButton, createTomJerryButton: createTomJerryButton, createSparkleButton: createSparkleButton, createSantaButton: createSantaButton };
+module.exports.default = createMeteorButton;

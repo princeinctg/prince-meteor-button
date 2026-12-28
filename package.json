@@ -1,0 +1,60 @@
+{
+  "author": "Prince (prince-on-github) — Bangladesh",
+  "description": "A unique animated button with a glowing meteor orbiting its border. Works with React, Next.js, Tailwind CSS and plain JavaScript. Text, colors, size and speed are fully customizable.",
+  "engines": {
+    "node": ">=14"
+  },
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "require": "./src/index.js",
+      "types": "./src/index.d.ts"
+    },
+    "./package.json": "./package.json",
+    "./vanilla": {
+      "import": "./src/vanilla.js",
+      "require": "./src/vanilla.js",
+      "types": "./src/vanilla.d.ts"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://www.npmjs.com/package/prince-meteor-button",
+  "keywords": [
+    "button",
+    "react",
+    "nextjs",
+    "tailwind",
+    "animated-button",
+    "meteor",
+    "ui",
+    "component",
+    "enroll-button",
+    "bangladesh"
+  ],
+  "license": "MIT",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "name": "prince-meteor-button",
+  "peerDependencies": {
+    "react": ">=16.8.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/princeinctg/prince-meteor-button.git"
+  },
+  "scripts": {
+    "test": "node test/smoke.test.js"
+  },
+  "sideEffects": false,
+  "types": "src/index.d.ts",
+  "version": "1.0.0"
+}
