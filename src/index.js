@@ -561,6 +561,14 @@ function MeteorButton(props) {
             React.createElement("path", { d: "M -11 7 L 13 -2 L -9 -3 Z", fill: "#e5e7eb", stroke: "#374151", strokeWidth: 1 }),
             React.createElement("circle", { cx: -12, cy: 8, r: 4.5, fill: "none", stroke: "#dc2626", strokeWidth: 2.4 })),
           React.createElement("circle", { cx: -4, cy: 0, r: 2, fill: "#111827" })),
+    // Park inside DogWalk button: trees, grass, bench
+    icon !== "dogwalk"
+      ? null
+      : React.createElement("g", null,
+          React.createElement("ellipse", { cx: box.w * 0.5, cy: box.h * 0.92, rx: box.w * 0.46, ry: box.h * 0.2, fill: "rgba(34,197,94,.55)" }),
+          React.createElement("text", { x: box.w * 0.14, y: box.h * 0.52, fontSize: 22, textAnchor: "middle", dominantBaseline: "central" }, "\uD83C\uDF33"),
+          React.createElement("text", { x: box.w * 0.86, y: box.h * 0.52, fontSize: 22, textAnchor: "middle", dominantBaseline: "central" }, "\uD83C\uDF33"),
+          React.createElement("text", { x: box.w * 0.5, y: box.h * 0.3, fontSize: 15, textAnchor: "middle", dominantBaseline: "central" }, "\u2600\uFE0F")),
     // PrinceDogWalk: man + dog walking, leash dog neck to man hand
     icon !== "dogwalk"
       ? null
