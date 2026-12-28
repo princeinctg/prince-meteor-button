@@ -26,9 +26,9 @@ export interface MeteorButtonProps
   radius?: number;
   /** If set, renders an <a> link instead of a <button> */
   /** Orbiting head: glowing meteor dot or a rocket. Default "meteor" */
-  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown";
-  /** Change the button model: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" */
-  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown";
+  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets";
+  /** Change the button model: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" */
+  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets";
   /** Car model for PrinceCar: "sedan" | "sports" | "truck" | "bmw". Default "sedan" */
   carModel?: "sedan" | "sports" | "truck" | "bmw";
   /** Custom text size in px (overrides size) */
@@ -139,3 +139,6 @@ export declare const WaveButton: typeof KingButton;
 
 export declare function CrownKingButton(props: MeteorButtonProps): JSX.Element;
 export declare const PrinceKing: typeof CrownKingButton;
+
+export declare function PlanetsButton(props: MeteorButtonProps): JSX.Element;
+export declare const PrincePlanets: typeof PlanetsButton;

@@ -314,3 +314,14 @@ import { PrinceKing } from "prince-meteor-button";
 
 <PrinceKing crownColor="#f59e0b">Enroll Now</PrinceKing>
 ```
+
+
+### 22. PrincePlanets 🪐
+
+Sun, Earth, Saturn, Mars, Moon and star all move around the radius:
+
+```jsx
+import { PrincePlanets } from "prince-meteor-button";
+
+<PrincePlanets>Enroll Now</PrincePlanets>
+```
