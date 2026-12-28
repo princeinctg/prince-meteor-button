@@ -405,3 +405,14 @@ import { PrinceGalaxy } from "prince-meteor-button";
 
 
 Earth alternate designs: `<PrinceEarth design="real" />` (default), `design="classic"` (green), `design="night"` (dark).
+
+
+### 30. PrinceStone 🪨
+
+Stone-shaped irregular button with cracks, rock orbits:
+
+```jsx
+import { PrinceStone } from "prince-meteor-button";
+
+<PrinceStone>Enroll Now</PrinceStone>
+```
