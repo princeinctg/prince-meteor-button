@@ -30,7 +30,7 @@ var CSS = [
   "@keyframes prince-king-color{to{filter:hue-rotate(360deg)}}",
   "@keyframes prince-king-water{0%,100%{border-radius:999px 999px 999px 999px;transform:translateY(0) scale(1,1)}25%{border-radius:60% 40% 55% 45%/100% 100% 100% 100%;transform:translateY(-2px) scale(1.02,.97)}50%{border-radius:45% 55% 40% 60%/100% 100% 100% 100%;transform:translateY(1px) scale(.98,1.03)}75%{border-radius:55% 45% 60% 40%/100% 100% 100% 100%;transform:translateY(-1px) scale(1.01,.98)}}",
   ".prince-king-water{animation:prince-king-water 3s ease-in-out infinite}",
-  ".prince-stone-btn{border-radius:58% 42% 55% 45%/62% 55% 45% 38% !important;box-shadow:inset -8px -10px 18px rgba(0,0,0,.45),inset 6px 8px 14px rgba(255,255,255,.35),0 14px 28px -12px rgba(0,0,0,.6) !important}",
+  ".prince-stone-btn{border-radius:42% 58% 38% 62%/58% 42% 64% 36% !important;box-shadow:inset -8px -10px 18px rgba(0,0,0,.45),inset 6px 8px 14px rgba(255,255,255,.35),0 14px 28px -12px rgba(0,0,0,.6) !important}",
   ".prince-king-btn{animation:prince-king-color 4s linear infinite}",
   "@media (prefers-reduced-motion:reduce){.prince-meteor-btn__orbit *{animation:none!important}}"
 ].join("");
@@ -528,7 +528,7 @@ function MeteorButton(props) {
     // PrinceStone: stone cracks inside, rock orbits
     icon !== "stone"
       ? null
-      : React.createElement("g", { stroke: "rgba(0,0,0,.35)", strokeWidth: 1.6, fill: "none" },
+      : React.createElement("g", { stroke: "rgba(0,0,0,.65)", strokeWidth: 2.6, fill: "none" },
           React.createElement("path", { d: "M " + box.w * 0.18 + " " + box.h * 0.2 + " L " + box.w * 0.3 + " " + box.h * 0.45 + " L " + box.w * 0.24 + " " + box.h * 0.7 }),
           React.createElement("path", { d: "M " + box.w * 0.82 + " " + box.h * 0.25 + " L " + box.w * 0.72 + " " + box.h * 0.5 + " L " + box.w * 0.8 + " " + box.h * 0.78 }),
           design === "plain" ? null : design === "static"
