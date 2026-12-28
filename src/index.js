@@ -458,10 +458,10 @@ function MeteorButton(props) {
     icon !== "earth"
       ? null
       : React.createElement("g", null,
-          React.createElement("ellipse", { cx: box.w * 0.3, cy: box.h * 0.42, rx: 26, ry: 13, fill: "rgba(34,197,94,.55)" }),
-          React.createElement("ellipse", { cx: box.w * 0.66, cy: box.h * 0.62, rx: 30, ry: 14, fill: "rgba(34,197,94,.5)" }),
-          React.createElement("ellipse", { cx: box.w * 0.52, cy: box.h * 0.3, rx: 18, ry: 9, fill: "rgba(74,222,128,.5)" }),
-          React.createElement("ellipse", { cx: box.w * 0.82, cy: box.h * 0.34, rx: 14, ry: 8, fill: "rgba(34,197,94,.45)" }),
+          React.createElement("ellipse", { cx: box.w * 0.3, cy: box.h * 0.42, rx: 26, ry: 13, fill: "rgba(180,83,9,.8)" }),
+          React.createElement("ellipse", { cx: box.w * 0.66, cy: box.h * 0.62, rx: 30, ry: 14, fill: "rgba(21,128,61,.75)" }),
+          React.createElement("ellipse", { cx: box.w * 0.52, cy: box.h * 0.3, rx: 18, ry: 9, fill: "rgba(255,255,255,.8)" }),
+          React.createElement("ellipse", { cx: box.w * 0.82, cy: box.h * 0.34, rx: 14, ry: 8, fill: "rgba(255,255,255,.65)" }),
           React.createElement("path", { d: path, fill: "none", stroke: "#7dd3fc", strokeWidth: 3, strokeLinecap: "round", pathLength: 100, strokeDasharray: "14 86", style: { filter: "drop-shadow(0 0 6px #38bdf8)", animation: "prince-meteor-trail " + speed + "s linear infinite" + (direction === "left" ? " reverse" : "") } }),
           React.createElement("text", { fontSize: 20, textAnchor: "middle", dominantBaseline: "central" }, "\uD83D\uDEF0\uFE0F",
             React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path }))),
@@ -785,7 +785,7 @@ module.exports.PrinceMoonStar = MoonStarButton;
 
 // PrinceEarth: earth-like button
 function EarthButton(props) {
-  return MeteorButton(Object.assign({ icon: "earth", color: "#0ea5e9", colorTo: "#075985" }, props || {}));
+  return MeteorButton(Object.assign({ icon: "earth", color: "#2563eb", colorTo: "#172554" }, props || {}));
 }
 module.exports.EarthButton = EarthButton;
 module.exports.PrinceEarth = EarthButton;
