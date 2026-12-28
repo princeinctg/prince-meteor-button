@@ -416,3 +416,6 @@ import { PrinceStone } from "prince-meteor-button";
 
 <PrinceStone>Enroll Now</PrinceStone>
 ```
+
+
+Stone alternate: `<PrinceStone design="static" />` — stone does not orbit.
