@@ -379,11 +379,6 @@ function MeteorButton(props) {
               React.createElement("text", { fontSize: 17, textAnchor: "middle", dominantBaseline: "central" }, "\uD83E\uDD8C")),
             React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.12 + "s", repeatCount: "indefinite", path: path }))
         ),
-    // PrinceKing optional star (showStar)
-    !(icon === "king" && props.showStar)
-      ? null
-      : React.createElement("text", { fontSize: 17, textAnchor: "middle", dominantBaseline: "central" }, "\u2B50",
-          React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.5 + "s", repeatCount: "indefinite", path: path })),
     // PrinceSparkle: smaller sparkles follow around the radius
     icon !== "sparkle"
       ? null
@@ -434,7 +429,7 @@ function MeteorButton(props) {
   Object.keys(props).forEach(function (k) {
     if (
       ["children", "text", "color", "colorTo", "textColor", "meteorColor",
-       "size", "speed", "radius", "icon", "model", "carModel", "textSize", "fontSize", "iconColor", "carColor", "carSize", "iconSize", "windowColor", "wheelColor", "bulletColor", "gunColor", "gunSize", "showTarget", "direction", "sound", "music", "musicUrl", "soundUrl", "autoMusic", "loopMusic", "showStar", "className", "style"].indexOf(k) === -1
+       "size", "speed", "radius", "icon", "model", "carModel", "textSize", "fontSize", "iconColor", "carColor", "carSize", "iconSize", "windowColor", "wheelColor", "bulletColor", "gunColor", "gunSize", "showTarget", "direction", "sound", "music", "musicUrl", "soundUrl", "autoMusic", "loopMusic", "className", "style"].indexOf(k) === -1
     ) {
       rest[k] = props[k];
     }
@@ -457,7 +452,7 @@ function MeteorButton(props) {
     return function () { if (a) { a.pause(); a.src = ""; } };
   }, []);
 
-  var className = "prince-meteor-btn" + (icon === "king" ? " prince-king-btn" : "") + (props.className ? " " + props.className : "");
+  var className = "prince-meteor-btn" + ((icon === "king" && !props.color) ? " prince-king-btn" : "") + (props.className ? " " + props.className : "");
 
   if (props.href) {
     return React.createElement(

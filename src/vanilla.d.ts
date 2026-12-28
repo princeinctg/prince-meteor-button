@@ -42,8 +42,6 @@ export interface MeteorButtonOptions {
   autoMusic?: boolean;
   /** Loop the custom music */
   loopMusic?: boolean;
-  /** PrinceKing: optional orbiting star */
-  showStar?: boolean;
   href?: string;
   type?: string;
   disabled?: boolean;
