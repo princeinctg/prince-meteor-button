@@ -183,6 +183,7 @@ function MeteorButton(props) {
   var carModel = props.carModel || "sedan"; // sedan | sports | truck | bmw
   var bulletColor = props.bulletColor || "#fbbf24";
   var crownColor = props.crownColor || "#f59e0b";
+  var animal = props.animal || ""; // any animal emoji instead of dog
   var design = props.design || "real"; // earth design: real|classic|night
   var direction = (props.direction === "left" || props.direction === "counterclockwise" || props.direction === "ccw" || props.direction === "reverse") ? "left" : "right"; // any button, any direction // developer: left or right
   var gunColor = props.gunColor || "#111827"; // gun modify: color
@@ -576,7 +577,8 @@ function MeteorButton(props) {
           React.createElement("g", null,
             React.createElement("animateTransform", { attributeName: "transform", type: "rotate", dur: "0.5s", repeatCount: "indefinite", values: "22 20 4;-22 20 4;22 20 4" }),
             React.createElement("line", { x1: 20, y1: 4, x2: 20, y2: 16, stroke: "#374151", strokeWidth: 3.4, strokeLinecap: "round" })),
-          React.createElement("ellipse", { cx: -22, cy: 2, rx: 13, ry: 7, fill: "#d97706" }),
+          React.createElement("ellipse", { cx: -22, cy: 2, rx: 13, ry: 7, fill: animal ? "transparent" : "#d97706" }),
+          animal ? React.createElement("text", { x: -24, y: 4, fontSize: 24, textAnchor: "middle", dominantBaseline: "central" }, animal) : null,
           React.createElement("circle", { cx: -11, cy: -4, r: 6, fill: "#f59e0b" }),
           React.createElement("path", { d: "M -15 -9 L -12 -15 L -8 -9 Z", fill: "#92400e" }),
           React.createElement("path", { d: "M -34 0 Q -42 -8 -38 -14", fill: "none", stroke: "#92400e", strokeWidth: 3, strokeLinecap: "round" }),

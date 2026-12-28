@@ -455,3 +455,5 @@ import { PrinceDogWalk } from "prince-meteor-button";
 
 <PrinceDogWalk>Enroll Now</PrinceDogWalk>
 ```
+
+Any animal instead of dog: `<PrinceDogWalk animal="🐱" />` (cat, rabbit 🐰, horse 🐴 — any emoji).
