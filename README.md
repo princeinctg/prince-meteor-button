@@ -402,3 +402,6 @@ import { PrinceGalaxy } from "prince-meteor-button";
 
 <PrinceGalaxy>Enroll Now</PrinceGalaxy>
 ```
+
+
+Earth alternate designs: `<PrinceEarth design="real" />` (default), `design="classic"` (green), `design="night"` (dark).

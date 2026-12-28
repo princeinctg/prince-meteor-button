@@ -180,6 +180,7 @@ function MeteorButton(props) {
   var carModel = props.carModel || "sedan"; // sedan | sports | truck | bmw
   var bulletColor = props.bulletColor || "#fbbf24";
   var crownColor = props.crownColor || "#f59e0b";
+  var design = props.design || "real"; // earth design: real|classic|night
   var direction = (props.direction === "left" || props.direction === "counterclockwise" || props.direction === "ccw" || props.direction === "reverse") ? "left" : "right"; // any button, any direction // developer: left or right
   var gunColor = props.gunColor || "#111827"; // gun modify: color
   var gunSize = props.gunSize || 1; // gun modify: size
@@ -458,8 +459,8 @@ function MeteorButton(props) {
     icon !== "earth"
       ? null
       : React.createElement("g", null,
-          React.createElement("ellipse", { cx: box.w * 0.3, cy: box.h * 0.42, rx: 26, ry: 13, fill: "rgba(180,83,9,.8)" }),
-          React.createElement("ellipse", { cx: box.w * 0.66, cy: box.h * 0.62, rx: 30, ry: 14, fill: "rgba(21,128,61,.75)" }),
+          React.createElement("ellipse", { cx: box.w * 0.3, cy: box.h * 0.42, rx: 26, ry: 13, fill: design === "classic" ? "rgba(34,197,94,.8)" : design === "night" ? "rgba(30,41,59,.9)" : "rgba(180,83,9,.8)" }),
+          React.createElement("ellipse", { cx: box.w * 0.66, cy: box.h * 0.62, rx: 30, ry: 14, fill: design === "classic" ? "rgba(22,163,74,.8)" : design === "night" ? "rgba(15,23,42,.9)" : "rgba(21,128,61,.75)" }),
           React.createElement("ellipse", { cx: box.w * 0.52, cy: box.h * 0.3, rx: 18, ry: 9, fill: "rgba(255,255,255,.8)" }),
           React.createElement("ellipse", { cx: box.w * 0.82, cy: box.h * 0.34, rx: 14, ry: 8, fill: "rgba(255,255,255,.65)" }),
           React.createElement("path", { d: path, fill: "none", stroke: "#7dd3fc", strokeWidth: 3, strokeLinecap: "round", pathLength: 100, strokeDasharray: "14 86", style: { filter: "drop-shadow(0 0 6px #38bdf8)", animation: "prince-meteor-trail " + speed + "s linear infinite" + (direction === "left" ? " reverse" : "") } }),
