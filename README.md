@@ -369,3 +369,14 @@ import { PrinceMoonStar } from "prince-meteor-button";
 
 <PrinceMoonStar>Enroll Now</PrinceMoonStar>
 ```
+
+
+### 27. PrinceEarth 🌍
+
+Earth-like button — blue ocean, green continents inside, Earth + Moon orbit:
+
+```jsx
+import { PrinceEarth } from "prince-meteor-button";
+
+<PrinceEarth>Enroll Now</PrinceEarth>
+```
