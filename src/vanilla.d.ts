@@ -12,8 +12,8 @@ export interface MeteorButtonOptions {
   size?: "sm" | "md" | "lg";
   speed?: number;
   radius?: number;
-  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar" | "earth" | "jupiter" | "galaxy" | "stone";
-  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar" | "earth" | "jupiter" | "galaxy" | "stone";
+  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar" | "earth" | "jupiter" | "galaxy" | "stone" | "zigzag";
+  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar" | "earth" | "jupiter" | "galaxy" | "stone" | "zigzag";
   carModel?: "sedan" | "sports" | "truck" | "bmw";
   textSize?: number;
   carColor?: string;
@@ -174,5 +174,9 @@ export declare function createGalaxyButton(
 ): HTMLButtonElement | HTMLAnchorElement;
 
 export declare function createStoneButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+export declare function createZigzagButton(
   options?: MeteorButtonOptions
 ): HTMLButtonElement | HTMLAnchorElement;

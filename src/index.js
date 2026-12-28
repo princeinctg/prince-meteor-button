@@ -30,6 +30,7 @@ var CSS = [
   "@keyframes prince-king-color{to{filter:hue-rotate(360deg)}}",
   "@keyframes prince-king-water{0%,100%{border-radius:999px 999px 999px 999px;transform:translateY(0) scale(1,1)}25%{border-radius:60% 40% 55% 45%/100% 100% 100% 100%;transform:translateY(-2px) scale(1.02,.97)}50%{border-radius:45% 55% 40% 60%/100% 100% 100% 100%;transform:translateY(1px) scale(.98,1.03)}75%{border-radius:55% 45% 60% 40%/100% 100% 100% 100%;transform:translateY(-1px) scale(1.01,.98)}}",
   ".prince-king-water{animation:prince-king-water 3s ease-in-out infinite}",
+  ".prince-zigzag-btn{clip-path:polygon(4% 0,10% 18%,16% 0,22% 18%,28% 0,34% 18%,40% 0,46% 18%,52% 0,58% 18%,64% 0,70% 18%,76% 0,82% 18%,88% 0,94% 18%,100% 0,96% 50%,100% 100%,94% 82%,88% 100%,82% 82%,76% 100%,70% 82%,64% 100%,58% 82%,52% 100%,46% 82%,40% 100%,34% 82%,28% 100%,22% 82%,16% 100%,10% 82%,4% 100%,0 100%,4% 50%,0 0) !important}",
   ".prince-stone-btn{border-radius:42% 58% 38% 62%/58% 42% 64% 36% !important;clip-path:polygon(6% 22%,18% 6%,38% 12%,55% 2%,74% 10%,90% 4%,98% 28%,94% 52%,100% 74%,86% 92%,66% 84%,48% 98%,30% 88%,12% 96%,2% 72%,8% 48%,0% 34%);box-shadow:inset -8px -10px 18px rgba(0,0,0,.45),inset 6px 8px 14px rgba(255,255,255,.35),0 14px 28px -12px rgba(0,0,0,.6) !important}",
   ".prince-king-btn{animation:prince-king-color 4s linear infinite}",
   "@media (prefers-reduced-motion:reduce){.prince-meteor-btn__orbit *{animation:none!important}}"
@@ -296,7 +297,7 @@ function MeteorButton(props) {
                     dominantBaseline: "central",
                     style: { filter: "drop-shadow(0 0 6px " + meteorColor + ")" }
                   },
-                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter" || icon === "galaxy" || icon === "stone") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
+                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter" || icon === "galaxy" || icon === "stone" || icon === "zigzag") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
                 )
               ),
           React.createElement("animateMotion", {
@@ -535,6 +536,11 @@ function MeteorButton(props) {
             ? React.createElement("text", { x: box.w - 30, y: box.h / 2, fontSize: 19, textAnchor: "middle", dominantBaseline: "central", stroke: "none" }, "\uD83E\uDEA8")
             : React.createElement("text", { fontSize: 19, textAnchor: "middle", dominantBaseline: "central", stroke: "none" }, "\uD83E\uDEA8",
                 React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path }))),
+    // PrinceZigzag: lightning orbits zigzag button
+    icon !== "zigzag"
+      ? null
+      : React.createElement("text", { fontSize: 20, textAnchor: "middle", dominantBaseline: "central" }, "\u26A1",
+          React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path })),
     // PrinceSparkle: smaller sparkles follow around the radius
     icon !== "sparkle"
       ? null
@@ -608,7 +614,7 @@ function MeteorButton(props) {
     return function () { if (a) { a.pause(); a.src = ""; } };
   }, []);
 
-  var className = "prince-meteor-btn" + (icon === "stone" && design !== "smooth" ? " prince-stone-btn" : icon === "king" ? (" prince-king-water" + (!props.color ? " prince-king-btn" : "")) : "") + (props.className ? " " + props.className : "");
+  var className = "prince-meteor-btn" + (icon === "zigzag" ? " prince-zigzag-btn" : icon === "stone" && design !== "smooth" ? " prince-stone-btn" : icon === "king" ? (" prince-king-water" + (!props.color ? " prince-king-btn" : "")) : "") + (props.className ? " " + props.className : "");
 
   if (props.href) {
     return React.createElement(
@@ -822,3 +828,10 @@ function StoneButton(props) {
 }
 module.exports.StoneButton = StoneButton;
 module.exports.PrinceStone = StoneButton;
+
+// PrinceZigzag: zigzag-edge button
+function ZigzagButton(props) {
+  return MeteorButton(Object.assign({ icon: "zigzag", color: "#f59e0b", colorTo: "#dc2626" }, props || {}));
+}
+module.exports.ZigzagButton = ZigzagButton;
+module.exports.PrinceZigzag = ZigzagButton;
