@@ -298,7 +298,7 @@ function MeteorButton(props) {
                     dominantBaseline: "central",
                     style: { filter: "drop-shadow(0 0 6px " + meteorColor + ")" }
                   },
-                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter" || icon === "galaxy" || icon === "stone" || icon === "zigzag" || icon === "torn") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
+                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter" || icon === "galaxy" || icon === "stone" || icon === "zigzag" || icon === "torn" || icon === "dogwalk") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
                 )
               ),
           React.createElement("animateMotion", {
@@ -560,6 +560,15 @@ function MeteorButton(props) {
             React.createElement("path", { d: "M -11 7 L 13 -2 L -9 -3 Z", fill: "#e5e7eb", stroke: "#374151", strokeWidth: 1 }),
             React.createElement("circle", { cx: -12, cy: 8, r: 4.5, fill: "none", stroke: "#dc2626", strokeWidth: 2.4 })),
           React.createElement("circle", { cx: -4, cy: 0, r: 2, fill: "#111827" })),
+    // PrinceDogWalk: man walks holding dog leash around radius
+    icon !== "dogwalk"
+      ? null
+      : React.createElement("g", null,
+          React.createElement("path", { d: path, fill: "none", stroke: "#92400e", strokeWidth: 2, strokeLinecap: "round", pathLength: 100, strokeDasharray: "7 93", style: { animation: "prince-meteor-trail " + speed + "s linear infinite" + (direction === "left" ? " reverse" : "") } }),
+          React.createElement("text", { fontSize: 21, textAnchor: "middle", dominantBaseline: "central" }, "\uD83D\uDEB6",
+            React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path })),
+          React.createElement("text", { fontSize: 20, textAnchor: "middle", dominantBaseline: "central" }, "\uD83D\uDC15",
+            React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.93 + "s", repeatCount: "indefinite", path: path }))),
     // PrinceSparkle: smaller sparkles follow around the radius
     icon !== "sparkle"
       ? null
@@ -861,3 +870,10 @@ function TornButton(props) {
 }
 module.exports.TornButton = TornButton;
 module.exports.PrinceTorn = TornButton;
+
+// PrinceDogWalk: man walking dog on leash
+function DogWalkButton(props) {
+  return MeteorButton(Object.assign({ icon: "dogwalk", color: "#16a34a", colorTo: "#166534" }, props || {}));
+}
+module.exports.DogWalkButton = DogWalkButton;
+module.exports.PrinceDogWalk = DogWalkButton;

@@ -444,3 +444,14 @@ import { PrinceTorn } from "prince-meteor-button";
 <PrinceTorn>Enroll Now</PrinceTorn>
 ```
 Torn alter: `<PrinceTorn design="radius" />` — dashed radius line visible, scissors cut along it.
+
+
+### 33. PrinceDogWalk 🐕
+
+Man walks holding dog leash around the radius:
+
+```jsx
+import { PrinceDogWalk } from "prince-meteor-button";
+
+<PrinceDogWalk>Enroll Now</PrinceDogWalk>
+```
