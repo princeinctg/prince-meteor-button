@@ -294,7 +294,7 @@ function MeteorButton(props) {
                     dominantBaseline: "central",
                     style: { filter: "drop-shadow(0 0 6px " + meteorColor + ")" }
                   },
-                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
+                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
                 )
               ),
           React.createElement("animateMotion", {
@@ -429,7 +429,20 @@ function MeteorButton(props) {
           React.createElement("circle", { cx: box.w * 0.58, cy: box.h * 0.28, r: 4, fill: "rgba(180,83,9,.35)" }),
           React.createElement("circle", { cx: box.w * 0.4, cy: box.h * 0.7, r: 4.5, fill: "rgba(180,83,9,.3)" }),
           React.createElement("text", { fontSize: 20, textAnchor: "middle", dominantBaseline: "central" }, "\uD83E\uDD96",
+            React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path }))),
+    // PrinceMoonlight: moon design inside (craters), moon orbits
+    icon !== "moonlight"
+      ? null
+      : React.createElement("g", null,
+          React.createElement("ellipse", { cx: box.w / 2, cy: box.h / 2, rx: box.w / 2 - 12, ry: box.h / 2 - 5, fill: "rgba(226,232,240,.22)" }),
+          React.createElement("circle", { cx: box.w * 0.3, cy: box.h * 0.38, r: 7, fill: "rgba(148,163,184,.45)" }),
+          React.createElement("circle", { cx: box.w * 0.68, cy: box.h * 0.6, r: 9, fill: "rgba(148,163,184,.4)" }),
+          React.createElement("circle", { cx: box.w * 0.55, cy: box.h * 0.3, r: 5, fill: "rgba(148,163,184,.45)" }),
+          React.createElement("circle", { cx: box.w * 0.42, cy: box.h * 0.72, r: 5.5, fill: "rgba(148,163,184,.35)" }),
+          React.createElement("text", { fontSize: 20, textAnchor: "middle", dominantBaseline: "central" }, "\uD83C\uDF19",
             React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path })),
+          React.createElement("text", { fontSize: 13, textAnchor: "middle", dominantBaseline: "central" }, "\u2B50",
+            React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.94 + "s", repeatCount: "indefinite", path: path }))),
     // PrinceSparkle: smaller sparkles follow around the radius
     icon !== "sparkle"
       ? null
@@ -668,3 +681,10 @@ function DinoButton(props) {
 }
 module.exports.DinoButton = DinoButton;
 module.exports.PrinceDino = DinoButton;
+
+// PrinceMoonlight: moon design inside the button
+function MoonlightButton(props) {
+  return MeteorButton(Object.assign({ icon: "moonlight", color: "#334155", colorTo: "#0f172a" }, props || {}));
+}
+module.exports.MoonlightButton = MoonlightButton;
+module.exports.PrinceMoonlight = MoonlightButton;

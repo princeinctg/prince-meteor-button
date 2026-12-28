@@ -336,3 +336,14 @@ import { PrinceDino } from "prince-meteor-button";
 
 <PrinceDino>Enroll Now</PrinceDino>
 ```
+
+
+### 24. PrinceMoonlight 🌙
+
+Moon design inside the button (craters), moon + star orbit the radius:
+
+```jsx
+import { PrinceMoonlight } from "prince-meteor-button";
+
+<PrinceMoonlight>Enroll Now</PrinceMoonlight>
+```
