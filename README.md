@@ -292,7 +292,7 @@ import { PrinceSanta } from "prince-meteor-button";
 
 ### 20. PrinceKing 👑
 
-Crown orbits the radius and the button color keeps changing. Developer can select any color (then it stays that color):
+Crown orbits the radius, button color keeps changing, and the button wobbles like water 🌊 (no star). Developer can select any color (then it stays that color):
 
 ```jsx
 <PrinceKing color="#2563eb" colorTo="#7c3aed" textColor="#ffffff" crownColor="#f59e0b">Enroll Now</PrinceKing>

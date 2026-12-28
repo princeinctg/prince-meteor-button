@@ -24,6 +24,8 @@ var CSS = [
   ".prince-meteor-btn__orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}",
   ".prince-meteor-btn__label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px}",
   "@keyframes prince-king-color{to{filter:hue-rotate(360deg)}}",
+  "@keyframes prince-king-water{0%,100%{border-radius:999px 999px 999px 999px;transform:translateY(0) scale(1,1)}25%{border-radius:60% 40% 55% 45%/100% 100% 100% 100%;transform:translateY(-2px) scale(1.02,.97)}50%{border-radius:45% 55% 40% 60%/100% 100% 100% 100%;transform:translateY(1px) scale(.98,1.03)}75%{border-radius:55% 45% 60% 40%/100% 100% 100% 100%;transform:translateY(-1px) scale(1.01,.98)}}",
+  ".prince-king-water{animation:prince-king-water 3s ease-in-out infinite}",
   ".prince-king-btn{animation:prince-king-color 4s linear infinite}",
   "@media (prefers-reduced-motion:reduce){.prince-meteor-btn__orbit *{animation:none!important}}"
 ].join("");
@@ -111,7 +113,7 @@ function createMeteorButton(options) {
   else btn.type = options.type || "button";
   if (options.disabled) btn.disabled = true;
   btn.setAttribute("data-developer", "Prince \u2014 Bangladesh");
-  btn.className = "prince-meteor-btn" + ((icon === "king" && !options.color) ? " prince-king-btn" : "") + (options.className ? " " + options.className : "");
+  btn.className = "prince-meteor-btn" + (icon === "king" ? (" prince-king-water" + (!options.color ? " prince-king-btn" : "")) : "") + (options.className ? " " + options.className : "");
   btn.style.padding = size.padding;
   btn.style.fontSize = (options.textSize || options.fontSize || parseInt(size.fontSize, 10)) + "px";
   btn.style.color = textColor;
