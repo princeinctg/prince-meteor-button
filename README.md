@@ -329,7 +329,7 @@ import { PrincePlanets } from "prince-meteor-button";
 
 ### 23. PrinceDino 🦖🥚
 
-Dinosaur egg design inside the button, dinosaur + egg orbit the radius:
+Dinosaur egg design inside the button, dinosaur orbits the radius:
 
 ```jsx
 import { PrinceDino } from "prince-meteor-button";
