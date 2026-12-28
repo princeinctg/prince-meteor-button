@@ -347,3 +347,14 @@ import { PrinceMoonlight } from "prince-meteor-button";
 
 <PrinceMoonlight>Enroll Now</PrinceMoonlight>
 ```
+
+
+### 25. PrinceSaturn 🪐
+
+Saturn-color (golden) button, ring planet orbits. Developer can change color:
+
+```jsx
+import { PrinceSaturn } from "prince-meteor-button";
+
+<PrinceSaturn>Enroll Now</PrinceSaturn>
+```
