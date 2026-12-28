@@ -294,7 +294,7 @@ function MeteorButton(props) {
                     dominantBaseline: "central",
                     style: { filter: "drop-shadow(0 0 6px " + meteorColor + ")" }
                   },
-                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
+                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
                 )
               ),
           React.createElement("animateMotion", {
@@ -464,6 +464,19 @@ function MeteorButton(props) {
           React.createElement("ellipse", { cx: box.w * 0.82, cy: box.h * 0.34, rx: 14, ry: 8, fill: "rgba(34,197,94,.45)" }),
           React.createElement("path", { d: path, fill: "none", stroke: "#7dd3fc", strokeWidth: 3, strokeLinecap: "round", pathLength: 100, strokeDasharray: "14 86", style: { filter: "drop-shadow(0 0 6px #38bdf8)", animation: "prince-meteor-trail " + speed + "s linear infinite" + (direction === "left" ? " reverse" : "") } }),
           React.createElement("text", { fontSize: 20, textAnchor: "middle", dominantBaseline: "central" }, "\uD83D\uDEF0\uFE0F",
+            React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path }))),
+    // PrinceJupiter: exact Jupiter bands + Great Red Spot inside
+    icon !== "jupiter"
+      ? null
+      : React.createElement("g", null,
+          React.createElement("rect", { x: 0, y: box.h * 0.16, width: box.w, height: box.h * 0.14, fill: "rgba(217,164,120,.75)" }),
+          React.createElement("rect", { x: 0, y: box.h * 0.34, width: box.w, height: box.h * 0.16, fill: "rgba(194,105,62,.8)" }),
+          React.createElement("rect", { x: 0, y: box.h * 0.54, width: box.w, height: box.h * 0.13, fill: "rgba(245,230,205,.85)" }),
+          React.createElement("rect", { x: 0, y: box.h * 0.72, width: box.w, height: box.h * 0.14, fill: "rgba(176,124,88,.75)" }),
+          React.createElement("ellipse", { cx: box.w * 0.78, cy: box.h * 0.62, rx: 24, ry: 13, fill: "#ea580c" }),
+          React.createElement("ellipse", { cx: box.w * 0.78, cy: box.h * 0.62, rx: 14, ry: 8, fill: "#c2410c" }),
+          React.createElement("path", { d: path, fill: "none", stroke: "#fdba74", strokeWidth: 3, strokeLinecap: "round", pathLength: 100, strokeDasharray: "14 86", style: { filter: "drop-shadow(0 0 6px #fb923c)", animation: "prince-meteor-trail " + speed + "s linear infinite" + (direction === "left" ? " reverse" : "") } }),
+          React.createElement("text", { fontSize: 19, textAnchor: "middle", dominantBaseline: "central" }, "\uD83D\uDEF0\uFE0F",
             React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path }))),
     // PrinceSparkle: smaller sparkles follow around the radius
     icon !== "sparkle"
@@ -731,3 +744,10 @@ function EarthButton(props) {
 }
 module.exports.EarthButton = EarthButton;
 module.exports.PrinceEarth = EarthButton;
+
+// PrinceJupiter: Jupiter-color button
+function JupiterButton(props) {
+  return MeteorButton(Object.assign({ icon: "jupiter", color: "#e7c9a9", colorTo: "#b07c58", textColor: "#431407" }, props || {}));
+}
+module.exports.JupiterButton = JupiterButton;
+module.exports.PrinceJupiter = JupiterButton;

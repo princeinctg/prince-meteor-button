@@ -380,3 +380,14 @@ import { PrinceEarth } from "prince-meteor-button";
 
 <PrinceEarth>Enroll Now</PrinceEarth>
 ```
+
+
+### 28. PrinceJupiter 🟠
+
+Jupiter-color button — cream/orange/brown bands + Great Red Spot, satellite light orbits:
+
+```jsx
+import { PrinceJupiter } from "prince-meteor-button";
+
+<PrinceJupiter>Enroll Now</PrinceJupiter>
+```
