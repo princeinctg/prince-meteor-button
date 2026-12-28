@@ -64,6 +64,8 @@ export interface MeteorButtonProps
   autoMusic?: boolean;
   /** Loop the custom music */
   loopMusic?: boolean;
+  /** PrinceKing: optional orbiting star */
+  showStar?: boolean;
   href?: string;
   /** Your own classes — Tailwind CSS works */
   className?: string;

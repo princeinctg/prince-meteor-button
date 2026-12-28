@@ -298,4 +298,5 @@ Crown orbits the radius and the button color keeps changing:
 import { PrinceKing } from "prince-meteor-button";
 
 <PrinceKing>Enroll Now</PrinceKing>
+<PrinceKing showStar>Enroll Now</PrinceKing>  {/* optional star ⭐ */}
 ```
