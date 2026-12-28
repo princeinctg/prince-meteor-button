@@ -545,7 +545,7 @@ function MeteorButton(props) {
     // PrinceTorn: scissors orbit torn button
     icon !== "torn"
       ? null
-      : React.createElement("g", null,
+      : React.createElement("g", { transform: "translate(" + box.w / 2 + " " + box.h / 2 + ") scale(0.93 0.8) translate(" + -box.w / 2 + " " + -box.h / 2 + ")" },
           React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path, rotate: "auto" }),
           React.createElement("g", null,
             React.createElement("animateTransform", { attributeName: "transform", type: "rotate", dur: "0.45s", repeatCount: "indefinite", values: "-16;4;-16" }),
