@@ -546,7 +546,7 @@ function MeteorButton(props) {
     icon !== "torn"
       ? null
       : React.createElement("text", { fontSize: 19, textAnchor: "middle", dominantBaseline: "central" }, "\u2702\uFE0F",
-          React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path })),
+          React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path, rotate: "auto" })),
     // PrinceSparkle: smaller sparkles follow around the radius
     icon !== "sparkle"
       ? null
