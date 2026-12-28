@@ -432,3 +432,14 @@ import { PrinceZigzag } from "prince-meteor-button";
 
 <PrinceZigzag>Enroll Now</PrinceZigzag>
 ```
+
+
+### 32. PrinceTorn ✂️
+
+Torn-paper edge button, scissors orbit:
+
+```jsx
+import { PrinceTorn } from "prince-meteor-button";
+
+<PrinceTorn>Enroll Now</PrinceTorn>
+```
