@@ -294,7 +294,7 @@ function MeteorButton(props) {
                     dominantBaseline: "central",
                     style: { filter: "drop-shadow(0 0 6px " + meteorColor + ")" }
                   },
-                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
+                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter" || icon === "galaxy") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
                 )
               ),
           React.createElement("animateMotion", {
@@ -477,6 +477,51 @@ function MeteorButton(props) {
           React.createElement("ellipse", { cx: box.w * 0.78, cy: box.h * 0.62, rx: 14, ry: 8, fill: "#c2410c" }),
           React.createElement("path", { d: path, fill: "none", stroke: "#fff7ed", strokeWidth: 4, strokeLinecap: "round", pathLength: 100, strokeDasharray: "14 86", style: { filter: "drop-shadow(0 0 6px #fb923c)", animation: "prince-meteor-trail " + speed + "s linear infinite" + (direction === "left" ? " reverse" : "") } }),
           React.createElement("text", { fontSize: 19, textAnchor: "middle", dominantBaseline: "central" }, "\uD83D\uDEF0\uFE0F",
+            React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path }))),
+    // PrinceGalaxy: galaxy effect inside, star orbits
+    icon !== "galaxy"
+      ? null
+      : React.createElement("g", null,
+          React.createElement("ellipse", { cx: box.w * 0.5, cy: box.h * 0.5, rx: box.w * 0.34, ry: box.h * 0.34, fill: "rgba(168,85,247,.45)" }),
+          React.createElement("ellipse", { cx: box.w * 0.5, cy: box.h * 0.5, rx: box.w * 0.2, ry: box.h * 0.24, fill: "rgba(236,72,153,.4)" }),
+          React.createElement("ellipse", { cx: box.w * 0.5, cy: box.h * 0.5, rx: box.w * 0.09, ry: box.h * 0.15, fill: "rgba(255,255,255,.75)" }),
+          React.createElement("circle", { cx: box.w * 0.33799999999999997, cy: box.h * 0.207, r: 2.0, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.107, cy: box.h * 0.53, r: 1.6, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.09300000000000001, cy: box.h * 0.506, r: 1.1, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.439, cy: box.h * 0.139, r: 1.1, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.431, cy: box.h * 0.775, r: 1.2, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.245, cy: box.h * 0.607, r: 2.5, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.5710000000000001, cy: box.h * 0.413, r: 2.6, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.083, cy: box.h * 0.8009999999999999, r: 1.5, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.17300000000000001, cy: box.h * 0.179, r: 1.5, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.7909999999999999, cy: box.h * 0.23199999999999998, r: 1.9, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.628, cy: box.h * 0.39299999999999996, r: 1.9, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.098, cy: box.h * 0.13, r: 1.3, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.6659999999999999, cy: box.h * 0.439, r: 1.5, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.579, cy: box.h * 0.461, r: 1.5, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.7709999999999999, cy: box.h * 0.667, r: 1.4, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.568, cy: box.h * 0.521, r: 2.4, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.711, cy: box.h * 0.322, r: 2.6, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.149, cy: box.h * 0.431, r: 2.2, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.18, cy: box.h * 0.491, r: 1.1, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.655, cy: box.h * 0.722, r: 1.9, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.845, cy: box.h * 0.344, r: 2.1, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.5870000000000001, cy: box.h * 0.5670000000000001, r: 1.7, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.813, cy: box.h * 0.8740000000000001, r: 1.8, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.6509999999999999, cy: box.h * 0.131, r: 2.1, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.635, cy: box.h * 0.914, r: 2.3, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.302, cy: box.h * 0.40399999999999997, r: 2.1, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.061, cy: box.h * 0.46799999999999997, r: 1.3, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.14800000000000002, cy: box.h * 0.13, r: 2.2, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.159, cy: box.h * 0.28800000000000003, r: 1.6, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.8420000000000001, cy: box.h * 0.14800000000000002, r: 1.7, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.545, cy: box.h * 0.8220000000000001, r: 2.3, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.835, cy: box.h * 0.314, r: 1.7, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.37, cy: box.h * 0.823, r: 2.5, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.179, cy: box.h * 0.228, r: 1.4, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.255, cy: box.h * 0.48700000000000004, r: 1.9, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("circle", { cx: box.w * 0.282, cy: box.h * 0.083, r: 1.7, fill: "#ffffff", opacity: 0.9 }),
+          React.createElement("text", { fontSize: 20, textAnchor: "middle", dominantBaseline: "central" }, "\u2B50",
             React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path }))),
     // PrinceSparkle: smaller sparkles follow around the radius
     icon !== "sparkle"
@@ -751,3 +796,10 @@ function JupiterButton(props) {
 }
 module.exports.JupiterButton = JupiterButton;
 module.exports.PrinceJupiter = JupiterButton;
+
+// PrinceGalaxy: galaxy effect button
+function GalaxyButton(props) {
+  return MeteorButton(Object.assign({ icon: "galaxy", color: "#1e1b4b", colorTo: "#581c87" }, props || {}));
+}
+module.exports.GalaxyButton = GalaxyButton;
+module.exports.PrinceGalaxy = GalaxyButton;

@@ -391,3 +391,14 @@ import { PrinceJupiter } from "prince-meteor-button";
 
 <PrinceJupiter>Enroll Now</PrinceJupiter>
 ```
+
+
+### 29. PrinceGalaxy 🌌
+
+Galaxy effect inside — purple/pink nebula + stars, star orbits:
+
+```jsx
+import { PrinceGalaxy } from "prince-meteor-button";
+
+<PrinceGalaxy>Enroll Now</PrinceGalaxy>
+```
