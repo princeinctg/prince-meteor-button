@@ -443,3 +443,4 @@ import { PrinceTorn } from "prince-meteor-button";
 
 <PrinceTorn>Enroll Now</PrinceTorn>
 ```
+Torn alter: `<PrinceTorn design="radius" />` — dashed radius line visible, scissors cut along it.

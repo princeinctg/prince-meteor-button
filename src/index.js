@@ -542,6 +542,10 @@ function MeteorButton(props) {
       ? null
       : React.createElement("text", { fontSize: 20, textAnchor: "middle", dominantBaseline: "central" }, "\u26A1",
           React.createElement("animateMotion", { dur: speed + "s", repeatCount: "indefinite", path: path })),
+    // PrinceTorn alter: design="radius" shows dashed radius line
+    icon !== "torn" || design !== "radius"
+      ? null
+      : React.createElement("path", { d: path, fill: "none", stroke: "rgba(220,38,38,.45)", strokeWidth: 1.6, strokeDasharray: "4 5", transform: "translate(" + box.w / 2 + " " + box.h / 2 + ") scale(0.93 0.8) translate(" + -box.w / 2 + " " + -box.h / 2 + ")" }),
     // PrinceTorn: scissors orbit torn button
     icon !== "torn"
       ? null

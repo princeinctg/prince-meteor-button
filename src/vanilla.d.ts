@@ -31,7 +31,7 @@ export interface MeteorButtonOptions {
   /** Show the target the bullet hits. Default false */
   showTarget?: boolean;
   /** Orbit direction: "right" (clockwise, default) or "left" */
-  design?: "real" | "classic" | "night" | "static" | "orbit" | "plain" | "smooth";
+  design?: "real" | "classic" | "night" | "static" | "orbit" | "plain" | "smooth" | "radius";
   direction?: "left" | "right" | "clockwise" | "counterclockwise" | "ccw" | "reverse";
   /** Click sound (jingle bells). Default ON for PrinceSanta, OFF for others */
   sound?: boolean | string;
