@@ -415,9 +415,9 @@ function MeteorButton(props) {
           React.createElement("path", { d: path, fill: "none", stroke: "#facc15", strokeWidth: 2.5, strokeLinecap: "round", pathLength: 100, strokeDasharray: "16 84", opacity: 0.75, style: { filter: "drop-shadow(0 0 5px #facc15)", animation: "prince-meteor-trail " + speed + "s linear infinite" + (direction === "left" ? " reverse" : "") } }),
           React.createElement("text", { fontSize: 14, textAnchor: "middle", dominantBaseline: "central", opacity: 0.65 }, "\u2B50",
             React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.95 + "s", repeatCount: "indefinite", path: path })),
-          React.createElement("text", { fontSize: 11, textAnchor: "middle", dominantBaseline: "central", opacity: 0.4 }, "\u2B50",
+          React.createElement("text", { fontSize: 13, textAnchor: "middle", dominantBaseline: "central", opacity: 0.55 }, "\u2B50",
             React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.91 + "s", repeatCount: "indefinite", path: path })),
-          React.createElement("text", { fontSize: 8, textAnchor: "middle", dominantBaseline: "central", opacity: 0.2 }, "\u2B50",
+          React.createElement("text", { fontSize: 11, textAnchor: "middle", dominantBaseline: "central", opacity: 0.45 }, "\u2B50",
             React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.87 + "s", repeatCount: "indefinite", path: path }))),
     // PrinceSparkle: smaller sparkles follow around the radius
     icon !== "sparkle"
