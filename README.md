@@ -468,3 +468,4 @@ import { PrinceRain } from "prince-meteor-button";
 
 <PrinceRain>Enroll Now</PrinceRain>
 ```
+Rain alternate: `<PrinceRain design="static" />` — clouds stay still.
