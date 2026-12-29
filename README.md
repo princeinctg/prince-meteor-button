@@ -457,3 +457,14 @@ import { PrinceDogWalk } from "prince-meteor-button";
 ```
 
 Any animal instead of dog: `<PrinceDogWalk animal="🐱" />` (cat, rabbit 🐰, horse 🐴 — any emoji).
+
+
+### 34. PrinceRain 🌧️
+
+Rain falls inside, lightning flashes:
+
+```jsx
+import { PrinceRain } from "prince-meteor-button";
+
+<PrinceRain>Enroll Now</PrinceRain>
+```
