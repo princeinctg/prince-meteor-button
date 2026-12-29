@@ -279,6 +279,195 @@ function innerSpiderWebSvg(w, h, radius, webColor, clipId) {
   return out;
 }
 
+// PrinceForest click sound: realistic tiger roar/growl (WebAudio synth,
+// kono audio file lage na) — low growl fundamental ~70-120Hz + harmonics,
+// formant filter, amplitude-modulation growl, noise breath, ~1.2s roar swell.
+// Eta code-synthesized, real tiger recording na. sound={false} dile off,
+// music="..." dile developer er nijer sound bajbe (override).
+function playForest() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = playForest.ctx || (playForest.ctx = new AC());
+    if (ctx.state === "suspended") ctx.resume();
+    var t = ctx.currentTime + 0.01;
+    var dur = 1.25;
+    var master = ctx.createGain(); master.gain.value = 0.9;
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.ratio.value = 6;
+    master.connect(comp); comp.connect(ctx.destination);
+    // Roar envelope: swell up, sustain growl, decay
+    var env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t);
+    env.gain.exponentialRampToValueAtTime(0.5, t + 0.22);
+    env.gain.setValueAtTime(0.5, t + 0.55);
+    env.gain.exponentialRampToValueAtTime(0.28, t + 0.9);
+    env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    // Formant / throat filter: dark, chesty roar body
+    var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.8;
+    lp.frequency.setValueAtTime(420, t);
+    lp.frequency.exponentialRampToValueAtTime(950, t + 0.3);
+    lp.frequency.exponentialRampToValueAtTime(380, t + dur);
+    var formant = ctx.createBiquadFilter(); formant.type = "peaking";
+    formant.frequency.value = 520; formant.Q.value = 1.1; formant.gain.value = 7;
+    lp.connect(formant); formant.connect(env); env.connect(master);
+    // Growl amplitude modulation (~24Hz throat flutter + slow 7Hz pulse)
+    var am = ctx.createGain(); am.gain.value = 0.78; am.connect(lp);
+    [[24, 0.22], [7, 0.12]].forEach(function (m) {
+      var lfo = ctx.createOscillator(), lg = ctx.createGain();
+      lfo.type = "sine"; lfo.frequency.value = m[0]; lg.gain.value = m[1];
+      lfo.connect(lg); lg.connect(am.gain); lfo.start(t); lfo.stop(t + dur + 0.05);
+    });
+    // Fundamental sweep 78 -> 118 -> 72 Hz with harmonics (saw + sub sine)
+    [[1, "sawtooth", 0.55], [2, "sawtooth", 0.28], [3, "triangle", 0.18], [4, "triangle", 0.09], [0.5, "sine", 0.5]].forEach(function (h) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = h[1];
+      o.frequency.setValueAtTime(78 * h[0], t);
+      o.frequency.exponentialRampToValueAtTime(118 * h[0], t + 0.32);
+      o.frequency.exponentialRampToValueAtTime(96 * h[0], t + 0.7);
+      o.frequency.exponentialRampToValueAtTime(72 * h[0], t + dur);
+      // Pitch jitter: golay kapuni, real growl er moto rough
+      var jl = ctx.createOscillator(), jg = ctx.createGain();
+      jl.type = "sine"; jl.frequency.value = 31; jg.gain.value = 2.2 * h[0];
+      jl.connect(jg); jg.connect(o.frequency); jl.start(t); jl.stop(t + dur + 0.05);
+      g.gain.value = h[2];
+      o.connect(g); g.connect(am); o.start(t); o.stop(t + dur + 0.05);
+    });
+    // Breath / hiss noise: mukh theke hawa ber howar shobdo
+    var len = Math.floor(ctx.sampleRate * dur);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0), last = 0;
+    for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1; last = (last + 0.06 * w) / 1.06; d[i] = last * 3.2; }
+    var src = ctx.createBufferSource(); src.buffer = buf;
+    var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.55;
+    bp.frequency.setValueAtTime(380, t);
+    bp.frequency.exponentialRampToValueAtTime(780, t + 0.35);
+    bp.frequency.exponentialRampToValueAtTime(340, t + dur);
+    var ng = ctx.createGain(); ng.gain.value = 0.5;
+    src.connect(bp); bp.connect(ng); ng.connect(am);
+    src.start(t); src.stop(t + dur + 0.05);
+  } catch (e) {}
+}
+
+// PrinceForest: button er vitore ghono bon — onek gach (pine + gol gach),
+// jhop, ghas, pata, jonaki. Sob code-drawn, button er vitore clip kora.
+function forestTreeSvg(x, baseY, s, color) {
+  var dark = "rgba(2,44,34,.85)";
+  return '<rect x="' + (x - 1.6 * s) + '" y="' + (baseY - 7 * s) + '" width="' + (3.2 * s) + '" height="' + (8 * s) + '" rx="' + (1.2 * s) + '" fill="#451a03"/>' +
+    '<path d="M ' + x + ' ' + (baseY - 34 * s) + ' L ' + (x + 10 * s) + ' ' + (baseY - 16 * s) + ' L ' + (x + 5 * s) + ' ' + (baseY - 16 * s) + ' L ' + (x + 12 * s) + ' ' + (baseY - 4 * s) + ' L ' + (x - 12 * s) + ' ' + (baseY - 4 * s) + ' L ' + (x - 5 * s) + ' ' + (baseY - 16 * s) + ' L ' + (x - 10 * s) + ' ' + (baseY - 16 * s) + ' Z" fill="' + color + '" stroke="' + dark + '" stroke-width="0.8"/>' +
+    '<path d="M ' + x + ' ' + (baseY - 34 * s) + ' L ' + (x + 6 * s) + ' ' + (baseY - 20 * s) + ' L ' + x + ' ' + (baseY - 20 * s) + ' Z" fill="rgba(167,243,208,.45)"/>';
+}
+function forestRoundTreeSvg(x, baseY, s, color) {
+  var dark = "rgba(2,44,34,.85)";
+  return '<path d="M ' + (x - 1.8 * s) + ' ' + baseY + ' Q ' + x + ' ' + (baseY - 10 * s) + ' ' + (x + 1.8 * s) + ' ' + baseY + ' Z" fill="#451a03"/>' +
+    '<circle cx="' + x + '" cy="' + (baseY - 17 * s) + '" r="' + (10.5 * s) + '" fill="' + color + '" stroke="' + dark + '" stroke-width="0.8"/>' +
+    '<circle cx="' + (x - 8 * s) + '" cy="' + (baseY - 11 * s) + '" r="' + (7 * s) + '" fill="' + color + '" opacity="0.92"/>' +
+    '<circle cx="' + (x + 8 * s) + '" cy="' + (baseY - 11 * s) + '" r="' + (7 * s) + '" fill="' + color + '" opacity="0.92"/>' +
+    '<circle cx="' + (x - 3.5 * s) + '" cy="' + (baseY - 21 * s) + '" r="' + (3.4 * s) + '" fill="rgba(167,243,208,.5)"/>' +
+    '<circle cx="' + (x + 4 * s) + '" cy="' + (baseY - 14 * s) + '" r="' + (1.5 * s) + '" fill="#fde68a"/>' +
+    '<circle cx="' + (x - 6 * s) + '" cy="' + (baseY - 12 * s) + '" r="' + (1.3 * s) + '" fill="#fda4af"/>';
+}
+var forestSeq = 0;
+function innerForestSvg(w, h, radius, treeColor, clipId) {
+  var out = '<defs><clipPath id="' + clipId + '"><rect x="1" y="1" width="' + Math.max(0, w - 2) + '" height="' + Math.max(0, h - 2) + '" rx="' + Math.max(2, Math.min(radius, h / 2 - 1)) + '"/></clipPath>' +
+    // Lekhar pichone norom dark backdrop (majhe ghono, pase fade)
+    '<radialGradient id="' + clipId + '-textshade" cx="50%" cy="50%" r="50%">' +
+    '<stop offset="0%" stop-color="#011a12" stop-opacity="0.68"/>' +
+    '<stop offset="55%" stop-color="#011a12" stop-opacity="0.55"/>' +
+    '<stop offset="100%" stop-color="#011a12" stop-opacity="0"/></radialGradient></defs>' +
+    '<g clip-path="url(#' + clipId + ')">' +
+    '<ellipse cx="' + (w * 0.5) + '" cy="' + (-h * 0.35) + '" rx="' + (w * 0.55) + '" ry="' + (h * 0.75) + '" fill="rgba(167,243,208,.20)"/>';
+  [0.06, 0.16, 0.27, 0.38, 0.5, 0.62, 0.73, 0.84, 0.94].forEach(function (fx, i) {
+    // Lekhar pichoner (majher) gach halka, jate likha pora jay
+    var centre = fx > 0.3 && fx < 0.7;
+    out += forestTreeSvg(w * fx, h * 0.86, 0.52 + (i % 3) * 0.07, centre ? "rgba(16,185,129,.30)" : "rgba(16,185,129,.55)");
+  });
+  [0.11, 0.33, 0.67, 0.89].forEach(function (fx) {
+    var centre = fx > 0.3 && fx < 0.7;
+    out += forestRoundTreeSvg(w * fx, h * 0.98, 0.62, centre ? "rgba(5,150,105,.55)" : "rgba(5,150,105,.88)");
+  });
+  [[0.045, 1.05], [0.2, 0.82], [0.8, 0.82], [0.955, 1.05]].forEach(function (t) {
+    out += forestTreeSvg(w * t[0], h * 1.04, t[1], treeColor);
+  });
+  [0.08, 0.24, 0.42, 0.58, 0.76, 0.92].forEach(function (fx) {
+    out += '<ellipse cx="' + (w * fx) + '" cy="' + (h * 0.97) + '" rx="13" ry="6" fill="rgba(21,128,61,.9)"/>' +
+      '<path d="M ' + (w * fx - 8) + ' ' + h + ' Q ' + (w * fx - 10) + ' ' + (h * 0.82) + ' ' + (w * fx - 13) + ' ' + (h * 0.78) +
+      ' M ' + (w * fx) + ' ' + h + ' Q ' + (w * fx) + ' ' + (h * 0.8) + ' ' + (w * fx + 3) + ' ' + (h * 0.74) +
+      ' M ' + (w * fx + 8) + ' ' + h + ' Q ' + (w * fx + 10) + ' ' + (h * 0.84) + ' ' + (w * fx + 13) + ' ' + (h * 0.8) +
+      '" fill="none" stroke="#4ade80" stroke-width="1.6" stroke-linecap="round"/>';
+  });
+  [[0.18, 0.22], [0.46, 0.14], [0.7, 0.2], [0.86, 0.34]].forEach(function (p) {
+    out += '<path d="M ' + (w * p[0]) + ' ' + (h * p[1]) + ' q 5 -6 10 -4 q -2 7 -10 4 Z" fill="rgba(134,239,172,.85)"/>';
+  });
+  [[0.3, 0.3], [0.56, 0.24], [0.78, 0.42]].forEach(function (p, i) {
+    out += '<circle cx="' + (w * p[0]) + '" cy="' + (h * p[1]) + '" r="1.7" fill="#fef08a" style="filter:drop-shadow(0 0 4px #fde047)"><animate attributeName="opacity" dur="' + (1.6 + i * 0.5) + 's" repeatCount="indefinite" values="1;.25;1"/></circle>';
+  });
+  // Sob seshe lekhar pichone dark backdrop — gach thakbe, likha clear hobe
+  out += '<ellipse cx="' + (w / 2) + '" cy="' + (h / 2) + '" rx="' + (w * 0.44) + '" ry="' + (h * 0.56) + '" fill="url(#' + clipId + '-textshade)"/>';
+  return out + "</g>";
+}
+
+// PrinceForest click: sundor code-drawn bagh button er border/radius
+// borabor hete ghure ekbar. Constant ghure na — sudhu click korle ashe,
+// paa step kore, mukh travel direction e (rotate=auto).
+function forestTigerSvg(path, speed, tigerColor) {
+  var dur = Math.max(3, speed * 1.4);
+  function leg(x, phase) {
+    return '<g><animateTransform attributeName="transform" type="rotate" dur="0.42s" begin="' + (phase ? "-0.21s" : "0s") + '" repeatCount="indefinite" values="-24 ' + x + ' 6;24 ' + x + ' 6;-24 ' + x + ' 6"/>' +
+      '<path d="M ' + x + ' 6 L ' + x + ' 17" stroke="' + tigerColor + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M ' + (x - 2.5) + ' 11 L ' + (x + 2.5) + ' 11" stroke="#111827" stroke-width="2" stroke-linecap="round"/>' +
+      '<ellipse cx="' + (x + 1.5) + '" cy="17.5" rx="4" ry="2.2" fill="#fff7ed"/></g>';
+  }
+  var stripes = [-19, -11, -3, 5, 13].map(function (x) {
+    return '<path d="M ' + x + ' -12 Q ' + (x + 3) + ' -4 ' + x + ' 3" fill="none" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>';
+  }).join("");
+  return '<g opacity="0" style="filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))">' +
+    '<animate attributeName="opacity" dur="' + dur + 's" repeatCount="1" fill="freeze" values="0;1;1;0" keyTimes="0;0.08;0.9;1"/>' +
+    '<animateMotion dur="' + dur + 's" repeatCount="1" fill="freeze" rotate="auto" path="' + path + '"/>' +
+    '<g transform="scale(0.82)"><g>' +
+    '<animateTransform attributeName="transform" type="translate" dur="0.42s" repeatCount="indefinite" values="0 0;0 -1.6;0 0"/>' +
+    '<path d="M -24 -4 Q -38 -12 -36 -24" fill="none" stroke="' + tigerColor + '" stroke-width="5" stroke-linecap="round">' +
+    '<animate attributeName="d" dur="0.84s" repeatCount="indefinite" values="M -24 -4 Q -38 -12 -36 -24;M -24 -4 Q -40 -6 -38 -18;M -24 -4 Q -38 -12 -36 -24"/></path>' +
+    '<circle cx="-36" cy="-24" r="3.4" fill="#111827"/>' +
+    leg(-17, 1) + leg(15, 0) +
+    '<ellipse cx="0" cy="0" rx="27" ry="13" fill="' + tigerColor + '"/>' +
+    '<ellipse cx="2" cy="5" rx="19" ry="7.5" fill="#fff7ed"/>' +
+    '<ellipse cx="-6" cy="-6" rx="15" ry="5" fill="rgba(255,255,255,.35)"/>' +
+    stripes + leg(-11, 0) + leg(20, 1) +
+    '<circle cx="25" cy="-15" r="5.5" fill="' + tigerColor + '" stroke="#111827" stroke-width="1.4"/>' +
+    '<circle cx="25" cy="-15" r="2.6" fill="#fda4af"/>' +
+    '<circle cx="37" cy="-14" r="5.5" fill="' + tigerColor + '" stroke="#111827" stroke-width="1.4"/>' +
+    '<circle cx="37" cy="-14" r="2.6" fill="#fda4af"/>' +
+    '<circle cx="31" cy="-6" r="13.5" fill="' + tigerColor + '"/>' +
+    '<ellipse cx="34" cy="0" rx="9" ry="7" fill="#fff7ed"/>' +
+    '<path d="M 24 -18 Q 27 -12 25 -8 M 31 -19 Q 32 -13 31 -9 M 38 -18 Q 36 -12 38 -8" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<circle cx="28" cy="-9" r="2.5" fill="#14532d"/><circle cx="37" cy="-9" r="2.5" fill="#14532d"/>' +
+    '<circle cx="28.8" cy="-9.8" r="0.9" fill="#ffffff"/><circle cx="37.8" cy="-9.8" r="0.9" fill="#ffffff"/>' +
+    '<path d="M 36 -3 L 41 -3 L 38.5 0.5 Z" fill="#be123c"/>' +
+    '<path d="M 38.5 0.5 Q 38.5 4 35 4.5 M 38.5 0.5 Q 39 4 42 4" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round"/>' +
+    '<path d="M 41 -1 L 49 -3 M 41 1 L 49 1 M 40 3 L 47 6" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.1" stroke-linecap="round"/>' +
+    "</g></g></g>";
+}
+function walkForestTiger(btn, direction, speed, tigerColor, radius) {
+  try {
+    var r = btn.getBoundingClientRect();
+    var w = Math.max(120, r.width), h = Math.max(40, r.height);
+    var padX = 60, padY = 34;
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", (-padX) + " " + (-padY) + " " + (w + padX * 2) + " " + (h + padY * 2));
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.cssText = "position:absolute;left:" + (-padX) + "px;top:" + (-padY) + "px;width:" + (w + padX * 2) + "px;height:" + (h + padY * 2) + "px;pointer-events:none;overflow:visible;z-index:2";
+    var r0 = Math.max(2, Math.min(radius, h / 2, w / 2));
+    var path = direction === "left"
+      ? "M " + (w - r0) + " 0 H " + r0 + " A " + r0 + " " + r0 + " 0 0 0 0 " + r0 + " V " + (h - r0) + " A " + r0 + " " + r0 + " 0 0 0 " + r0 + " " + h + " H " + (w - r0) + " A " + r0 + " " + r0 + " 0 0 0 " + w + " " + (h - r0) + " V " + r0 + " A " + r0 + " " + r0 + " 0 0 0 " + (w - r0) + " 0 Z"
+      : "M " + r0 + " 0 H " + (w - r0) + " A " + r0 + " " + r0 + " 0 0 1 " + w + " " + r0 + " V " + (h - r0) + " A " + r0 + " " + r0 + " 0 0 1 " + (w - r0) + " " + h + " H " + r0 + " A " + r0 + " " + r0 + " 0 0 1 0 " + (h - r0) + " V " + r0 + " A " + r0 + " " + r0 + " 0 0 1 " + r0 + " 0 Z";
+    svg.innerHTML = forestTigerSvg(path, speed, tigerColor);
+    btn.appendChild(svg);
+    setTimeout(function () { if (svg.parentNode) svg.parentNode.removeChild(svg); }, Math.max(3, speed * 1.4) * 1000 + 80);
+  } catch (e) {}
+}
+
+
 function createMeteorButton(options) {
   options = options || {};
   if (typeof document === "undefined") {
@@ -304,6 +493,9 @@ function createMeteorButton(options) {
   var webColor = options.webColor || "#ffffff"; // PrinceSpider web color
   var spiderClipId = "prince-spider-web-" + (++spiderWebSeq);
   var spiderColor = options.spiderColor || "#b91c1c"; // PrinceSpider body color
+  var treeColor = options.treeColor || "#15803d"; // PrinceForest tree color
+  var tigerColor = options.tigerColor || "#f59e0b"; // PrinceForest tiger color
+  var forestClipId = "prince-forest-" + (++forestSeq);
   var design = options.design || "real";
   var direction = (options.direction === "left" || options.direction === "counterclockwise" || options.direction === "ccw" || options.direction === "reverse") ? "left" : "right"; // any button, any direction
   var gunColor = options.gunColor || "#111827";
@@ -321,12 +513,15 @@ function createMeteorButton(options) {
   btn.setAttribute("data-developer", "Prince \u2014 Bangladesh");
   btn.className = "prince-meteor-btn" + (icon === "torn" ? " prince-torn-btn" : icon === "zigzag" ? " prince-zigzag-btn" : icon === "stone" && design !== "smooth" ? " prince-stone-btn" : icon === "king" ? (" prince-king-water" + (!options.color ? " prince-king-btn" : "")) : "") + (options.className ? " " + options.className : "");
   btn.style.padding = size.padding;
-  btn.style.fontSize = (options.textSize || options.fontSize || parseInt(size.fontSize, 10)) + "px";
+  btn.style.fontSize = (options.textSize || options.fontSize || (parseInt(size.fontSize, 10) + (icon === "forest" ? 1 : 0))) + "px";
+  if (icon === "forest") { btn.style.fontWeight = "800"; btn.style.letterSpacing = "0.01em"; }
   btn.style.color = textColor;
   btn.style.borderRadius = radius + "px";
-  btn.style.background = "linear-gradient(135deg," + color + "," + colorTo + ")";
-  btn.style.boxShadow = "0 10px 30px -8px " + color;
+  btn.style.background = icon === "forest" ? "linear-gradient(180deg," + color + "," + colorTo + ")" : "linear-gradient(135deg," + color + "," + colorTo + ")";
+  btn.style.boxShadow = icon === "forest" ? "0 10px 28px rgba(6,95,70,.5), inset 0 1px 0 rgba(255,255,255,.25)" : "0 10px 30px -8px " + color;
+  if (icon === "forest") btn.style.border = "1px solid rgba(167,243,208,.5)";
   if (icon === "spider") btn.style.textShadow = "0 1px 6px rgba(8,4,32,.75), 0 0 2px rgba(8,4,32,.9)";
+  if (icon === "forest") btn.style.textShadow = "0 1px 2px rgba(0,0,0,.95), 0 2px 6px rgba(0,0,0,.9), 0 0 14px rgba(1,26,18,.95), 0 0 3px rgba(236,253,245,.35)";
   if (options.onClick) btn.addEventListener("click", options.onClick);
 
   function orbitPath(w, h, inset) {
@@ -379,7 +574,7 @@ function createMeteorButton(options) {
           '<text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83D\uDE83<animateMotion dur="' + speed + 's" begin="-' + speed * 0.94 + 's" repeatCount="indefinite" rotate="auto" path="' + path + '"/></text>' +
           '<text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83D\uDE83<animateMotion dur="' + speed + 's" begin="-' + speed * 0.88 + 's" repeatCount="indefinite" rotate="auto" path="' + path + '"/></text>'
         : (icon !== "meteor" && icon !== "king")
-        ? '<g>' + (icon === "rocket" || icon === "plane" ? '<g transform="rotate(45)">' : '<g>') + '<text font-size="17" text-anchor="middle" dominant-baseline="central" style="filter:drop-shadow(0 0 6px ' + meteorColor + ')">' + (icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter" || icon === "galaxy" || icon === "stone" || icon === "zigzag" || icon === "torn" || icon === "dogwalk" || icon === "rain" || icon === "spider") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F") + '</text></g><animateMotion dur="' + speed + 's" repeatCount="indefinite" rotate="' + (icon === "rocket" || icon === "plane" ? "auto" : "0") + '" path="' + path + '"/></g>' + (icon === "tomjerry" ? '<text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83D\uDC2D<animateMotion dur="' + speed + 's" begin="-' + speed * 0.07 + 's" repeatCount="indefinite" path="' + path + '"/></text>' : icon === "santa" ? '<g><g transform="translate(0 -10)"><text font-size="19" text-anchor="middle" dominant-baseline="central">\uD83C\uDF85</text></g><animateMotion dur="' + speed + 's" repeatCount="indefinite" path="' + path + '"/></g><text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83C\uDF81<animateMotion dur="' + speed + 's" begin="-' + speed * 0.955 + 's" repeatCount="indefinite" path="' + path + '"/></text><g><g transform="scale(-1 1)"><text font-size="17" text-anchor="middle" dominant-baseline="central">\uD83E\uDD8C</text></g><animateMotion dur="' + speed + 's" begin="-' + speed * 0.07 + 's" repeatCount="indefinite" path="' + path + '"/></g><g><g transform="scale(-1 1)"><text font-size="17" text-anchor="middle" dominant-baseline="central">\uD83E\uDD8C</text></g><animateMotion dur="' + speed + 's" begin="-' + speed * 0.12 + 's" repeatCount="indefinite" path="' + path + '"/></g>' : icon === "sparkle" ? '<text font-size="12" text-anchor="middle" dominant-baseline="central">\u2728<animateMotion dur="' + speed + 's" begin="-' + speed * 0.965 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="10" text-anchor="middle" dominant-baseline="central">\u2728<animateMotion dur="' + speed + 's" begin="-' + speed * 0.5 + 's" repeatCount="indefinite" path="' + path + '"/></text>' : '')
+        ? '<g>' + (icon === "rocket" || icon === "plane" ? '<g transform="rotate(45)">' : '<g>') + '<text font-size="17" text-anchor="middle" dominant-baseline="central" style="filter:drop-shadow(0 0 6px ' + meteorColor + ')">' + (icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter" || icon === "galaxy" || icon === "stone" || icon === "zigzag" || icon === "torn" || icon === "dogwalk" || icon === "rain" || icon === "spider" || icon === "forest") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F") + '</text></g><animateMotion dur="' + speed + 's" repeatCount="indefinite" rotate="' + (icon === "rocket" || icon === "plane" ? "auto" : "0") + '" path="' + path + '"/></g>' + (icon === "tomjerry" ? '<text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83D\uDC2D<animateMotion dur="' + speed + 's" begin="-' + speed * 0.07 + 's" repeatCount="indefinite" path="' + path + '"/></text>' : icon === "santa" ? '<g><g transform="translate(0 -10)"><text font-size="19" text-anchor="middle" dominant-baseline="central">\uD83C\uDF85</text></g><animateMotion dur="' + speed + 's" repeatCount="indefinite" path="' + path + '"/></g><text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83C\uDF81<animateMotion dur="' + speed + 's" begin="-' + speed * 0.955 + 's" repeatCount="indefinite" path="' + path + '"/></text><g><g transform="scale(-1 1)"><text font-size="17" text-anchor="middle" dominant-baseline="central">\uD83E\uDD8C</text></g><animateMotion dur="' + speed + 's" begin="-' + speed * 0.07 + 's" repeatCount="indefinite" path="' + path + '"/></g><g><g transform="scale(-1 1)"><text font-size="17" text-anchor="middle" dominant-baseline="central">\uD83E\uDD8C</text></g><animateMotion dur="' + speed + 's" begin="-' + speed * 0.12 + 's" repeatCount="indefinite" path="' + path + '"/></g>' : icon === "sparkle" ? '<text font-size="12" text-anchor="middle" dominant-baseline="central">\u2728<animateMotion dur="' + speed + 's" begin="-' + speed * 0.965 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="10" text-anchor="middle" dominant-baseline="central">\u2728<animateMotion dur="' + speed + 's" begin="-' + speed * 0.5 + 's" repeatCount="indefinite" path="' + path + '"/></text>' : '')
         : '<circle r="4" fill="#ffffff" style="filter:drop-shadow(0 0 6px ' + meteorColor + ') drop-shadow(0 0 12px ' + meteorColor + ');animation:prince-meteor-pulse 1s ease-in-out infinite"><animateMotion dur="' + speed + 's" repeatCount="indefinite" path="' + path + '"/></circle>') +
       (icon === "kingcrown" ? '<g><path d="M -15 9 L -17 -7 L -6 1 L 0 -12 L 6 1 L 17 -7 L 15 9 Z" fill="' + crownColor + '" stroke="rgba(0,0,0,.25)" stroke-linejoin="round"/><rect x="-15" y="9" width="30" height="4.5" rx="2" fill="' + crownColor + '"/><circle cx="0" cy="3" r="2.6" fill="#ef4444"/><circle cx="-8" cy="5" r="2" fill="#3b82f6"/><circle cx="8" cy="5" r="2" fill="#22c55e"/><animateMotion dur="' + speed + 's" repeatCount="indefinite" path="' + path + '"/></g>' : '') +
       (icon === "planets" ? '<text font-size="20" text-anchor="middle" dominant-baseline="central">\u2600\uFE0F<animateMotion dur="' + speed + 's" begin="-' + speed * 0 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="19" text-anchor="middle" dominant-baseline="central">\uD83C\uDF0D<animateMotion dur="' + speed + 's" begin="-' + speed * 0.18 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="20" text-anchor="middle" dominant-baseline="central">\uD83E\uDE90<animateMotion dur="' + speed + 's" begin="-' + speed * 0.36 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83D\uDD34<animateMotion dur="' + speed + 's" begin="-' + speed * 0.54 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="17" text-anchor="middle" dominant-baseline="central">\uD83C\uDF19<animateMotion dur="' + speed + 's" begin="-' + speed * 0.72 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="15" text-anchor="middle" dominant-baseline="central">\u2B50<animateMotion dur="' + speed + 's" begin="-' + speed * 0.88 + 's" repeatCount="indefinite" path="' + path + '"/></text>' : '') +
@@ -405,6 +600,7 @@ function createMeteorButton(options) {
           '<path d="' + orbitPath(w, h, 15) + '" fill="none" stroke="#fca5a5" stroke-width="0.9" stroke-dasharray="3 7" opacity="0.55"/></g>';
         return out + walkingSpiderSvg(path, h, speed, spiderColor);
       })() : '') +
+      (icon === "forest" ? innerForestSvg(w, h, radius, treeColor, forestClipId) : '') +
       '</svg>' +
       '<span class="prince-meteor-btn__label"></span>';
     btn.querySelector(".prince-meteor-btn__label").textContent = options.text || "Enroll Now";
@@ -421,17 +617,18 @@ function createMeteorButton(options) {
     }).observe(btn);
   }
   var musicUrl = options.music || options.musicUrl || options.soundUrl || (typeof options.sound === "string" ? options.sound : null);
-  var soundOn = options.sound != null ? !!options.sound : icon === "santa" || icon === "spider";
-  if ((musicUrl || soundOn || icon === "spider") && btn.addEventListener) {
+  var soundOn = options.sound != null ? !!options.sound : icon === "santa" || icon === "spider" || icon === "forest";
+  if ((musicUrl || soundOn || icon === "spider" || icon === "forest") && btn.addEventListener) {
     btn.addEventListener("click", function () {
       if (icon === "spider") shootSpiderWeb(btn, webColor); // jal shoot!
+      if (icon === "forest") walkForestTiger(btn, direction, speed, tigerColor, radius); // bagh radius e ashe!
       if (musicUrl) playMusicUrl(musicUrl, options.loopMusic);
-      else if (soundOn) { if (icon === "spider") playThwip(); else playJingle(); }
+      else if (soundOn) { if (icon === "spider") playThwip(); else if (icon === "forest") playForest(); else playJingle(); }
     });
   }
   if (options.autoMusic) {
     if (musicUrl) playMusicUrl(musicUrl, options.loopMusic !== false);
-    else if (icon === "spider") playThwip(); else playJingle();
+    else if (icon === "spider") playThwip(); else if (icon === "forest") playForest(); else playJingle();
   }
   return btn;
 }
@@ -538,10 +735,13 @@ function createKingButton(options) {
 function createSpiderButton(options) {
   return createMeteorButton(Object.assign({ icon: "spider", color: "#dc2626", colorTo: "#1d4ed8", meteorColor: "#fca5a5" }, options || {}));
 }
+function createForestButton(options) {
+  return createMeteorButton(Object.assign({ icon: "forest", color: "#065f46", colorTo: "#022c22", textColor: "#ffffff", meteorColor: "#a7f3d0" }, options || {}));
+}
 function createSantaButton(options) {
   return createMeteorButton(Object.assign({ icon: "santa" }, options || {}));
 }
-var PrinceMeteorButtonExports = { createMeteorButton: createMeteorButton, createRocketButton: createRocketButton, createSatelliteButton: createSatelliteButton, createStarButton: createStarButton, createCarButton: createCarButton, createPlaneButton: createPlaneButton, createGunButton: createGunButton, createTrainButton: createTrainButton, createShipButton: createShipButton, createHeartButton: createHeartButton, createFireButton: createFireButton, createMoonButton: createMoonButton, createSunButton: createSunButton, createCrownButton: createCrownButton, createBallButton: createBallButton, createButterflyButton: createButterflyButton, createTomJerryButton: createTomJerryButton, createSparkleButton: createSparkleButton, createSantaButton: createSantaButton, createKingButton: createKingButton, createWaveButton: createWaveButton, createPrinceKingButton: createPrinceKingButton, createPlanetsButton: createPlanetsButton, createDinoButton: createDinoButton, createMoonlightButton: createMoonlightButton, createSaturnButton: createSaturnButton, createMoonStarButton: createMoonStarButton, createEarthButton: createEarthButton, createJupiterButton: createJupiterButton, createGalaxyButton: createGalaxyButton, createStoneButton: createStoneButton, createZigzagButton: createZigzagButton, createTornButton: createTornButton, createDogWalkButton: createDogWalkButton, createRainButton: createRainButton, createSpiderButton: createSpiderButton };
+var PrinceMeteorButtonExports = { createMeteorButton: createMeteorButton, createRocketButton: createRocketButton, createSatelliteButton: createSatelliteButton, createStarButton: createStarButton, createCarButton: createCarButton, createPlaneButton: createPlaneButton, createGunButton: createGunButton, createTrainButton: createTrainButton, createShipButton: createShipButton, createHeartButton: createHeartButton, createFireButton: createFireButton, createMoonButton: createMoonButton, createSunButton: createSunButton, createCrownButton: createCrownButton, createBallButton: createBallButton, createButterflyButton: createButterflyButton, createTomJerryButton: createTomJerryButton, createSparkleButton: createSparkleButton, createSantaButton: createSantaButton, createKingButton: createKingButton, createWaveButton: createWaveButton, createPrinceKingButton: createPrinceKingButton, createPlanetsButton: createPlanetsButton, createDinoButton: createDinoButton, createMoonlightButton: createMoonlightButton, createSaturnButton: createSaturnButton, createMoonStarButton: createMoonStarButton, createEarthButton: createEarthButton, createJupiterButton: createJupiterButton, createGalaxyButton: createGalaxyButton, createStoneButton: createStoneButton, createZigzagButton: createZigzagButton, createTornButton: createTornButton, createDogWalkButton: createDogWalkButton, createRainButton: createRainButton, createSpiderButton: createSpiderButton, createForestButton: createForestButton };
 PrinceMeteorButtonExports.default = createMeteorButton;
 if (typeof module !== "undefined" && module.exports) { module.exports = PrinceMeteorButtonExports; }
 if (typeof window !== "undefined") { window.PrinceMeteorButton = PrinceMeteorButtonExports; }

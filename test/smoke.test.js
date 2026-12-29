@@ -15,6 +15,7 @@ for (const f of ["src/index.js", "src/index.d.ts", "src/vanilla.js", "src/vanill
 const vanilla = require("../src/vanilla.js");
 assert.strictEqual(typeof vanilla.createMeteorButton, "function");
 assert.strictEqual(typeof vanilla.createSpiderButton, "function", "PrinceSpider vanilla exists");
+assert.strictEqual(typeof vanilla.createForestButton, "function", "PrinceForest vanilla exists");
 for (const f of ["src/index.js", "src/vanilla.js", "src/index.d.ts", "src/vanilla.d.ts", "README.md", "index.html"]) {
   const src = fs.readFileSync(path.join(__dirname, "..", f), "utf8");
   assert.ok(/PrinceSpider|createSpiderButton/.test(src), f + " has PrinceSpider");
@@ -33,6 +34,23 @@ for (const f of ["src/index.js", "src/vanilla.js"]) {
   assert.ok(src.includes("spiderWebParts"), f + " radial inner web");
   assert.ok(src.includes("clipPath"), f + " inner web clipped inside button");
   assert.ok(src.includes("#38bdf8") && src.includes("#fb7185"), f + " blue-to-red web glow");
+}
+
+// PrinceForest: onek gach vitore, bagh sudhu click e (constant ghure na)
+for (const f of ["src/index.js", "src/vanilla.js", "src/index.d.ts", "src/vanilla.d.ts", "README.md", "index.html"]) {
+  const src = fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+  assert.ok(/PrinceForest|createForestButton/.test(src), f + " has PrinceForest");
+}
+for (const f of ["src/index.js", "src/vanilla.js"]) {
+  const src = fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+  assert.ok(src.includes("forestTree"), f + " code-drawn trees");
+  assert.ok(src.includes("tigerColor") && src.includes("treeColor"), f + " forest colors");
+  assert.ok(src.includes("playForest") && src.includes("tiger roar"), f + " tiger roar sound");
+  // Bagh click-only: burst/click handler diye ashe, indefinite orbit na
+  assert.ok(/forestTiger|walkForestTiger/.test(src), f + " click tiger");
+  // Likha clear: dark text backdrop + strong text shadow
+  assert.ok(src.includes("textshade"), f + " forest text backdrop");
+  assert.ok(src.includes("rgba(1,26,18,.95)"), f + " forest strong text shadow");
 }
 
 let reactAvailable = true;

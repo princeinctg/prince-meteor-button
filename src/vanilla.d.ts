@@ -12,8 +12,8 @@ export interface MeteorButtonOptions {
   size?: "sm" | "md" | "lg";
   speed?: number;
   radius?: number;
-  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar" | "earth" | "jupiter" | "galaxy" | "stone" | "zigzag" | "torn" | "dogwalk" | "rain" | "spider";
-  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar" | "earth" | "jupiter" | "galaxy" | "stone" | "zigzag" | "torn" | "dogwalk" | "rain" | "spider";
+  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar" | "earth" | "jupiter" | "galaxy" | "stone" | "zigzag" | "torn" | "dogwalk" | "rain" | "spider" | "forest";
+  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar" | "earth" | "jupiter" | "galaxy" | "stone" | "zigzag" | "torn" | "dogwalk" | "rain" | "spider" | "forest";
   carModel?: "sedan" | "sports" | "truck" | "bmw";
   textSize?: number;
   carColor?: string;
@@ -34,7 +34,7 @@ export interface MeteorButtonOptions {
   animal?: string;
   design?: "real" | "classic" | "night" | "static" | "orbit" | "plain" | "smooth" | "radius";
   direction?: "left" | "right" | "clockwise" | "counterclockwise" | "ccw" | "reverse";
-  /** Click sound (jingle bells). Default ON for PrinceSanta (jingle) and PrinceSpider (thwip), OFF for others */
+  /** Click sound (jingle bells). Default ON for PrinceSanta (jingle), PrinceSpider (thwip) and PrinceForest (soft nature), OFF for others */
   sound?: boolean | string;
   /** Developer's own music file URL — plays instead of jingle bells */
   music?: string;
@@ -50,6 +50,10 @@ export interface MeteorButtonOptions {
   webColor?: string;
   /** PrinceSpider walking spider body color. Default "#b91c1c" */
   spiderColor?: string;
+  /** PrinceForest tree color. Default "#15803d" */
+  treeColor?: string;
+  /** PrinceForest tiger (bagh) color. Default "#f59e0b" */
+  tigerColor?: string;
   href?: string;
   type?: string;
   disabled?: boolean;
@@ -200,5 +204,10 @@ export declare function createRainButton(
 
 /** PrinceSpider: code-drawn spider walks ON the radius like on a web; click shoots a web (jal) + thwip sound. */
 export declare function createSpiderButton(
+  options?: MeteorButtonOptions
+): HTMLButtonElement | HTMLAnchorElement;
+
+/** PrinceForest: premium deep-green forest full of code-drawn trees inside; click korle sundor bagh (tiger) border/radius borabor hete ghure ekbar + soft nature sound. */
+export declare function createForestButton(
   options?: MeteorButtonOptions
 ): HTMLButtonElement | HTMLAnchorElement;

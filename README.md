@@ -1,4 +1,4 @@
-# ☄️ prince-bangladesh
+# prince-bangladesh (Prince Bangladesh) — Free Animated Button Library for React, Next.js & Tailwind CSS by Prince (Bangladesh)
 
 A unique animated button with a **glowing meteor orbiting its border** — the meteor travels around the button's radius with a light trail, like a shooting star circling your call-to-action.
 
@@ -494,3 +494,27 @@ Customize: `color` / `colorTo` (red/blue default), `webColor`, `spiderColor`, `t
 `size`, `direction="left|right"`. Sound off: `<PrinceSpider sound={false} />`
 (web still shoots). Own sound: `music="https://.../thwip.mp3"`.
 Plain JS: `createSpiderButton({ text: "Enroll Now" })`.
+
+### 36. PrinceForest 🌲🐅
+
+Premium deep-green forest button — button er vitore **onek gach**
+(pine + gol gach, jhop, ghas, pata, jonaki, sob code-drawn).
+Bagh constant ghure na — **button click korle sundor bagh (tiger)**
+hete jay ekbar + **realistic tiger roar/growl sound** (WebAudio
+synthesized low growl ~70–120Hz + harmonics + breath noise, ~1.2s;
+code diye banano, real recording na):
+
+```jsx
+import { PrinceForest } from "prince-bangladesh";
+
+<PrinceForest>Enroll Now</PrinceForest>
+```
+
+Likha clear dekhanor jonno lekhar pichone norom dark backdrop +
+strong text shadow ache (gach thakleo pora jay).
+Customize: `color` / `colorTo` (deep green default), `treeColor`,
+`tigerColor`, `textColor`, `textSize`, `size`, `direction="left|right"`
+(bagh radius e kon dike hatbe), `speed` (hatar somoy).
+Sound off: `<PrinceForest sound={false} />` (bagh tokhono ashbe).
+Own sound: `music="https://.../forest.mp3"`.
+Plain JS: `createForestButton({ text: "Enroll Now" })`.

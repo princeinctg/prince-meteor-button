@@ -1,6 +1,6 @@
 {
-  "author": "Prince (prince-on-github) — Bangladesh",
-  "description": "A unique animated button with a glowing meteor orbiting its border. Works with React, Next.js, Tailwind CSS and plain JavaScript. Text, colors, size and speed are fully customizable.",
+  "author": "Prince (prince-on-github) \u2014 Bangladesh",
+  "description": "prince-bangladesh: 36 free animated buttons by Prince from Bangladesh \u2014 meteor, rocket, spider, forest tiger and more for React, Next.js, Tailwind CSS and plain JavaScript.",
   "engines": {
     "node": ">=14"
   },
@@ -33,7 +33,17 @@
     "ui",
     "component",
     "enroll-button",
-    "bangladesh"
+    "bangladesh",
+    "prince",
+    "prince-bangladesh",
+    "react-button",
+    "tailwindcss",
+    "button-library",
+    "free",
+    "open-source",
+    "spider-button",
+    "bangladeshi-developer",
+    "prince bangladesh"
   ],
   "license": "MIT",
   "main": "src/index.js",

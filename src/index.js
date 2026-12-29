@@ -275,6 +275,203 @@ function innerSpiderWeb(box, radius, webColor, clipId) {
   return React.createElement("g", { key: "spider-inner-web", clipPath: "url(#" + clipId + ")" }, els);
 }
 
+// PrinceForest click sound: realistic tiger roar/growl (WebAudio synth,
+// kono audio file lage na) — low growl fundamental ~70-120Hz + harmonics,
+// formant filter, amplitude-modulation growl, noise breath, ~1.2s roar swell.
+// Eta code-synthesized, real tiger recording na. sound={false} dile off,
+// music="..." dile developer er nijer sound bajbe (override).
+function playForest() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = playForest.ctx || (playForest.ctx = new AC());
+    if (ctx.state === "suspended") ctx.resume();
+    var t = ctx.currentTime + 0.01;
+    var dur = 1.25;
+    var master = ctx.createGain(); master.gain.value = 0.9;
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.ratio.value = 6;
+    master.connect(comp); comp.connect(ctx.destination);
+    // Roar envelope: swell up, sustain growl, decay
+    var env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t);
+    env.gain.exponentialRampToValueAtTime(0.5, t + 0.22);
+    env.gain.setValueAtTime(0.5, t + 0.55);
+    env.gain.exponentialRampToValueAtTime(0.28, t + 0.9);
+    env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    // Formant / throat filter: dark, chesty roar body
+    var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.8;
+    lp.frequency.setValueAtTime(420, t);
+    lp.frequency.exponentialRampToValueAtTime(950, t + 0.3);
+    lp.frequency.exponentialRampToValueAtTime(380, t + dur);
+    var formant = ctx.createBiquadFilter(); formant.type = "peaking";
+    formant.frequency.value = 520; formant.Q.value = 1.1; formant.gain.value = 7;
+    lp.connect(formant); formant.connect(env); env.connect(master);
+    // Growl amplitude modulation (~24Hz throat flutter + slow 7Hz pulse)
+    var am = ctx.createGain(); am.gain.value = 0.78; am.connect(lp);
+    [[24, 0.22], [7, 0.12]].forEach(function (m) {
+      var lfo = ctx.createOscillator(), lg = ctx.createGain();
+      lfo.type = "sine"; lfo.frequency.value = m[0]; lg.gain.value = m[1];
+      lfo.connect(lg); lg.connect(am.gain); lfo.start(t); lfo.stop(t + dur + 0.05);
+    });
+    // Fundamental sweep 78 -> 118 -> 72 Hz with harmonics (saw + sub sine)
+    [[1, "sawtooth", 0.55], [2, "sawtooth", 0.28], [3, "triangle", 0.18], [4, "triangle", 0.09], [0.5, "sine", 0.5]].forEach(function (h) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = h[1];
+      o.frequency.setValueAtTime(78 * h[0], t);
+      o.frequency.exponentialRampToValueAtTime(118 * h[0], t + 0.32);
+      o.frequency.exponentialRampToValueAtTime(96 * h[0], t + 0.7);
+      o.frequency.exponentialRampToValueAtTime(72 * h[0], t + dur);
+      // Pitch jitter: golay kapuni, real growl er moto rough
+      var jl = ctx.createOscillator(), jg = ctx.createGain();
+      jl.type = "sine"; jl.frequency.value = 31; jg.gain.value = 2.2 * h[0];
+      jl.connect(jg); jg.connect(o.frequency); jl.start(t); jl.stop(t + dur + 0.05);
+      g.gain.value = h[2];
+      o.connect(g); g.connect(am); o.start(t); o.stop(t + dur + 0.05);
+    });
+    // Breath / hiss noise: mukh theke hawa ber howar shobdo
+    var len = Math.floor(ctx.sampleRate * dur);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0), last = 0;
+    for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1; last = (last + 0.06 * w) / 1.06; d[i] = last * 3.2; }
+    var src = ctx.createBufferSource(); src.buffer = buf;
+    var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.55;
+    bp.frequency.setValueAtTime(380, t);
+    bp.frequency.exponentialRampToValueAtTime(780, t + 0.35);
+    bp.frequency.exponentialRampToValueAtTime(340, t + dur);
+    var ng = ctx.createGain(); ng.gain.value = 0.5;
+    src.connect(bp); bp.connect(ng); ng.connect(am);
+    src.start(t); src.stop(t + dur + 0.05);
+  } catch (e) {}
+}
+
+// PrinceForest: button er vitore ghono bon — onek gach (pine + gol gach),
+// jhop, ghas, pata, jonaki. Sob code-drawn, button er vitore clip kora.
+function forestTree(x, baseY, s, color, dark, key) {
+  // Ekta pine gach: kand + 3 stor trikon pata + highlight
+  return React.createElement("g", { key: key },
+    React.createElement("rect", { x: x - 1.6 * s, y: baseY - 7 * s, width: 3.2 * s, height: 8 * s, rx: 1.2 * s, fill: "#451a03" }),
+    React.createElement("path", { d: "M " + x + " " + (baseY - 34 * s) + " L " + (x + 10 * s) + " " + (baseY - 16 * s) + " L " + (x + 5 * s) + " " + (baseY - 16 * s) + " L " + (x + 12 * s) + " " + (baseY - 4 * s) + " L " + (x - 12 * s) + " " + (baseY - 4 * s) + " L " + (x - 5 * s) + " " + (baseY - 16 * s) + " L " + (x - 10 * s) + " " + (baseY - 16 * s) + " Z", fill: color, stroke: dark, strokeWidth: 0.8 }),
+    React.createElement("path", { d: "M " + x + " " + (baseY - 34 * s) + " L " + (x + 6 * s) + " " + (baseY - 20 * s) + " L " + x + " " + (baseY - 20 * s) + " Z", fill: "rgba(167,243,208,.45)" })
+  );
+}
+function forestRoundTree(x, baseY, s, color, dark, key) {
+  return React.createElement("g", { key: key },
+    React.createElement("path", { d: "M " + (x - 1.8 * s) + " " + baseY + " Q " + x + " " + (baseY - 10 * s) + " " + (x + 1.8 * s) + " " + baseY + " Z", fill: "#451a03" }),
+    React.createElement("circle", { cx: x, cy: baseY - 17 * s, r: 10.5 * s, fill: color, stroke: dark, strokeWidth: 0.8 }),
+    React.createElement("circle", { cx: x - 8 * s, cy: baseY - 11 * s, r: 7 * s, fill: color, opacity: 0.92 }),
+    React.createElement("circle", { cx: x + 8 * s, cy: baseY - 11 * s, r: 7 * s, fill: color, opacity: 0.92 }),
+    React.createElement("circle", { cx: x - 3.5 * s, cy: baseY - 21 * s, r: 3.4 * s, fill: "rgba(167,243,208,.5)" }),
+    React.createElement("circle", { cx: x + 4 * s, cy: baseY - 14 * s, r: 1.5 * s, fill: "#fde68a" }),
+    React.createElement("circle", { cx: x - 6 * s, cy: baseY - 12 * s, r: 1.3 * s, fill: "#fda4af" })
+  );
+}
+function innerForest(box, radius, treeColor, clipId) {
+  var w = box.w, h = box.h;
+  var dark = "rgba(2,44,34,.85)";
+  var els = [
+    React.createElement("defs", { key: "defs" },
+      React.createElement("clipPath", { id: clipId },
+        React.createElement("rect", { x: 1, y: 1, width: Math.max(0, w - 2), height: Math.max(0, h - 2), rx: Math.max(2, Math.min(radius, h / 2 - 1)) })),
+      // Lekhar pichone norom dark backdrop (majhe ghono, pase fade)
+      React.createElement("radialGradient", { id: clipId + "-textshade", cx: "50%", cy: "50%", r: "50%" },
+        React.createElement("stop", { offset: "0%", stopColor: "#011a12", stopOpacity: 0.68 }),
+        React.createElement("stop", { offset: "55%", stopColor: "#011a12", stopOpacity: 0.55 }),
+        React.createElement("stop", { offset: "100%", stopColor: "#011a12", stopOpacity: 0 }))),
+    // Uporer halka alo
+    React.createElement("ellipse", { key: "glow", cx: w * 0.5, cy: -h * 0.35, rx: w * 0.55, ry: h * 0.75, fill: "rgba(167,243,208,.20)" })
+  ];
+  // Pichoner sarir gach (halka, choto) — bon ghono dekhanor jonno
+  var back = [0.06, 0.16, 0.27, 0.38, 0.5, 0.62, 0.73, 0.84, 0.94];
+  back.forEach(function (fx, i) {
+    // Lekhar pichoner (majher) gach halka, jate likha pora jay
+    var centre = fx > 0.3 && fx < 0.7;
+    els.push(forestTree(w * fx, h * 0.86, 0.52 + (i % 3) * 0.07, centre ? "rgba(16,185,129,.30)" : "rgba(16,185,129,.55)", dark, "bt" + i));
+  });
+  // Majher gol gach gula (lekhar kase gula halka)
+  [0.11, 0.33, 0.67, 0.89].forEach(function (fx, i) {
+    var centre = fx > 0.3 && fx < 0.7;
+    els.push(forestRoundTree(w * fx, h * 0.98, 0.62, centre ? "rgba(5,150,105,.55)" : "rgba(5,150,105,.88)", dark, "rt" + i));
+  });
+  // Samner boro pine gach — dui pase + majhe majhe
+  [[0.045, 1.05], [0.2, 0.82], [0.8, 0.82], [0.955, 1.05]].forEach(function (t, i) {
+    els.push(forestTree(w * t[0], h * 1.04, t[1], treeColor, dark, "ft" + i));
+  });
+  // Jhop + ghas niche
+  [0.08, 0.24, 0.42, 0.58, 0.76, 0.92].forEach(function (fx, i) {
+    els.push(React.createElement("ellipse", { key: "bush" + i, cx: w * fx, cy: h * 0.97, rx: 13, ry: 6, fill: "rgba(21,128,61,.9)" }));
+    els.push(React.createElement("path", { key: "grass" + i, d: "M " + (w * fx - 8) + " " + h + " Q " + (w * fx - 10) + " " + (h * 0.82) + " " + (w * fx - 13) + " " + (h * 0.78) + " M " + (w * fx) + " " + h + " Q " + (w * fx) + " " + (h * 0.8) + " " + (w * fx + 3) + " " + (h * 0.74) + " M " + (w * fx + 8) + " " + h + " Q " + (w * fx + 10) + " " + (h * 0.84) + " " + (w * fx + 13) + " " + (h * 0.8), fill: "none", stroke: "#4ade80", strokeWidth: 1.6, strokeLinecap: "round" }));
+  });
+  // Pata + jonaki (halka jholok)
+  [[0.18, 0.22], [0.46, 0.14], [0.7, 0.2], [0.86, 0.34]].forEach(function (p, i) {
+    els.push(React.createElement("path", { key: "leaf" + i, d: "M " + (w * p[0]) + " " + (h * p[1]) + " q 5 -6 10 -4 q -2 7 -10 4 Z", fill: "rgba(134,239,172,.85)" }));
+  });
+  [[0.3, 0.3], [0.56, 0.24], [0.78, 0.42]].forEach(function (p, i) {
+    els.push(React.createElement("circle", { key: "fly" + i, cx: w * p[0], cy: h * p[1], r: 1.7, fill: "#fef08a", style: { filter: "drop-shadow(0 0 4px #fde047)" } },
+      React.createElement("animate", { attributeName: "opacity", dur: (1.6 + i * 0.5) + "s", repeatCount: "indefinite", values: "1;.25;1" })));
+  });
+  // Sob seshe lekhar pichone dark backdrop — gach thakbe, likha clear hobe
+  els.push(React.createElement("ellipse", { key: "textshade", cx: w / 2, cy: h / 2, rx: w * 0.44, ry: h * 0.56, fill: "url(#" + clipId + "-textshade)" }));
+  return React.createElement("g", { key: "forest-inner", clipPath: "url(#" + clipId + ")" }, els);
+}
+
+// PrinceForest click: sundor code-drawn bagh (tiger) button er
+// border/radius borabor hete ghure ekbar. Constant ghure na —
+// sudhu click korle ashe, paa step kore, mukh travel direction e.
+function forestTiger(box, radius, direction, speed, tigerColor, burst) {
+  var dur = Math.max(3, speed * 1.4);
+  var path = orbitPath(box.w, box.h, radius, 0, direction);
+  var leg = function (x, phase, key) {
+    return React.createElement("g", { key: key },
+      React.createElement("animateTransform", { attributeName: "transform", type: "rotate", dur: "0.42s", begin: phase ? "-0.21s" : "0s", repeatCount: "indefinite", values: "-24 " + x + " 6;24 " + x + " 6;-24 " + x + " 6" }),
+      React.createElement("path", { d: "M " + x + " 6 L " + x + " 17", stroke: tigerColor, strokeWidth: 5, strokeLinecap: "round" }),
+      React.createElement("path", { d: "M " + (x - 2.5) + " 11 L " + (x + 2.5) + " 11", stroke: "#111827", strokeWidth: 2, strokeLinecap: "round" }),
+      React.createElement("ellipse", { cx: x + 1.5, cy: 17.5, rx: 4, ry: 2.2, fill: "#fff7ed" })
+    );
+  };
+  return React.createElement("g", { key: "tiger" + burst, opacity: 0, style: { filter: "drop-shadow(0 3px 5px rgba(0,0,0,.45))" } },
+    React.createElement("animate", { attributeName: "opacity", dur: dur + "s", repeatCount: "1", fill: "freeze", values: "0;1;1;0", keyTimes: "0;0.08;0.9;1" }),
+    React.createElement("animateMotion", { dur: dur + "s", repeatCount: "1", fill: "freeze", rotate: "auto", path: path }),
+    React.createElement("g", { transform: "scale(0.82)" },
+      React.createElement("g", null,
+        React.createElement("animateTransform", { attributeName: "transform", type: "translate", dur: "0.42s", repeatCount: "indefinite", values: "0 0;0 -1.6;0 0" }),
+        // Lej (tail) stripe shoho
+        React.createElement("path", { d: "M -24 -4 Q -38 -12 -36 -24", fill: "none", stroke: tigerColor, strokeWidth: 5, strokeLinecap: "round" },
+          React.createElement("animate", { attributeName: "d", dur: "0.84s", repeatCount: "indefinite", values: "M -24 -4 Q -38 -12 -36 -24;M -24 -4 Q -40 -6 -38 -18;M -24 -4 Q -38 -12 -36 -24" })),
+        React.createElement("circle", { cx: -36, cy: -24, r: 3.4, fill: "#111827" }),
+        // Pichoner paa (age, halka dark)
+        leg(-17, 1, "leg-bl"), leg(15, 0, "leg-fl"),
+        // Shorir
+        React.createElement("ellipse", { cx: 0, cy: 0, rx: 27, ry: 13, fill: tigerColor }),
+        React.createElement("ellipse", { cx: 2, cy: 5, rx: 19, ry: 7.5, fill: "#fff7ed" }),
+        React.createElement("ellipse", { cx: -6, cy: -6, rx: 15, ry: 5, fill: "rgba(255,255,255,.35)" }),
+        // Gaye kalo stripe
+        [-19, -11, -3, 5, 13].map(function (x, i) {
+          return React.createElement("path", { key: "st" + i, d: "M " + x + " -12 Q " + (x + 3) + " -4 " + x + " 3", fill: "none", stroke: "#111827", strokeWidth: 3.2, strokeLinecap: "round" });
+        }),
+        // Samner paa
+        leg(-11, 0, "leg-br"), leg(20, 1, "leg-fr"),
+        // Matha: kan, mukh, chokh, nak, gof
+        React.createElement("circle", { cx: 25, cy: -15, r: 5.5, fill: tigerColor, stroke: "#111827", strokeWidth: 1.4 }),
+        React.createElement("circle", { cx: 25, cy: -15, r: 2.6, fill: "#fda4af" }),
+        React.createElement("circle", { cx: 37, cy: -14, r: 5.5, fill: tigerColor, stroke: "#111827", strokeWidth: 1.4 }),
+        React.createElement("circle", { cx: 37, cy: -14, r: 2.6, fill: "#fda4af" }),
+        React.createElement("circle", { cx: 31, cy: -6, r: 13.5, fill: tigerColor }),
+        React.createElement("ellipse", { cx: 34, cy: 0, rx: 9, ry: 7, fill: "#fff7ed" }),
+        React.createElement("path", { d: "M 24 -18 Q 27 -12 25 -8 M 31 -19 Q 32 -13 31 -9 M 38 -18 Q 36 -12 38 -8", fill: "none", stroke: "#111827", strokeWidth: 2.4, strokeLinecap: "round" }),
+        React.createElement("circle", { cx: 28, cy: -9, r: 2.5, fill: "#14532d" }),
+        React.createElement("circle", { cx: 37, cy: -9, r: 2.5, fill: "#14532d" }),
+        React.createElement("circle", { cx: 28.8, cy: -9.8, r: 0.9, fill: "#ffffff" }),
+        React.createElement("circle", { cx: 37.8, cy: -9.8, r: 0.9, fill: "#ffffff" }),
+        React.createElement("path", { d: "M 36 -3 L 41 -3 L 38.5 0.5 Z", fill: "#be123c" }),
+        React.createElement("path", { d: "M 38.5 0.5 Q 38.5 4 35 4.5 M 38.5 0.5 Q 39 4 42 4", fill: "none", stroke: "#111827", strokeWidth: 1.5, strokeLinecap: "round" }),
+        React.createElement("path", { d: "M 41 -1 L 49 -3 M 41 1 L 49 1 M 40 3 L 47 6", fill: "none", stroke: "rgba(255,255,255,.9)", strokeWidth: 1.1, strokeLinecap: "round" })
+      )
+    )
+  );
+}
+
+
 function playMusicUrl(url, loop) {
   try {
     var a = new Audio(url);
@@ -349,6 +546,7 @@ function MeteorButton(props) {
   var burstState = React.useState(0); // PrinceSpider click web-shoot burst
   var spiderUid = React.useId ? React.useId().replace(/[^a-zA-Z0-9]/g, "") : "x";
   var spiderClipId = "prince-spider-web-" + spiderUid;
+  var forestClipId = "prince-forest-" + spiderUid;
   var burst = burstState[0];
   var setBurst = burstState[1];
   var sizeState = React.useState({ w: 200, h: 48 });
@@ -396,6 +594,8 @@ function MeteorButton(props) {
   var animal = props.animal || ""; // any animal emoji instead of dog
   var webColor = props.webColor || "#ffffff"; // PrinceSpider web color
   var spiderColor = props.spiderColor || "#b91c1c"; // PrinceSpider body color
+  var treeColor = props.treeColor || "#15803d"; // PrinceForest tree color
+  var tigerColor = props.tigerColor || "#f59e0b"; // PrinceForest tiger color
   var design = props.design || "real"; // earth design: real|classic|night
   var direction = (props.direction === "left" || props.direction === "counterclockwise" || props.direction === "ccw" || props.direction === "reverse") ? "left" : "right"; // any button, any direction // developer: left or right
   var gunColor = props.gunColor || "#111827"; // gun modify: color
@@ -408,12 +608,15 @@ function MeteorButton(props) {
   var style = Object.assign(
     {
       padding: size.padding,
-      fontSize: props.textSize || props.fontSize || size.fontSize,
+      fontSize: props.textSize || props.fontSize || (icon === "forest" ? size.fontSize + 1 : size.fontSize),
+      fontWeight: icon === "forest" ? 800 : undefined,
+      letterSpacing: icon === "forest" ? "0.01em" : undefined,
       color: textColor,
       borderRadius: radius,
-      background: "linear-gradient(135deg," + color + "," + colorTo + ")",
-      boxShadow: "0 10px 30px -8px " + color,
-      textShadow: icon === "spider" ? "0 1px 6px rgba(8,4,32,.75), 0 0 2px rgba(8,4,32,.9)" : undefined
+      background: icon === "forest" ? "linear-gradient(180deg," + color + "," + colorTo + ")" : "linear-gradient(135deg," + color + "," + colorTo + ")",
+      border: icon === "forest" ? "1px solid rgba(167,243,208,.5)" : undefined,
+      boxShadow: icon === "forest" ? "0 10px 28px rgba(6,95,70,.5), inset 0 1px 0 rgba(255,255,255,.25)" : "0 10px 30px -8px " + color,
+      textShadow: icon === "spider" ? "0 1px 6px rgba(8,4,32,.75), 0 0 2px rgba(8,4,32,.9)" : icon === "forest" ? "0 1px 2px rgba(0,0,0,.95), 0 2px 6px rgba(0,0,0,.9), 0 0 14px rgba(1,26,18,.95), 0 0 3px rgba(236,253,245,.35)" : undefined
     },
     props.style || {}
   );
@@ -512,7 +715,7 @@ function MeteorButton(props) {
                     dominantBaseline: "central",
                     style: { filter: "drop-shadow(0 0 6px " + meteorColor + ")" }
                   },
-                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter" || icon === "galaxy" || icon === "stone" || icon === "zigzag" || icon === "torn" || icon === "dogwalk" || icon === "rain" || icon === "spider") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
+                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter" || icon === "galaxy" || icon === "stone" || icon === "zigzag" || icon === "torn" || icon === "dogwalk" || icon === "rain" || icon === "spider" || icon === "forest") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
                 )
               ),
           React.createElement("animateMotion", {
@@ -891,6 +1094,9 @@ function MeteorButton(props) {
             return React.createElement("ellipse", { key: "be" + i, cx: box.w / 2, cy: box.h / 2, rx: (box.w * 0.72 + 46) * k, ry: (box.h * 1.15 + 52) * k, fill: "none", stroke: i % 2 ? "#93c5fd" : "#fca5a5", strokeWidth: 1.8, opacity: 0.85 });
           }),
           React.createElement("circle", { cx: box.w / 2, cy: box.h / 2, r: 7, fill: webColor, opacity: 0.95 })),
+    // PrinceForest: vitore ghono bon (onek gach), bagh sudhu click e ashe
+    icon !== "forest" ? null : innerForest(box, radius, treeColor, forestClipId),
+    icon !== "forest" || burst === 0 ? null : forestTiger(box, radius, direction, speed, tigerColor, burst),
     // PrinceTrain bogies follow the engine around the radius
     icon !== "train"
       ? null
@@ -921,20 +1127,20 @@ function MeteorButton(props) {
   Object.keys(props).forEach(function (k) {
     if (
       ["children", "text", "color", "colorTo", "textColor", "meteorColor",
-       "size", "speed", "radius", "icon", "model", "carModel", "textSize", "fontSize", "iconColor", "carColor", "carSize", "iconSize", "windowColor", "wheelColor", "bulletColor", "gunColor", "gunSize", "showTarget", "direction", "sound", "music", "musicUrl", "soundUrl", "autoMusic", "loopMusic", "crownColor", "webColor", "spiderColor", "animal", "design", "className", "style"].indexOf(k) === -1
+       "size", "speed", "radius", "icon", "model", "carModel", "textSize", "fontSize", "iconColor", "carColor", "carSize", "iconSize", "windowColor", "wheelColor", "bulletColor", "gunColor", "gunSize", "showTarget", "direction", "sound", "music", "musicUrl", "soundUrl", "autoMusic", "loopMusic", "crownColor", "webColor", "spiderColor", "treeColor", "tigerColor", "animal", "design", "className", "style"].indexOf(k) === -1
     ) {
       rest[k] = props[k];
     }
   });
 
   var musicUrl = props.music || props.musicUrl || props.soundUrl || (typeof props.sound === "string" ? props.sound : null);
-  var soundOn = props.sound != null ? !!props.sound : icon === "santa" || icon === "spider";
-  if (musicUrl || soundOn || icon === "spider") {
+  var soundOn = props.sound != null ? !!props.sound : icon === "santa" || icon === "spider" || icon === "forest";
+  if (musicUrl || soundOn || icon === "spider" || icon === "forest") {
     var userClick = rest.onClick;
     rest.onClick = function (e) {
-      if (icon === "spider") setBurst(function (b) { return b + 1; }); // jal shoot!
+      if (icon === "spider" || icon === "forest") setBurst(function (b) { return b + 1; }); // spider: jal shoot, forest: bagh ashe!
       if (musicUrl) playMusicUrl(musicUrl, props.loopMusic);
-      else if (soundOn) { if (icon === "spider") playThwip(); else playJingle(); }
+      else if (soundOn) { if (icon === "spider") playThwip(); else if (icon === "forest") playForest(); else playJingle(); }
       if (userClick) userClick(e);
     };
   }
@@ -942,7 +1148,7 @@ function MeteorButton(props) {
   React.useEffect(function () {
     if (!props.autoMusic) return;
     var a = musicUrl ? playMusicUrl(musicUrl, props.loopMusic !== false) : null;
-    if (!musicUrl) { if (icon === "spider") playThwip(); else playJingle(); }
+    if (!musicUrl) { if (icon === "spider") playThwip(); else if (icon === "forest") playForest(); else playJingle(); }
     return function () { if (a) { a.pause(); a.src = ""; } };
   }, []);
 
@@ -1195,3 +1401,11 @@ function SpiderButton(props) {
 }
 module.exports.SpiderButton = SpiderButton;
 module.exports.PrinceSpider = SpiderButton;
+
+// PrinceForest: premium deep-green forest, onek gach vitore;
+// click korle sundor bagh border/radius borabor hete ghure ekbar (constant ghure na)
+function ForestButton(props) {
+  return MeteorButton(Object.assign({ icon: "forest", color: "#065f46", colorTo: "#022c22", textColor: "#ffffff", meteorColor: "#a7f3d0" }, props || {}));
+}
+module.exports.ForestButton = ForestButton;
+module.exports.PrinceForest = ForestButton;
