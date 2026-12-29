@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prince Meteor Button — Live Sample</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0b1020;color:#fff;text-align:center;padding:28px 14px 60px}
+h1{font-size:34px;margin:8px} .sub{color:#a5b4fc} code{background:#1e293b;padding:6px 12px;border-radius:8px;color:#7dd3fc}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;max-width:1100px;margin:36px auto}
+.card{background:#151b33;border:1px solid #26305a;border-radius:20px;padding:34px 12px 20px;overflow:visible}
+.name{margin-top:22px;font-weight:700;color:#c7d2fe}
+footer{color:#94a3b8;margin-top:30px}
+</style></head><body>
+<div style="font-size:44px">☄️👑</div>
+<h1>Prince Meteor Button</h1>
+<p class="sub">34 animated buttons — React, Next.js, Tailwind &amp; plain JavaScript</p>
+<p><code>npm install prince-meteor-button</code></p>
+<div class="grid" id="grid"></div>
+<footer>Developer: Prince — Bangladesh 🇧🇩<br>Made in Bangladesh</footer>
+<script src="src/vanilla.js"></script>
+<script>
+var P = window.PrinceMeteorButton || window.princeMeteorButton || {};
+var items = [
+["PrinceMeteor","createMeteorButton",{}],["PrinceRocket","createRocketButton",{}],["PrinceSatellite","createSatelliteButton",{}],
+["PrinceStar","createStarButton",{}],["PrinceCar","createCarButton",{}],["PrincePlane","createPlaneButton",{}],
+["PrinceGun","createGunButton",{}],["PrinceTrain","createTrainButton",{}],["PrinceShip","createShipButton",{}],
+["PrinceHeart","createHeartButton",{}],["PrinceFire","createFireButton",{}],["PrinceMoon","createMoonButton",{}],
+["PrinceSun","createSunButton",{}],["PrinceCrown","createCrownButton",{}],["PrinceBall","createBallButton",{}],
+["PrinceButterfly","createButterflyButton",{}],["PrinceTomJerry","createTomJerryButton",{}],["PrinceSparkle","createSparkleButton",{}],
+["PrinceSanta","createSantaButton",{}],["PrinceWave","createWaveButton",{}],["PrinceKing","createPrinceKingButton",{}],
+["PrincePlanets","createPlanetsButton",{}],["PrinceDino","createDinoButton",{}],["PrinceMoonlight","createMoonlightButton",{}],
+["PrinceSaturn","createSaturnButton",{}],["PrinceMoonStar","createMoonStarButton",{}],["PrinceEarth","createEarthButton",{}],
+["PrinceEarth night","createEarthButton",{design:"night"}],["PrinceJupiter","createJupiterButton",{}],["PrinceGalaxy","createGalaxyButton",{}],
+["PrinceStone","createStoneButton",{}],["PrinceStone plain","createStoneButton",{design:"plain"}],["PrinceZigzag","createZigzagButton",{}],
+["PrinceTorn","createTornButton",{}],["PrinceTorn radius","createTornButton",{design:"radius"}],
+["PrinceDogWalk","createDogWalkButton",{}],["PrinceDogWalk cat","createDogWalkButton",{animal:"🐈"}],
+["PrinceRain","createRainButton",{}],["PrinceRain static","createRainButton",{design:"static"}]
+];
+var grid=document.getElementById("grid");
+items.forEach(function(it){
+  var card=document.createElement("div"); card.className="card";
+  var fn=P[it[1]];
+  if(fn){ var b=fn(Object.assign({text:"Enroll Now"},it[2])); card.appendChild(b); }
+  var n=document.createElement("div"); n.className="name"; n.textContent=it[0]; card.appendChild(n);
+  grid.appendChild(card);
+});
+</script></body></html>
