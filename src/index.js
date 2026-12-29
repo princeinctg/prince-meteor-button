@@ -1,13 +1,13 @@
 "use client";
 /**
- * prince-meteor-button
+ * prince-bangladesh
  * Developer: Prince — Bangladesh (npm: prince-on-github)
  * Made in Bangladesh
  */
 "use strict";
 
 /**
- * prince-meteor-button
+ * prince-bangladesh
  * A glowing meteor orbits the border of the button.
  * Works with React, Next.js and Tailwind CSS (pass className).
  * No CSS file needed — styles are built in.
@@ -15,7 +15,7 @@
 
 var React = require("react");
 
-var STYLE_ID = "prince-meteor-button-style";
+var STYLE_ID = "prince-bangladesh-style";
 
 var CSS = [
   "@keyframes prince-meteor-trail{to{stroke-dashoffset:-100}}",
@@ -34,7 +34,10 @@ var CSS = [
   ".prince-zigzag-btn{clip-path:polygon(4% 0,10% 18%,16% 0,22% 18%,28% 0,34% 18%,40% 0,46% 18%,52% 0,58% 18%,64% 0,70% 18%,76% 0,82% 18%,88% 0,94% 18%,100% 0,96% 50%,100% 100%,94% 82%,88% 100%,82% 82%,76% 100%,70% 82%,64% 100%,58% 82%,52% 100%,46% 82%,40% 100%,34% 82%,28% 100%,22% 82%,16% 100%,10% 82%,4% 100%,0 100%,4% 50%,0 0) !important}",
   ".prince-stone-btn{border-radius:42% 58% 38% 62%/58% 42% 64% 36% !important;clip-path:polygon(6% 22%,18% 6%,38% 12%,55% 2%,74% 10%,90% 4%,98% 28%,94% 52%,100% 74%,86% 92%,66% 84%,48% 98%,30% 88%,12% 96%,2% 72%,8% 48%,0% 34%);box-shadow:inset -8px -10px 18px rgba(0,0,0,.45),inset 6px 8px 14px rgba(255,255,255,.35),0 14px 28px -12px rgba(0,0,0,.6) !important}",
   ".prince-king-btn{animation:prince-king-color 4s linear infinite}",
-  "@media (prefers-reduced-motion:reduce){.prince-meteor-btn__orbit *{animation:none!important}}"
+  "@keyframes prince-spider-shoot{0%{opacity:0;transform:scale(.2) rotate(-4deg)}16%{opacity:1}55%{opacity:1;transform:scale(1) rotate(0deg)}100%{opacity:0;transform:scale(1.1) rotate(2deg)}}",
+  ".prince-spider-burst{transform-origin:center;transform-box:fill-box;animation:prince-spider-shoot .65s ease-out forwards;pointer-events:none}",
+  "@media (prefers-reduced-motion:reduce){.prince-meteor-btn__orbit *{animation:none!important}.prince-spider-burst{animation:none!important;opacity:0}}"
+
 ].join("");
 
 function ensureStyle() {
@@ -69,6 +72,208 @@ function playJingle() {
   } catch (e) {}
 }
 
+// PrinceSpider web-shooter sound #2 style (King chose #2) — code-synthesized
+// matching its character: low thump + rising hiss-whistle (3k -> 7k -> 4.5k),
+// ~0.45s. Original mp3 file is NOT embedded in the package.
+function playThwip() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = playThwip.ctx || (playThwip.ctx = new AC());
+    if (ctx.state === "suspended") ctx.resume();
+    var t = ctx.currentTime + 0.01;
+    var master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+    // 1) Low thump (shooter mechanism) ~300Hz -> 90Hz
+    var th = ctx.createOscillator(), tg = ctx.createGain();
+    th.type = "sine";
+    th.frequency.setValueAtTime(300, t);
+    th.frequency.exponentialRampToValueAtTime(90, t + 0.12);
+    tg.gain.setValueAtTime(0.0001, t);
+    tg.gain.exponentialRampToValueAtTime(0.5, t + 0.012);
+    tg.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    th.connect(tg); tg.connect(master); th.start(t); th.stop(t + 0.18);
+    // 2) Web spray hiss: noise through bandpass sweeping up then down
+    var len = Math.floor(ctx.sampleRate * 0.5);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    var src = ctx.createBufferSource(); src.buffer = buf;
+    var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.9;
+    bp.frequency.setValueAtTime(2600, t);
+    bp.frequency.exponentialRampToValueAtTime(7400, t + 0.15);
+    bp.frequency.exponentialRampToValueAtTime(4600, t + 0.42);
+    var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1800;
+    var ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(0.55, t + 0.025);
+    ng.gain.setValueAtTime(0.5, t + 0.18);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.46);
+    src.connect(bp); bp.connect(hp); hp.connect(ng); ng.connect(master);
+    src.start(t); src.stop(t + 0.5);
+    // 3) Whistle tone riding the spray 3.2k -> 7.2k -> 4.6k
+    var wh = ctx.createOscillator(), wg = ctx.createGain();
+    wh.type = "sine";
+    wh.frequency.setValueAtTime(3200, t);
+    wh.frequency.exponentialRampToValueAtTime(7200, t + 0.15);
+    wh.frequency.exponentialRampToValueAtTime(4600, t + 0.42);
+    wg.gain.setValueAtTime(0.0001, t);
+    wg.gain.exponentialRampToValueAtTime(0.07, t + 0.04);
+    wg.gain.exponentialRampToValueAtTime(0.0001, t + 0.44);
+    wh.connect(wg); wg.connect(master); wh.start(t); wh.stop(t + 0.46);
+  } catch (e) {}
+}
+
+
+// PrinceSpider walking spider: code-drawn (common emoji na) — body, head,
+// 8 legs. Button er radius/border er upor jal (web strand) dhore hate,
+// paa step kore, mukh travel direction e (rotate=auto tangent facing).
+function walkingSpider(box, path, speed, spiderColor) {
+  var scale = Math.max(0.62, Math.min(1, box.h / 56));
+  var lap = Math.max(4, speed * 2); // full radius ekbar ghurte somoy (speed diye control)
+  var legs = [
+    // [hipX, hipY, kneeX, kneeY, footX, footY, phase]
+    [6, -3, 13, -9, 17, -13, 0], [3, -4, 8, -12, 12, -16, 1],
+    [0, -4, 1, -13, 3, -17, 0], [-3, -3, -8, -11, -14, -14, 1],
+    [6, 3, 13, 9, 17, 13, 1], [3, 4, 8, 12, 12, 16, 0],
+    [0, 4, 1, 13, 3, 17, 1], [-3, 3, -8, 11, -14, 14, 0]
+  ];
+  var legEls = legs.map(function (L, i) {
+    var amp = L[1] < 0 ? 13 : -13; // paa shamne-pichone swing (step)
+    var ax = (L[2] + L[4]) / 2 + (L[3] < 0 ? 1.5 : -1.5), ay = (L[3] + L[5]) / 2 + (L[3] < 0 ? -2.5 : 2.5);
+    var d = "M " + L[0] + " " + L[1] + " L " + L[2] + " " + L[3] + " L " + ax + " " + ay + " L " + L[4] + " " + L[5];
+    return React.createElement(
+      "g",
+      { key: "leg" + i },
+      React.createElement("animateTransform", {
+        attributeName: "transform", type: "rotate", dur: "0.36s",
+        begin: L[6] ? "-0.18s" : "0s", repeatCount: "indefinite",
+        values: (-amp) + " " + L[0] + " " + L[1] + ";" + amp + " " + L[0] + " " + L[1] + ";" + (-amp) + " " + L[0] + " " + L[1]
+      }),
+      React.createElement("path", { d: d, fill: "none", stroke: "#111827", strokeWidth: 2.7, strokeLinecap: "round", strokeLinejoin: "round" }),
+      React.createElement("path", { d: d, fill: "none", stroke: "rgba(147,197,253,.55)", strokeWidth: 0.9, strokeLinecap: "round", strokeLinejoin: "round" }),
+      React.createElement("circle", { cx: L[2], cy: L[3], r: 1.7, fill: "#1e3a8a", stroke: "rgba(147,197,253,.9)", strokeWidth: 0.7 }),
+      React.createElement("circle", { cx: ax, cy: ay, r: 1.25, fill: "#111827", stroke: "rgba(253,164,175,.85)", strokeWidth: 0.6 }),
+      React.createElement("circle", { cx: L[4], cy: L[5], r: 1.05, fill: "#fda4af" })
+    );
+  });
+  return React.createElement(
+    "g",
+    { key: "walking-spider", style: { filter: "drop-shadow(0 0 3px rgba(59,130,246,.9)) drop-shadow(0 0 5px rgba(239,68,68,.65))" } },
+    // Radius path dhore hata — direction left/right path ei thake (orbitPath)
+    React.createElement("animateMotion", {
+      dur: lap + "s", repeatCount: "indefinite", rotate: "auto", path: path
+    }),
+    React.createElement(
+      "g",
+      { transform: "scale(" + scale + ")" },
+      React.createElement(
+        "g",
+        null,
+        React.createElement("animateTransform", {
+          attributeName: "transform", type: "translate", dur: "0.36s",
+          repeatCount: "indefinite", values: "0 0;0 -1.1;0 0"
+        }),
+        legEls,
+        // Premium glossy spider: shadow, lal abdomen highlight+pattern,
+        // nil cephalothorax, boro shiny chokh, fang, pedipalp
+        React.createElement("ellipse", { cx: -1, cy: 7.5, rx: 13, ry: 3.4, fill: "rgba(0,0,0,.38)" }),
+        React.createElement("ellipse", { cx: -7.5, cy: 0.8, rx: 9.4, ry: 7.4, fill: "#450a0a" }),
+        React.createElement("ellipse", { cx: -7.5, cy: 0, rx: 8.8, ry: 6.8, fill: spiderColor, stroke: "#7f1d1d", strokeWidth: 0.9 }),
+        React.createElement("ellipse", { cx: -8.6, cy: -1.2, rx: 6.4, ry: 4.7, fill: "rgba(248,113,113,.55)" }),
+        React.createElement("path", { d: "M -13.5 -3.4 Q -8 0 -13.5 3.4 M -11 -5.2 Q -5.5 0 -11 5.2 M -7 -6 Q -3.5 0 -7 6", fill: "none", stroke: "rgba(255,255,255,.8)", strokeWidth: 1.05, strokeLinecap: "round" }),
+        React.createElement("path", { d: "M -12 0 L -8.5 -2.6 L -5 0 L -8.5 2.6 Z", fill: "rgba(255,255,255,.9)" }),
+        React.createElement("circle", { cx: -11.5, cy: -3.6, r: 1.15, fill: "#fda4af" }),
+        React.createElement("circle", { cx: -11.5, cy: 3.6, r: 1.15, fill: "#fda4af" }),
+        React.createElement("ellipse", { cx: -10.5, cy: -3.8, rx: 4.6, ry: 1.9, fill: "rgba(255,255,255,.75)", transform: "rotate(-24 -10.5 -3.8)" }),
+        React.createElement("ellipse", { cx: -12.6, cy: -4.4, rx: 1.7, ry: 0.8, fill: "#ffffff", transform: "rotate(-24 -12.6 -4.4)" }),
+        React.createElement("path", { d: "M -15.6 2.5 Q -13 6.4 -8 6.8", fill: "none", stroke: "rgba(56,189,248,.95)", strokeWidth: 1.3, strokeLinecap: "round" }),
+        React.createElement("circle", { cx: 2.5, cy: 0.5, r: 5.6, fill: "#172554" }),
+        React.createElement("circle", { cx: 2.5, cy: 0, r: 5.2, fill: "#1d4ed8", stroke: "rgba(147,197,253,.95)", strokeWidth: 1 }),
+        React.createElement("ellipse", { cx: 1.2, cy: -2.2, rx: 3.2, ry: 1.7, fill: "rgba(191,219,254,.8)", transform: "rotate(-18 1.2 -2.2)" }),
+        React.createElement("circle", { cx: 7.5, cy: 0, r: 3.9, fill: "#111827", stroke: "rgba(248,113,113,.9)", strokeWidth: 0.9 }),
+        React.createElement("ellipse", { cx: 6.4, cy: -1.8, rx: 1.9, ry: 1, fill: "rgba(147,197,253,.65)", transform: "rotate(-20 6.4 -1.8)" }),
+        React.createElement("ellipse", { cx: 9.7, cy: -1.8, rx: 1.55, ry: 1.9, fill: "#ffffff", transform: "rotate(18 9.7 -1.8)" }),
+        React.createElement("ellipse", { cx: 9.7, cy: 1.8, rx: 1.55, ry: 1.9, fill: "#ffffff", transform: "rotate(-18 9.7 1.8)" }),
+        React.createElement("circle", { cx: 10.25, cy: -1.8, r: 0.62, fill: "#dc2626" }),
+        React.createElement("circle", { cx: 10.25, cy: 1.8, r: 0.62, fill: "#dc2626" }),
+        React.createElement("circle", { cx: 10.05, cy: -2.35, r: 0.34, fill: "#ffffff" }),
+        React.createElement("circle", { cx: 10.05, cy: 1.25, r: 0.34, fill: "#ffffff" }),
+        React.createElement("path", { d: "M 10.6 -3 Q 12.8 -4.4 13.6 -3.2 M 10.6 3 Q 12.8 4.4 13.6 3.2", fill: "none", stroke: "#e5e7eb", strokeWidth: 1.35, strokeLinecap: "round" }),
+        React.createElement("path", { d: "M 8.5 -3.6 Q 11 -6 13 -5.6 M 8.5 3.6 Q 11 6 13 5.6", fill: "none", stroke: "#93c5fd", strokeWidth: 1.5, strokeLinecap: "round" }),
+        React.createElement("circle", { cx: 13.1, cy: -5.6, r: 1.15, fill: "#1d4ed8" }),
+        React.createElement("circle", { cx: 13.1, cy: 5.6, r: 1.15, fill: "#1d4ed8" })
+      )
+    )
+  );
+}
+
+
+// PrinceSpider inner jal: reference chobir moto proper radial web —
+// hub theke radial spokes, majhe sagging concentric arcs (asol jaler moto
+// jhule thake), strand e dew-drop (shishir) dots, bam dike nil glow,
+// dan dike lal glow. Button er vitore clip kora, text pora jay.
+function spiderWebParts(w, h) {
+  var cx = w * 0.66, cy = h * 0.5; // hub dan dike (reference chobi moto)
+  var spokes = 14, rings = [0.14, 0.3, 0.48, 0.68, 0.9, 1.14];
+  function pt(k, deg) {
+    var rad = deg * Math.PI / 180;
+    return [cx + Math.cos(rad) * w * 0.6 * k, cy + Math.sin(rad) * h * 1.02 * k];
+  }
+  function col(x) { // bam = nil, majh = beguni, dan = lal
+    var t = Math.max(0, Math.min(1, x / w));
+    return t < 0.38 ? "#38bdf8" : t < 0.62 ? "#c084fc" : "#fb7185";
+  }
+  var spokePaths = [], arcPaths = [], dew = [];
+  for (var i = 0; i < spokes; i++) {
+    var deg = -90 + i * (360 / spokes) + (i % 2 ? 4 : -3);
+    var a = pt(0.05, deg), b = pt(1.3, deg), m = pt(0.62, deg + 3);
+    spokePaths.push({ d: "M " + a[0].toFixed(1) + " " + a[1].toFixed(1) + " Q " + m[0].toFixed(1) + " " + m[1].toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1), c: col((a[0] + b[0]) / 2) });
+  }
+  rings.forEach(function (k, ri) {
+    for (var i = 0; i < spokes; i++) {
+      var d1 = -90 + i * (360 / spokes) + (i % 2 ? 4 : -3);
+      var d2 = -90 + (i + 1) * (360 / spokes) + ((i + 1) % 2 ? 4 : -3);
+      var p1 = pt(k, d1), p2 = pt(k, d2), mid = pt(k * 0.8, (d1 + d2) / 2); // sag: hub er dike jhule
+      arcPaths.push({ d: "M " + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + " Q " + mid[0].toFixed(1) + " " + mid[1].toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1), c: col((p1[0] + p2[0]) / 2), o: 0.95 - ri * 0.07 });
+      if ((i * 7 + ri * 3) % 3 !== 0) dew.push({ x: p1[0], y: p1[1], r: 1 + ((i + ri) % 3) * 0.55, c: col(p1[0]) });
+      if ((i + ri) % 2 === 0) { var q = pt(k * 0.9, (d1 + d2) / 2); dew.push({ x: q[0], y: q[1], r: 0.8 + ((i * ri) % 3) * 0.4, c: col(q[0]) }); }
+    }
+  });
+  return { cx: cx, cy: cy, spokePaths: spokePaths, arcPaths: arcPaths, dew: dew };
+}
+
+function innerSpiderWeb(box, radius, webColor, clipId) {
+  var w = box.w, h = box.h, web = spiderWebParts(w, h);
+  var custom = webColor && webColor.toLowerCase() !== "#ffffff";
+  function stroke(c) { return custom ? webColor : c; }
+  var els = [
+    React.createElement("defs", { key: "defs" },
+      React.createElement("clipPath", { id: clipId },
+        React.createElement("rect", { x: 1, y: 1, width: Math.max(0, w - 2), height: Math.max(0, h - 2), rx: Math.max(2, Math.min(radius, h / 2 - 1)) }))),
+    // Text er pichone halka dark shade — jal sundor, lekha pora jay
+    React.createElement("ellipse", { key: "shade1", cx: w / 2, cy: h / 2, rx: w * 0.4, ry: h * 0.52, fill: "rgba(8,4,32,.20)" }),
+    React.createElement("ellipse", { key: "shade2", cx: w / 2, cy: h / 2, rx: w * 0.3, ry: h * 0.42, fill: "rgba(8,4,32,.20)" })
+  ];
+  web.spokePaths.forEach(function (sp, i) {
+    els.push(React.createElement("path", { key: "sg" + i, d: sp.d, fill: "none", stroke: stroke(sp.c), strokeWidth: 3.2, opacity: 0.16, strokeLinecap: "round" }));
+    els.push(React.createElement("path", { key: "sp" + i, d: sp.d, fill: "none", stroke: stroke(sp.c), strokeWidth: 1.15, opacity: 0.85, strokeLinecap: "round" }));
+  });
+  web.arcPaths.forEach(function (ap, i) {
+    els.push(React.createElement("path", { key: "ag" + i, d: ap.d, fill: "none", stroke: stroke(ap.c), strokeWidth: 3.4, opacity: 0.18, strokeLinecap: "round" }));
+    els.push(React.createElement("path", { key: "ap" + i, d: ap.d, fill: "none", stroke: stroke(ap.c), strokeWidth: 1.25, opacity: ap.o, strokeLinecap: "round" }));
+    els.push(React.createElement("path", { key: "aw" + i, d: ap.d, fill: "none", stroke: "#ffffff", strokeWidth: 0.45, opacity: 0.5, strokeLinecap: "round" }));
+  });
+  web.dew.forEach(function (d, i) {
+    els.push(React.createElement("circle", { key: "dew" + i, cx: d.x, cy: d.y, r: d.r + 0.9, fill: stroke(d.c), opacity: 0.25 }));
+    els.push(React.createElement("circle", { key: "dewc" + i, cx: d.x, cy: d.y, r: d.r, fill: "#ffffff", opacity: 0.92 }));
+    els.push(React.createElement("circle", { key: "dewh" + i, cx: d.x - d.r * 0.35, cy: d.y - d.r * 0.35, r: d.r * 0.38, fill: stroke(d.c), opacity: 0.95 }));
+  });
+  // Center hub — ghono jal er kendro, lal glow
+  els.push(React.createElement("circle", { key: "hubg", cx: web.cx, cy: web.cy, r: 9, fill: "rgba(244,63,94,.35)" }));
+  els.push(React.createElement("circle", { key: "hub1", cx: web.cx, cy: web.cy, r: 4.6, fill: "none", stroke: custom ? webColor : "#fda4af", strokeWidth: 1.4, opacity: 0.95 }));
+  els.push(React.createElement("circle", { key: "hub2", cx: web.cx, cy: web.cy, r: 2.2, fill: "#ffffff", opacity: 0.95 }));
+  return React.createElement("g", { key: "spider-inner-web", clipPath: "url(#" + clipId + ")" }, els);
+}
 
 function playMusicUrl(url, loop) {
   try {
@@ -141,6 +346,11 @@ function MeteorButton(props) {
   ensureStyle();
 
   var btnRef = React.useRef(null);
+  var burstState = React.useState(0); // PrinceSpider click web-shoot burst
+  var spiderUid = React.useId ? React.useId().replace(/[^a-zA-Z0-9]/g, "") : "x";
+  var spiderClipId = "prince-spider-web-" + spiderUid;
+  var burst = burstState[0];
+  var setBurst = burstState[1];
   var sizeState = React.useState({ w: 200, h: 48 });
   var box = sizeState[0];
   var setBox = sizeState[1];
@@ -184,6 +394,8 @@ function MeteorButton(props) {
   var bulletColor = props.bulletColor || "#fbbf24";
   var crownColor = props.crownColor || "#f59e0b";
   var animal = props.animal || ""; // any animal emoji instead of dog
+  var webColor = props.webColor || "#ffffff"; // PrinceSpider web color
+  var spiderColor = props.spiderColor || "#b91c1c"; // PrinceSpider body color
   var design = props.design || "real"; // earth design: real|classic|night
   var direction = (props.direction === "left" || props.direction === "counterclockwise" || props.direction === "ccw" || props.direction === "reverse") ? "left" : "right"; // any button, any direction // developer: left or right
   var gunColor = props.gunColor || "#111827"; // gun modify: color
@@ -200,7 +412,8 @@ function MeteorButton(props) {
       color: textColor,
       borderRadius: radius,
       background: "linear-gradient(135deg," + color + "," + colorTo + ")",
-      boxShadow: "0 10px 30px -8px " + color
+      boxShadow: "0 10px 30px -8px " + color,
+      textShadow: icon === "spider" ? "0 1px 6px rgba(8,4,32,.75), 0 0 2px rgba(8,4,32,.9)" : undefined
     },
     props.style || {}
   );
@@ -299,7 +512,7 @@ function MeteorButton(props) {
                     dominantBaseline: "central",
                     style: { filter: "drop-shadow(0 0 6px " + meteorColor + ")" }
                   },
-                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter" || icon === "galaxy" || icon === "stone" || icon === "zigzag" || icon === "torn" || icon === "dogwalk" || icon === "rain") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
+                  icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "gun" ? "\uD83D\uDD2B" : icon === "train" ? "\uD83D\uDE82" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter" || icon === "galaxy" || icon === "stone" || icon === "zigzag" || icon === "torn" || icon === "dogwalk" || icon === "rain" || icon === "spider") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F"
                 )
               ),
           React.createElement("animateMotion", {
@@ -654,6 +867,30 @@ function MeteorButton(props) {
           "\uD83D\uDC2D",
           React.createElement("animateMotion", { dur: speed + "s", begin: "-" + speed * 0.07 + "s", repeatCount: "indefinite", path: path })
         ),
+    // PrinceSpider: vitore proper radial jal (hub, spokes, sagging arcs,
+    // dew-drop, nil->lal glow) - button color ager motoi sundor.
+    icon !== "spider" ? null : innerSpiderWeb(box, radius, webColor, spiderClipId),
+    // PrinceSpider: radius borabor jal strand (web ring) — spider ei jale hate
+    icon !== "spider"
+      ? null
+      : React.createElement("g", { key: "spider-radius-web", style: { filter: "drop-shadow(0 0 4px rgba(255,255,255,.8)) drop-shadow(0 0 6px rgba(239,68,68,.7))" } },
+          React.createElement("path", { d: path, fill: "none", stroke: webColor, strokeWidth: 1.7, opacity: 0.9 }),
+          React.createElement("path", { d: orbitPath(box.w, box.h, radius, 8, direction), fill: "none", stroke: "#93c5fd", strokeWidth: 1.1, strokeDasharray: "5 6", opacity: 0.75 }),
+          React.createElement("path", { d: orbitPath(box.w, box.h, radius, 15, direction), fill: "none", stroke: "#fca5a5", strokeWidth: 0.9, strokeDasharray: "3 7", opacity: 0.55 })),
+    // PrinceSpider: code-drawn spider walks ON the radius (emoji na)
+    icon !== "spider" ? null : walkingSpider(box, path, speed, spiderColor),
+    // PrinceSpider click burst: web lines shoot out beyond the button
+    icon !== "spider" || burst === 0
+      ? null
+      : React.createElement("g", { key: "burst" + burst, className: "prince-spider-burst", style: { filter: "drop-shadow(0 0 5px rgba(255,255,255,.9)) drop-shadow(0 0 9px rgba(239,68,68,.8))" } },
+          [0, 40, 80, 120, 160, 200, 240, 280, 320].map(function (deg, i) {
+            var rad = deg * Math.PI / 180;
+            return React.createElement("line", { key: "bl" + i, x1: box.w / 2, y1: box.h / 2, x2: box.w / 2 + Math.cos(rad) * (box.w * 0.72 + 46), y2: box.h / 2 + Math.sin(rad) * (box.h * 1.15 + 52), stroke: i % 3 === 0 ? "#fca5a5" : i % 3 === 1 ? webColor : "#93c5fd", strokeWidth: 2.2, strokeLinecap: "round", opacity: 0.95 });
+          }),
+          [0.55, 0.85, 1.18].map(function (k, i) {
+            return React.createElement("ellipse", { key: "be" + i, cx: box.w / 2, cy: box.h / 2, rx: (box.w * 0.72 + 46) * k, ry: (box.h * 1.15 + 52) * k, fill: "none", stroke: i % 2 ? "#93c5fd" : "#fca5a5", strokeWidth: 1.8, opacity: 0.85 });
+          }),
+          React.createElement("circle", { cx: box.w / 2, cy: box.h / 2, r: 7, fill: webColor, opacity: 0.95 })),
     // PrinceTrain bogies follow the engine around the radius
     icon !== "train"
       ? null
@@ -684,18 +921,20 @@ function MeteorButton(props) {
   Object.keys(props).forEach(function (k) {
     if (
       ["children", "text", "color", "colorTo", "textColor", "meteorColor",
-       "size", "speed", "radius", "icon", "model", "carModel", "textSize", "fontSize", "iconColor", "carColor", "carSize", "iconSize", "windowColor", "wheelColor", "bulletColor", "gunColor", "gunSize", "showTarget", "direction", "sound", "music", "musicUrl", "soundUrl", "autoMusic", "loopMusic", "crownColor", "className", "style"].indexOf(k) === -1
+       "size", "speed", "radius", "icon", "model", "carModel", "textSize", "fontSize", "iconColor", "carColor", "carSize", "iconSize", "windowColor", "wheelColor", "bulletColor", "gunColor", "gunSize", "showTarget", "direction", "sound", "music", "musicUrl", "soundUrl", "autoMusic", "loopMusic", "crownColor", "webColor", "spiderColor", "animal", "design", "className", "style"].indexOf(k) === -1
     ) {
       rest[k] = props[k];
     }
   });
 
   var musicUrl = props.music || props.musicUrl || props.soundUrl || (typeof props.sound === "string" ? props.sound : null);
-  var soundOn = props.sound != null ? !!props.sound : icon === "santa";
-  if (musicUrl || soundOn) {
+  var soundOn = props.sound != null ? !!props.sound : icon === "santa" || icon === "spider";
+  if (musicUrl || soundOn || icon === "spider") {
     var userClick = rest.onClick;
     rest.onClick = function (e) {
-      if (musicUrl) playMusicUrl(musicUrl, props.loopMusic); else playJingle();
+      if (icon === "spider") setBurst(function (b) { return b + 1; }); // jal shoot!
+      if (musicUrl) playMusicUrl(musicUrl, props.loopMusic);
+      else if (soundOn) { if (icon === "spider") playThwip(); else playJingle(); }
       if (userClick) userClick(e);
     };
   }
@@ -703,7 +942,7 @@ function MeteorButton(props) {
   React.useEffect(function () {
     if (!props.autoMusic) return;
     var a = musicUrl ? playMusicUrl(musicUrl, props.loopMusic !== false) : null;
-    if (!musicUrl) playJingle();
+    if (!musicUrl) { if (icon === "spider") playThwip(); else playJingle(); }
     return function () { if (a) { a.pause(); a.src = ""; } };
   }, []);
 
@@ -949,3 +1188,10 @@ function RainButton(props) {
 }
 module.exports.RainButton = RainButton;
 module.exports.PrinceRain = RainButton;
+
+// PrinceSpider: Spider-Man effect — click korle jal shoot + thwip sound
+function SpiderButton(props) {
+  return MeteorButton(Object.assign({ icon: "spider", color: "#dc2626", colorTo: "#1d4ed8", meteorColor: "#fca5a5" }, props || {}));
+}
+module.exports.SpiderButton = SpiderButton;
+module.exports.PrinceSpider = SpiderButton;

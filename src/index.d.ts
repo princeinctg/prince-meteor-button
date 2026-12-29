@@ -1,5 +1,5 @@
 /**
- * prince-meteor-button
+ * prince-bangladesh
  * Developer: Prince — Bangladesh (npm: prince-on-github)
  * Made in Bangladesh
  */
@@ -26,9 +26,9 @@ export interface MeteorButtonProps
   radius?: number;
   /** If set, renders an <a> link instead of a <button> */
   /** Orbiting head: glowing meteor dot or a rocket. Default "meteor" */
-  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar" | "earth" | "jupiter" | "galaxy" | "stone" | "zigzag" | "torn" | "dogwalk" | "rain";
-  /** Change the button model: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar" | "earth" | "jupiter" | "galaxy" | "stone" | "zigzag" | "torn" | "dogwalk" | "rain" */
-  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar" | "earth" | "jupiter" | "galaxy" | "stone" | "zigzag" | "torn" | "dogwalk" | "rain";
+  icon?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar" | "earth" | "jupiter" | "galaxy" | "stone" | "zigzag" | "torn" | "dogwalk" | "rain" | "spider";
+  /** Change the button model: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar" | "earth" | "jupiter" | "galaxy" | "stone" | "zigzag" | "torn" | "dogwalk" | "rain" | "spider" */
+  model?: "meteor" | "rocket" | "satellite" | "star" | "car" | "plane" | "gun" | "train" | "ship" | "heart" | "fire" | "moon" | "sun" | "crown" | "ball" | "butterfly" | "tomjerry" | "sparkle" | "santa" | "king" | "kingcrown" | "planets" | "dino" | "moonlight" | "saturn" | "moonstar" | "earth" | "jupiter" | "galaxy" | "stone" | "zigzag" | "torn" | "dogwalk" | "rain" | "spider";
   /** Car model for PrinceCar: "sedan" | "sports" | "truck" | "bmw". Default "sedan" */
   carModel?: "sedan" | "sports" | "truck" | "bmw";
   /** Custom text size in px (overrides size) */
@@ -56,7 +56,7 @@ export interface MeteorButtonProps
   animal?: string;
   design?: "real" | "classic" | "night" | "static" | "orbit" | "plain" | "smooth" | "radius";
   direction?: "left" | "right" | "clockwise" | "counterclockwise" | "ccw" | "reverse";
-  /** Click sound (jingle bells). Default ON for PrinceSanta, OFF for others */
+  /** Click sound (jingle bells). Default ON for PrinceSanta (jingle) and PrinceSpider (thwip), OFF for others */
   sound?: boolean | string;
   /** Developer's own music file URL — plays instead of jingle bells */
   music?: string;
@@ -68,6 +68,10 @@ export interface MeteorButtonProps
   loopMusic?: boolean;
   /** PrinceKing crown (mukut) color */
   crownColor?: string;
+  /** PrinceSpider web (jal) color. Default "#ffffff" */
+  webColor?: string;
+  /** PrinceSpider walking spider body color. Default "#b91c1c" */
+  spiderColor?: string;
   href?: string;
   /** Your own classes — Tailwind CSS works */
   className?: string;
@@ -134,7 +138,6 @@ export declare function SantaButton(props: MeteorButtonProps): JSX.Element;
 export declare const PrinceSanta: typeof SantaButton;
 
 export declare function KingButton(props: MeteorButtonProps): JSX.Element;
-export declare const PrinceKing: typeof KingButton;
 
 export declare const PrinceWave: typeof KingButton;
 export declare const WaveButton: typeof KingButton;
@@ -180,3 +183,7 @@ export declare const PrinceDogWalk: typeof DogWalkButton;
 
 export declare function RainButton(props: MeteorButtonProps): JSX.Element;
 export declare const PrinceRain: typeof RainButton;
+
+/** PrinceSpider: code-drawn spider walks ON the radius like on a web; click shoots a web (jal) + thwip sound. */
+export declare function SpiderButton(props: MeteorButtonProps): JSX.Element;
+export declare const PrinceSpider: typeof SpiderButton;

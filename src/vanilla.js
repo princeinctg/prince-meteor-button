@@ -1,5 +1,5 @@
 /**
- * prince-meteor-button
+ * prince-bangladesh
  * Developer: Prince — Bangladesh (npm: prince-on-github)
  * Made in Bangladesh
  */
@@ -8,12 +8,12 @@
 /**
  * Plain JavaScript version — no React needed.
  *
- *   const { createMeteorButton } = require("prince-meteor-button/vanilla");
+ *   const { createMeteorButton } = require("prince-bangladesh/vanilla");
  *   const btn = createMeteorButton({ text: "Enroll Now", onClick: () => alert("Hi!") });
  *   document.body.appendChild(btn);
  */
 
-var STYLE_ID = "prince-meteor-button-style";
+var STYLE_ID = "prince-bangladesh-style";
 var CSS = [
   "@keyframes prince-meteor-trail{to{stroke-dashoffset:-100}}",
   "@keyframes prince-meteor-pulse{0%,100%{opacity:1}50%{opacity:.55}}",
@@ -30,7 +30,10 @@ var CSS = [
   ".prince-zigzag-btn{clip-path:polygon(4% 0,10% 18%,16% 0,22% 18%,28% 0,34% 18%,40% 0,46% 18%,52% 0,58% 18%,64% 0,70% 18%,76% 0,82% 18%,88% 0,94% 18%,100% 0,96% 50%,100% 100%,94% 82%,88% 100%,82% 82%,76% 100%,70% 82%,64% 100%,58% 82%,52% 100%,46% 82%,40% 100%,34% 82%,28% 100%,22% 82%,16% 100%,10% 82%,4% 100%,0 100%,4% 50%,0 0) !important}",
   ".prince-stone-btn{border-radius:42% 58% 38% 62%/58% 42% 64% 36% !important;clip-path:polygon(6% 22%,18% 6%,38% 12%,55% 2%,74% 10%,90% 4%,98% 28%,94% 52%,100% 74%,86% 92%,66% 84%,48% 98%,30% 88%,12% 96%,2% 72%,8% 48%,0% 34%);box-shadow:inset -8px -10px 18px rgba(0,0,0,.45),inset 6px 8px 14px rgba(255,255,255,.35),0 14px 28px -12px rgba(0,0,0,.6) !important}",
   ".prince-king-btn{animation:prince-king-color 4s linear infinite}",
-  "@media (prefers-reduced-motion:reduce){.prince-meteor-btn__orbit *{animation:none!important}}"
+  "@keyframes prince-spider-shoot{0%{opacity:0;transform:scale(.2) rotate(-4deg)}16%{opacity:1}55%{opacity:1;transform:scale(1) rotate(0deg)}100%{opacity:0;transform:scale(1.1) rotate(2deg)}}",
+  ".prince-spider-burst{transform-origin:center;transform-box:fill-box;animation:prince-spider-shoot .65s ease-out forwards;pointer-events:none}",
+  "@media (prefers-reduced-motion:reduce){.prince-meteor-btn__orbit *{animation:none!important}.prince-spider-burst{animation:none!important;opacity:0}}"
+
 ].join("");
 
 function ensureStyle(doc) {
@@ -81,6 +84,201 @@ function playJingle() {
   } catch (e) {}
 }
 
+// PrinceSpider web-shooter sound #2 style (King chose #2) — code-synthesized
+// matching its character: low thump + rising hiss-whistle (3k -> 7k -> 4.5k),
+// ~0.45s. Original mp3 file is NOT embedded in the package.
+function playThwip() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = playThwip.ctx || (playThwip.ctx = new AC());
+    if (ctx.state === "suspended") ctx.resume();
+    var t = ctx.currentTime + 0.01;
+    var master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+    // 1) Low thump (shooter mechanism) ~300Hz -> 90Hz
+    var th = ctx.createOscillator(), tg = ctx.createGain();
+    th.type = "sine";
+    th.frequency.setValueAtTime(300, t);
+    th.frequency.exponentialRampToValueAtTime(90, t + 0.12);
+    tg.gain.setValueAtTime(0.0001, t);
+    tg.gain.exponentialRampToValueAtTime(0.5, t + 0.012);
+    tg.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    th.connect(tg); tg.connect(master); th.start(t); th.stop(t + 0.18);
+    // 2) Web spray hiss: noise through bandpass sweeping up then down
+    var len = Math.floor(ctx.sampleRate * 0.5);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    var src = ctx.createBufferSource(); src.buffer = buf;
+    var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.9;
+    bp.frequency.setValueAtTime(2600, t);
+    bp.frequency.exponentialRampToValueAtTime(7400, t + 0.15);
+    bp.frequency.exponentialRampToValueAtTime(4600, t + 0.42);
+    var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1800;
+    var ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(0.55, t + 0.025);
+    ng.gain.setValueAtTime(0.5, t + 0.18);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.46);
+    src.connect(bp); bp.connect(hp); hp.connect(ng); ng.connect(master);
+    src.start(t); src.stop(t + 0.5);
+    // 3) Whistle tone riding the spray 3.2k -> 7.2k -> 4.6k
+    var wh = ctx.createOscillator(), wg = ctx.createGain();
+    wh.type = "sine";
+    wh.frequency.setValueAtTime(3200, t);
+    wh.frequency.exponentialRampToValueAtTime(7200, t + 0.15);
+    wh.frequency.exponentialRampToValueAtTime(4600, t + 0.42);
+    wg.gain.setValueAtTime(0.0001, t);
+    wg.gain.exponentialRampToValueAtTime(0.07, t + 0.04);
+    wg.gain.exponentialRampToValueAtTime(0.0001, t + 0.44);
+    wh.connect(wg); wg.connect(master); wh.start(t); wh.stop(t + 0.46);
+  } catch (e) {}
+}
+
+// PrinceSpider click: jal (web) shoot hoy button theke char dike
+function shootSpiderWeb(btn, webColor) {
+  try {
+    var r = btn.getBoundingClientRect();
+    var w = Math.max(120, r.width), h = Math.max(40, r.height);
+    var padX = 90, padY = 70;
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", (-padX) + " " + (-padY) + " " + (w + padX * 2) + " " + (h + padY * 2));
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.cssText = "position:absolute;left:" + (-padX) + "px;top:" + (-padY) + "px;width:" + (w + padX * 2) + "px;height:" + (h + padY * 2) + "px;pointer-events:none;overflow:visible;z-index:2";
+    var cx = w / 2, cy = h / 2, html = '<g class="prince-spider-burst" style="filter:drop-shadow(0 0 5px rgba(255,255,255,.9)) drop-shadow(0 0 9px rgba(239,68,68,.8))">';
+    [0, 40, 80, 120, 160, 200, 240, 280, 320].forEach(function (deg, i) {
+      var rad = deg * Math.PI / 180;
+      html += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.cos(rad) * (w * 0.72 + 46)) + '" y2="' + (cy + Math.sin(rad) * (h * 1.15 + 52)) + '" stroke="' + (i % 3 === 0 ? "#fca5a5" : i % 3 === 1 ? webColor : "#93c5fd") + '" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/>';
+    });
+    [0.55, 0.85, 1.18].forEach(function (k, i) {
+      html += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + ((w * 0.72 + 46) * k) + '" ry="' + ((h * 1.15 + 52) * k) + '" fill="none" stroke="' + (i % 2 ? "#93c5fd" : "#fca5a5") + '" stroke-width="1.8" opacity="0.85"/>';
+    });
+    html += '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="' + webColor + '" opacity="0.95"/></g>';
+    svg.innerHTML = html;
+    btn.appendChild(svg);
+    setTimeout(function () { if (svg.parentNode) svg.parentNode.removeChild(svg); }, 700);
+  } catch (e) {}
+}
+
+
+// PrinceSpider walking spider: code-drawn (common emoji na) — body, head,
+// 8 legs. Button er radius/border er upor jal dhore hate, paa step kore,
+// mukh travel direction e (rotate=auto tangent facing).
+function walkingSpiderSvg(path, h, speed, spiderColor) {
+  var scale = Math.max(0.62, Math.min(1, h / 56));
+  var lap = Math.max(4, speed * 2); // full radius ekbar ghurte somoy
+  var legs = [
+    [6, -3, 13, -9, 17, -13, 0], [3, -4, 8, -12, 12, -16, 1],
+    [0, -4, 1, -13, 3, -17, 0], [-3, -3, -8, -11, -14, -14, 1],
+    [6, 3, 13, 9, 17, 13, 1], [3, 4, 8, 12, 12, 16, 0],
+    [0, 4, 1, 13, 3, 17, 1], [-3, 3, -8, 11, -14, 14, 0]
+  ];
+  var out = '<g style="filter:drop-shadow(0 0 3px rgba(59,130,246,.9)) drop-shadow(0 0 5px rgba(239,68,68,.65))">' +
+    '<animateMotion dur="' + lap + 's" repeatCount="indefinite" rotate="auto" path="' + path + '"/>' +
+    '<g transform="scale(' + scale + ')">' +
+    '<g><animateTransform attributeName="transform" type="translate" dur="0.36s" repeatCount="indefinite" values="0 0;0 -1.1;0 0"/>';
+  legs.forEach(function (L) {
+    var amp = L[1] < 0 ? 13 : -13;
+    var ax = (L[2] + L[4]) / 2 + (L[3] < 0 ? 1.5 : -1.5), ay = (L[3] + L[5]) / 2 + (L[3] < 0 ? -2.5 : 2.5);
+    var d = 'M ' + L[0] + ' ' + L[1] + ' L ' + L[2] + ' ' + L[3] + ' L ' + ax + ' ' + ay + ' L ' + L[4] + ' ' + L[5];
+    out += '<g><animateTransform attributeName="transform" type="rotate" dur="0.36s" begin="' + (L[6] ? '-0.18s' : '0s') +
+      '" repeatCount="indefinite" values="' + (-amp) + ' ' + L[0] + ' ' + L[1] + ';' + amp + ' ' + L[0] + ' ' + L[1] + ';' + (-amp) + ' ' + L[0] + ' ' + L[1] + '"/>' +
+      '<path d="' + d + '" fill="none" stroke="#111827" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="' + d + '" fill="none" stroke="rgba(147,197,253,.55)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="' + L[2] + '" cy="' + L[3] + '" r="1.7" fill="#1e3a8a" stroke="rgba(147,197,253,.9)" stroke-width="0.7"/>' +
+      '<circle cx="' + ax + '" cy="' + ay + '" r="1.25" fill="#111827" stroke="rgba(253,164,175,.85)" stroke-width="0.6"/>' +
+      '<circle cx="' + L[4] + '" cy="' + L[5] + '" r="1.05" fill="#fda4af"/></g>';
+  });
+  out += '<ellipse cx="-1" cy="7.5" rx="13" ry="3.4" fill="rgba(0,0,0,.38)"/>' +
+    '<ellipse cx="-7.5" cy="0.8" rx="9.4" ry="7.4" fill="#450a0a"/>' +
+    '<ellipse cx="-7.5" cy="0" rx="8.8" ry="6.8" fill="' + spiderColor + '" stroke="#7f1d1d" stroke-width="0.9"/>' +
+    '<ellipse cx="-8.6" cy="-1.2" rx="6.4" ry="4.7" fill="rgba(248,113,113,.55)"/>' +
+    '<path d="M -13.5 -3.4 Q -8 0 -13.5 3.4 M -11 -5.2 Q -5.5 0 -11 5.2 M -7 -6 Q -3.5 0 -7 6" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.05" stroke-linecap="round"/>' +
+    '<path d="M -12 0 L -8.5 -2.6 L -5 0 L -8.5 2.6 Z" fill="rgba(255,255,255,.9)"/>' +
+    '<circle cx="-11.5" cy="-3.6" r="1.15" fill="#fda4af"/><circle cx="-11.5" cy="3.6" r="1.15" fill="#fda4af"/>' +
+    '<ellipse cx="-10.5" cy="-3.8" rx="4.6" ry="1.9" fill="rgba(255,255,255,.75)" transform="rotate(-24 -10.5 -3.8)"/>' +
+    '<ellipse cx="-12.6" cy="-4.4" rx="1.7" ry="0.8" fill="#ffffff" transform="rotate(-24 -12.6 -4.4)"/>' +
+    '<path d="M -15.6 2.5 Q -13 6.4 -8 6.8" fill="none" stroke="rgba(56,189,248,.95)" stroke-width="1.3" stroke-linecap="round"/>' +
+    '<circle cx="2.5" cy="0.5" r="5.6" fill="#172554"/>' +
+    '<circle cx="2.5" cy="0" r="5.2" fill="#1d4ed8" stroke="rgba(147,197,253,.95)" stroke-width="1"/>' +
+    '<ellipse cx="1.2" cy="-2.2" rx="3.2" ry="1.7" fill="rgba(191,219,254,.8)" transform="rotate(-18 1.2 -2.2)"/>' +
+    '<circle cx="7.5" cy="0" r="3.9" fill="#111827" stroke="rgba(248,113,113,.9)" stroke-width="0.9"/>' +
+    '<ellipse cx="6.4" cy="-1.8" rx="1.9" ry="1" fill="rgba(147,197,253,.65)" transform="rotate(-20 6.4 -1.8)"/>' +
+    '<ellipse cx="9.7" cy="-1.8" rx="1.55" ry="1.9" fill="#ffffff" transform="rotate(18 9.7 -1.8)"/>' +
+    '<ellipse cx="9.7" cy="1.8" rx="1.55" ry="1.9" fill="#ffffff" transform="rotate(-18 9.7 1.8)"/>' +
+    '<circle cx="10.25" cy="-1.8" r="0.62" fill="#dc2626"/><circle cx="10.25" cy="1.8" r="0.62" fill="#dc2626"/>' +
+    '<circle cx="10.05" cy="-2.35" r="0.34" fill="#ffffff"/><circle cx="10.05" cy="1.25" r="0.34" fill="#ffffff"/>' +
+    '<path d="M 10.6 -3 Q 12.8 -4.4 13.6 -3.2 M 10.6 3 Q 12.8 4.4 13.6 3.2" fill="none" stroke="#e5e7eb" stroke-width="1.35" stroke-linecap="round"/>' +
+    '<path d="M 8.5 -3.6 Q 11 -6 13 -5.6 M 8.5 3.6 Q 11 6 13 5.6" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-linecap="round"/>' +
+    '<circle cx="13.1" cy="-5.6" r="1.15" fill="#1d4ed8"/><circle cx="13.1" cy="5.6" r="1.15" fill="#1d4ed8"/>' +
+    '</g></g></g>';
+  return out;
+}
+
+
+// PrinceSpider inner jal: reference chobir moto proper radial web —
+// hub theke radial spokes, majhe sagging concentric arcs (asol jaler moto
+// jhule thake), strand e dew-drop (shishir) dots, bam dike nil glow,
+// dan dike lal glow. Button er vitore clip kora, text pora jay.
+function spiderWebParts(w, h) {
+  var cx = w * 0.66, cy = h * 0.5; // hub dan dike (reference chobi moto)
+  var spokes = 14, rings = [0.14, 0.3, 0.48, 0.68, 0.9, 1.14];
+  function pt(k, deg) {
+    var rad = deg * Math.PI / 180;
+    return [cx + Math.cos(rad) * w * 0.6 * k, cy + Math.sin(rad) * h * 1.02 * k];
+  }
+  function col(x) { // bam = nil, majh = beguni, dan = lal
+    var t = Math.max(0, Math.min(1, x / w));
+    return t < 0.38 ? "#38bdf8" : t < 0.62 ? "#c084fc" : "#fb7185";
+  }
+  var spokePaths = [], arcPaths = [], dew = [];
+  for (var i = 0; i < spokes; i++) {
+    var deg = -90 + i * (360 / spokes) + (i % 2 ? 4 : -3);
+    var a = pt(0.05, deg), b = pt(1.3, deg), m = pt(0.62, deg + 3);
+    spokePaths.push({ d: "M " + a[0].toFixed(1) + " " + a[1].toFixed(1) + " Q " + m[0].toFixed(1) + " " + m[1].toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1), c: col((a[0] + b[0]) / 2) });
+  }
+  rings.forEach(function (k, ri) {
+    for (var i = 0; i < spokes; i++) {
+      var d1 = -90 + i * (360 / spokes) + (i % 2 ? 4 : -3);
+      var d2 = -90 + (i + 1) * (360 / spokes) + ((i + 1) % 2 ? 4 : -3);
+      var p1 = pt(k, d1), p2 = pt(k, d2), mid = pt(k * 0.8, (d1 + d2) / 2); // sag: hub er dike jhule
+      arcPaths.push({ d: "M " + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + " Q " + mid[0].toFixed(1) + " " + mid[1].toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1), c: col((p1[0] + p2[0]) / 2), o: 0.95 - ri * 0.07 });
+      if ((i * 7 + ri * 3) % 3 !== 0) dew.push({ x: p1[0], y: p1[1], r: 1 + ((i + ri) % 3) * 0.55, c: col(p1[0]) });
+      if ((i + ri) % 2 === 0) { var q = pt(k * 0.9, (d1 + d2) / 2); dew.push({ x: q[0], y: q[1], r: 0.8 + ((i * ri) % 3) * 0.4, c: col(q[0]) }); }
+    }
+  });
+  return { cx: cx, cy: cy, spokePaths: spokePaths, arcPaths: arcPaths, dew: dew };
+}
+
+var spiderWebSeq = 0;
+function innerSpiderWebSvg(w, h, radius, webColor, clipId) {
+  var web = spiderWebParts(w, h);
+  var custom = webColor && webColor.toLowerCase() !== "#ffffff";
+  function stroke(c) { return custom ? webColor : c; }
+  var out = '<defs><clipPath id="' + clipId + '"><rect x="1" y="1" width="' + Math.max(0, w - 2) + '" height="' + Math.max(0, h - 2) + '" rx="' + Math.max(2, Math.min(radius, h / 2 - 1)) + '"/></clipPath></defs>' +
+    '<g clip-path="url(#' + clipId + ')">' +
+    '<ellipse cx="' + (w / 2) + '" cy="' + (h / 2) + '" rx="' + (w * 0.4) + '" ry="' + (h * 0.52) + '" fill="rgba(8,4,32,.20)"/>' +
+    '<ellipse cx="' + (w / 2) + '" cy="' + (h / 2) + '" rx="' + (w * 0.3) + '" ry="' + (h * 0.42) + '" fill="rgba(8,4,32,.20)"/>';
+  web.spokePaths.forEach(function (sp) {
+    out += '<path d="' + sp.d + '" fill="none" stroke="' + stroke(sp.c) + '" stroke-width="3.2" opacity="0.16" stroke-linecap="round"/>' +
+      '<path d="' + sp.d + '" fill="none" stroke="' + stroke(sp.c) + '" stroke-width="1.15" opacity="0.85" stroke-linecap="round"/>';
+  });
+  web.arcPaths.forEach(function (ap) {
+    out += '<path d="' + ap.d + '" fill="none" stroke="' + stroke(ap.c) + '" stroke-width="3.4" opacity="0.18" stroke-linecap="round"/>' +
+      '<path d="' + ap.d + '" fill="none" stroke="' + stroke(ap.c) + '" stroke-width="1.25" opacity="' + ap.o + '" stroke-linecap="round"/>' +
+      '<path d="' + ap.d + '" fill="none" stroke="#ffffff" stroke-width="0.45" opacity="0.5" stroke-linecap="round"/>';
+  });
+  web.dew.forEach(function (d) {
+    out += '<circle cx="' + d.x.toFixed(1) + '" cy="' + d.y.toFixed(1) + '" r="' + (d.r + 0.9) + '" fill="' + stroke(d.c) + '" opacity="0.25"/>' +
+      '<circle cx="' + d.x.toFixed(1) + '" cy="' + d.y.toFixed(1) + '" r="' + d.r + '" fill="#ffffff" opacity="0.92"/>' +
+      '<circle cx="' + (d.x - d.r * 0.35).toFixed(1) + '" cy="' + (d.y - d.r * 0.35).toFixed(1) + '" r="' + (d.r * 0.38) + '" fill="' + stroke(d.c) + '" opacity="0.95"/>';
+  });
+  out += '<circle cx="' + web.cx + '" cy="' + web.cy + '" r="9" fill="rgba(244,63,94,.35)"/>' +
+    '<circle cx="' + web.cx + '" cy="' + web.cy + '" r="4.6" fill="none" stroke="' + (custom ? webColor : "#fda4af") + '" stroke-width="1.4" opacity="0.95"/>' +
+    '<circle cx="' + web.cx + '" cy="' + web.cy + '" r="2.2" fill="#ffffff" opacity="0.95"/></g>';
+  return out;
+}
+
 function createMeteorButton(options) {
   options = options || {};
   if (typeof document === "undefined") {
@@ -103,6 +301,9 @@ function createMeteorButton(options) {
   var bulletColor = options.bulletColor || "#fbbf24";
   var crownColor = options.crownColor || "#f59e0b";
   var animal = options.animal || "";
+  var webColor = options.webColor || "#ffffff"; // PrinceSpider web color
+  var spiderClipId = "prince-spider-web-" + (++spiderWebSeq);
+  var spiderColor = options.spiderColor || "#b91c1c"; // PrinceSpider body color
   var design = options.design || "real";
   var direction = (options.direction === "left" || options.direction === "counterclockwise" || options.direction === "ccw" || options.direction === "reverse") ? "left" : "right"; // any button, any direction
   var gunColor = options.gunColor || "#111827";
@@ -125,10 +326,11 @@ function createMeteorButton(options) {
   btn.style.borderRadius = radius + "px";
   btn.style.background = "linear-gradient(135deg," + color + "," + colorTo + ")";
   btn.style.boxShadow = "0 10px 30px -8px " + color;
+  if (icon === "spider") btn.style.textShadow = "0 1px 6px rgba(8,4,32,.75), 0 0 2px rgba(8,4,32,.9)";
   if (options.onClick) btn.addEventListener("click", options.onClick);
 
-  function orbitPath(w, h) {
-    var inset = 0; // everything runs on top of the radius, meteor too
+  function orbitPath(w, h, inset) {
+    inset = inset == null ? 0 : inset; // everything runs on top of the radius, meteor too
     var r = Math.max(2, Math.min(radius, h / 2 - inset, w / 2 - inset));
     var x0 = inset, y0 = inset, x1 = w - inset, y1 = h - inset;
     if (direction === "left") {
@@ -177,7 +379,7 @@ function createMeteorButton(options) {
           '<text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83D\uDE83<animateMotion dur="' + speed + 's" begin="-' + speed * 0.94 + 's" repeatCount="indefinite" rotate="auto" path="' + path + '"/></text>' +
           '<text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83D\uDE83<animateMotion dur="' + speed + 's" begin="-' + speed * 0.88 + 's" repeatCount="indefinite" rotate="auto" path="' + path + '"/></text>'
         : (icon !== "meteor" && icon !== "king")
-        ? '<g>' + (icon === "rocket" || icon === "plane" ? '<g transform="rotate(45)">' : '<g>') + '<text font-size="17" text-anchor="middle" dominant-baseline="central" style="filter:drop-shadow(0 0 6px ' + meteorColor + ')">' + (icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter" || icon === "galaxy" || icon === "stone" || icon === "zigzag" || icon === "torn" || icon === "dogwalk" || icon === "rain") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F") + '</text></g><animateMotion dur="' + speed + 's" repeatCount="indefinite" rotate="' + (icon === "rocket" || icon === "plane" ? "auto" : "0") + '" path="' + path + '"/></g>' + (icon === "tomjerry" ? '<text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83D\uDC2D<animateMotion dur="' + speed + 's" begin="-' + speed * 0.07 + 's" repeatCount="indefinite" path="' + path + '"/></text>' : icon === "santa" ? '<g><g transform="translate(0 -10)"><text font-size="19" text-anchor="middle" dominant-baseline="central">\uD83C\uDF85</text></g><animateMotion dur="' + speed + 's" repeatCount="indefinite" path="' + path + '"/></g><text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83C\uDF81<animateMotion dur="' + speed + 's" begin="-' + speed * 0.955 + 's" repeatCount="indefinite" path="' + path + '"/></text><g><g transform="scale(-1 1)"><text font-size="17" text-anchor="middle" dominant-baseline="central">\uD83E\uDD8C</text></g><animateMotion dur="' + speed + 's" begin="-' + speed * 0.07 + 's" repeatCount="indefinite" path="' + path + '"/></g><g><g transform="scale(-1 1)"><text font-size="17" text-anchor="middle" dominant-baseline="central">\uD83E\uDD8C</text></g><animateMotion dur="' + speed + 's" begin="-' + speed * 0.12 + 's" repeatCount="indefinite" path="' + path + '"/></g>' : icon === "sparkle" ? '<text font-size="12" text-anchor="middle" dominant-baseline="central">\u2728<animateMotion dur="' + speed + 's" begin="-' + speed * 0.965 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="10" text-anchor="middle" dominant-baseline="central">\u2728<animateMotion dur="' + speed + 's" begin="-' + speed * 0.5 + 's" repeatCount="indefinite" path="' + path + '"/></text>' : '')
+        ? '<g>' + (icon === "rocket" || icon === "plane" ? '<g transform="rotate(45)">' : '<g>') + '<text font-size="17" text-anchor="middle" dominant-baseline="central" style="filter:drop-shadow(0 0 6px ' + meteorColor + ')">' + (icon === "rocket" ? "\uD83D\uDE80" : icon === "plane" ? "\u2708\uFE0F" : icon === "star" ? "\u2B50" : icon === "ship" ? "\uD83D\uDEA2" : icon === "heart" ? "\u2764\uFE0F" : icon === "fire" ? "\uD83D\uDD25" : icon === "moon" ? "\uD83C\uDF19" : icon === "sun" ? "\u2600\uFE0F" : icon === "crown" ? "\uD83D\uDC51" : icon === "ball" ? "\u26BD" : icon === "butterfly" ? "\uD83E\uDD8B" : icon === "tomjerry" ? "\uD83D\uDC31" : icon === "saturn" ? "\uD83E\uDE90" : icon === "sparkle" ? "\u2728" : (icon === "king" || icon === "kingcrown" || icon === "planets" || icon === "dino" || icon === "moonlight" || icon === "moonstar" || icon === "earth" || icon === "jupiter" || icon === "galaxy" || icon === "stone" || icon === "zigzag" || icon === "torn" || icon === "dogwalk" || icon === "rain" || icon === "spider") ? "" : icon === "santa" ? "\uD83D\uDEF7" : "\uD83D\uDEF0\uFE0F") + '</text></g><animateMotion dur="' + speed + 's" repeatCount="indefinite" rotate="' + (icon === "rocket" || icon === "plane" ? "auto" : "0") + '" path="' + path + '"/></g>' + (icon === "tomjerry" ? '<text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83D\uDC2D<animateMotion dur="' + speed + 's" begin="-' + speed * 0.07 + 's" repeatCount="indefinite" path="' + path + '"/></text>' : icon === "santa" ? '<g><g transform="translate(0 -10)"><text font-size="19" text-anchor="middle" dominant-baseline="central">\uD83C\uDF85</text></g><animateMotion dur="' + speed + 's" repeatCount="indefinite" path="' + path + '"/></g><text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83C\uDF81<animateMotion dur="' + speed + 's" begin="-' + speed * 0.955 + 's" repeatCount="indefinite" path="' + path + '"/></text><g><g transform="scale(-1 1)"><text font-size="17" text-anchor="middle" dominant-baseline="central">\uD83E\uDD8C</text></g><animateMotion dur="' + speed + 's" begin="-' + speed * 0.07 + 's" repeatCount="indefinite" path="' + path + '"/></g><g><g transform="scale(-1 1)"><text font-size="17" text-anchor="middle" dominant-baseline="central">\uD83E\uDD8C</text></g><animateMotion dur="' + speed + 's" begin="-' + speed * 0.12 + 's" repeatCount="indefinite" path="' + path + '"/></g>' : icon === "sparkle" ? '<text font-size="12" text-anchor="middle" dominant-baseline="central">\u2728<animateMotion dur="' + speed + 's" begin="-' + speed * 0.965 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="10" text-anchor="middle" dominant-baseline="central">\u2728<animateMotion dur="' + speed + 's" begin="-' + speed * 0.5 + 's" repeatCount="indefinite" path="' + path + '"/></text>' : '')
         : '<circle r="4" fill="#ffffff" style="filter:drop-shadow(0 0 6px ' + meteorColor + ') drop-shadow(0 0 12px ' + meteorColor + ');animation:prince-meteor-pulse 1s ease-in-out infinite"><animateMotion dur="' + speed + 's" repeatCount="indefinite" path="' + path + '"/></circle>') +
       (icon === "kingcrown" ? '<g><path d="M -15 9 L -17 -7 L -6 1 L 0 -12 L 6 1 L 17 -7 L 15 9 Z" fill="' + crownColor + '" stroke="rgba(0,0,0,.25)" stroke-linejoin="round"/><rect x="-15" y="9" width="30" height="4.5" rx="2" fill="' + crownColor + '"/><circle cx="0" cy="3" r="2.6" fill="#ef4444"/><circle cx="-8" cy="5" r="2" fill="#3b82f6"/><circle cx="8" cy="5" r="2" fill="#22c55e"/><animateMotion dur="' + speed + 's" repeatCount="indefinite" path="' + path + '"/></g>' : '') +
       (icon === "planets" ? '<text font-size="20" text-anchor="middle" dominant-baseline="central">\u2600\uFE0F<animateMotion dur="' + speed + 's" begin="-' + speed * 0 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="19" text-anchor="middle" dominant-baseline="central">\uD83C\uDF0D<animateMotion dur="' + speed + 's" begin="-' + speed * 0.18 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="20" text-anchor="middle" dominant-baseline="central">\uD83E\uDE90<animateMotion dur="' + speed + 's" begin="-' + speed * 0.36 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="16" text-anchor="middle" dominant-baseline="central">\uD83D\uDD34<animateMotion dur="' + speed + 's" begin="-' + speed * 0.54 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="17" text-anchor="middle" dominant-baseline="central">\uD83C\uDF19<animateMotion dur="' + speed + 's" begin="-' + speed * 0.72 + 's" repeatCount="indefinite" path="' + path + '"/></text><text font-size="15" text-anchor="middle" dominant-baseline="central">\u2B50<animateMotion dur="' + speed + 's" begin="-' + speed * 0.88 + 's" repeatCount="indefinite" path="' + path + '"/></text>' : '') +
@@ -195,6 +397,14 @@ function createMeteorButton(options) {
       (icon === "dogwalk" ? '<g><animateMotion dur="' + speed + 's" repeatCount="indefinite" path="' + path + '"/><line x1="14" y1="-2" x2="-14" y2="-4" stroke="#92400e" stroke-width="2"/><circle cx="-14" cy="-4" r="3" fill="none" stroke="#dc2626" stroke-width="2"/><circle cx="22" cy="-14" r="5" fill="#fbbf24"/><line x1="22" y1="-9" x2="20" y2="4" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/><line x1="21" y1="-5" x2="14" y2="-2" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><g><animateTransform attributeName="transform" type="rotate" dur="0.5s" repeatCount="indefinite" values="-22 20 4;22 20 4;-22 20 4"/><line x1="20" y1="4" x2="20" y2="16" stroke="#111827" stroke-width="3.4" stroke-linecap="round"/></g><g><animateTransform attributeName="transform" type="rotate" dur="0.5s" repeatCount="indefinite" values="22 20 4;-22 20 4;22 20 4"/><line x1="20" y1="4" x2="20" y2="16" stroke="#374151" stroke-width="3.4" stroke-linecap="round"/></g>' + (animal ? '<g><animateTransform attributeName="transform" type="translate" dur="0.4s" repeatCount="indefinite" values="0 0;0 -2.5;0 0"/><text x="-24" y="2" font-size="26" text-anchor="middle" dominant-baseline="central">' + animal + '</text><g><animateTransform attributeName="transform" type="rotate" dur="0.4s" repeatCount="indefinite" values="-26 -32 10;26 -32 10;-26 -32 10"/><line x1="-32" y1="10" x2="-32" y2="18" stroke="#374151" stroke-width="3" stroke-linecap="round"/></g><g><animateTransform attributeName="transform" type="rotate" dur="0.4s" repeatCount="indefinite" values="26 -17 10;-26 -17 10;26 -17 10"/><line x1="-17" y1="10" x2="-17" y2="18" stroke="#374151" stroke-width="3" stroke-linecap="round"/></g></g>' : '<ellipse cx="-22" cy="2" rx="13" ry="7" fill="#d97706"/>') + '<circle cx="-11" cy="-4" r="6" fill="#f59e0b"/><path d="M -15 -9 L -12 -15 L -8 -9 Z" fill="#92400e"/><path d="M -34 0 Q -42 -8 -38 -14" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/><g><animateTransform attributeName="transform" type="rotate" dur="0.4s" repeatCount="indefinite" values="-24 -30 7;24 -30 7;-24 -30 7"/><line x1="-30" y1="7" x2="-30" y2="16" stroke="#92400e" stroke-width="3" stroke-linecap="round"/></g><g><animateTransform attributeName="transform" type="rotate" dur="0.4s" repeatCount="indefinite" values="24 -16 7;-24 -16 7;24 -16 7"/><line x1="-16" y1="7" x2="-16" y2="16" stroke="#92400e" stroke-width="3" stroke-linecap="round"/></g></g>' : '') +
       (icon === "dogwalk" ? '<ellipse cx="' + w*0.5 + '" cy="' + h*0.92 + '" rx="' + w*0.46 + '" ry="' + h*0.2 + '" fill="rgba(34,197,94,.55)"/><text x="' + w*0.14 + '" y="' + h*0.52 + '" font-size="22" text-anchor="middle" dominant-baseline="central">\uD83C\uDF33</text><text x="' + w*0.86 + '" y="' + h*0.52 + '" font-size="22" text-anchor="middle" dominant-baseline="central">\uD83C\uDF33</text>' : '') +
       (icon === "rain" ? '<text x="' + w*0.16 + '" y="' + h*0.3 + '" font-size="24" text-anchor="middle" dominant-baseline="central">\u2601\uFE0F<animate attributeName="x" dur="5s" repeatCount="indefinite" values="' + w*0.12 + ';' + w*0.3 + ';' + w*0.12 + '"/></text><text x="' + w*0.84 + '" y="' + h*0.3 + '" font-size="24" text-anchor="middle" dominant-baseline="central">\u2601\uFE0F<animate attributeName="x" dur="5s" repeatCount="indefinite" values="' + w*0.88 + ';' + w*0.7 + ';' + w*0.88 + '"/></text><line x1="' + w*0.465 + '" y1="' + h*0.22399999999999998 + '" x2="' + (w*0.465-3) + '" y2="' + (h*0.22399999999999998+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.22399999999999998 + ';' + (h*0.22399999999999998+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.22399999999999998+11) + ';' + (h*0.22399999999999998+h*0.55+11) + '"/></line><line x1="' + w*0.16 + '" y1="' + h*0.52 + '" x2="' + (w*0.16-3) + '" y2="' + (h*0.52+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.52 + ';' + (h*0.52+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.52+11) + ';' + (h*0.52+h*0.55+11) + '"/></line><line x1="' + w*0.036000000000000004 + '" y1="' + h*0.302 + '" x2="' + (w*0.036000000000000004-3) + '" y2="' + (h*0.302+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.302 + ';' + (h*0.302+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.302+11) + ';' + (h*0.302+h*0.55+11) + '"/></line><line x1="' + w*0.8740000000000001 + '" y1="' + h*0.048 + '" x2="' + (w*0.8740000000000001-3) + '" y2="' + (h*0.048+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.048 + ';' + (h*0.048+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.048+11) + ';' + (h*0.048+h*0.55+11) + '"/></line><line x1="' + w*0.551 + '" y1="' + h*0.37 + '" x2="' + (w*0.551-3) + '" y2="' + (h*0.37+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.37 + ';' + (h*0.37+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.37+11) + ';' + (h*0.37+h*0.55+11) + '"/></line><line x1="' + w*0.068 + '" y1="' + h*0.22699999999999998 + '" x2="' + (w*0.068-3) + '" y2="' + (h*0.22699999999999998+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.22699999999999998 + ';' + (h*0.22699999999999998+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.22699999999999998+11) + ';' + (h*0.22699999999999998+h*0.55+11) + '"/></line><line x1="' + w*0.691 + '" y1="' + h*0.271 + '" x2="' + (w*0.691-3) + '" y2="' + (h*0.271+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.271 + ';' + (h*0.271+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.271+11) + ';' + (h*0.271+h*0.55+11) + '"/></line><line x1="' + w*0.7120000000000001 + '" y1="' + h*0.094 + '" x2="' + (w*0.7120000000000001-3) + '" y2="' + (h*0.094+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.094 + ';' + (h*0.094+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.094+11) + ';' + (h*0.094+h*0.55+11) + '"/></line><line x1="' + w*0.254 + '" y1="' + h*0.067 + '" x2="' + (w*0.254-3) + '" y2="' + (h*0.067+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.067 + ';' + (h*0.067+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.067+11) + ';' + (h*0.067+h*0.55+11) + '"/></line><line x1="' + w*0.506 + '" y1="' + h*0.5539999999999999 + '" x2="' + (w*0.506-3) + '" y2="' + (h*0.5539999999999999+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.5539999999999999 + ';' + (h*0.5539999999999999+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.5539999999999999+11) + ';' + (h*0.5539999999999999+h*0.55+11) + '"/></line><line x1="' + w*0.585 + '" y1="' + h*0.465 + '" x2="' + (w*0.585-3) + '" y2="' + (h*0.465+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.465 + ';' + (h*0.465+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.465+11) + ';' + (h*0.465+h*0.55+11) + '"/></line><line x1="' + w*0.391 + '" y1="' + h*0.44799999999999995 + '" x2="' + (w*0.391-3) + '" y2="' + (h*0.44799999999999995+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.44799999999999995 + ';' + (h*0.44799999999999995+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.44799999999999995+11) + ';' + (h*0.44799999999999995+h*0.55+11) + '"/></line><line x1="' + w*0.126 + '" y1="' + h*0.175 + '" x2="' + (w*0.126-3) + '" y2="' + (h*0.175+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.175 + ';' + (h*0.175+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.175+11) + ';' + (h*0.175+h*0.55+11) + '"/></line><line x1="' + w*0.664 + '" y1="' + h*0.435 + '" x2="' + (w*0.664-3) + '" y2="' + (h*0.435+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.435 + ';' + (h*0.435+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.435+11) + ';' + (h*0.435+h*0.55+11) + '"/></line><line x1="' + w*0.426 + '" y1="' + h*0.053 + '" x2="' + (w*0.426-3) + '" y2="' + (h*0.053+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.053 + ';' + (h*0.053+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.053+11) + ';' + (h*0.053+h*0.55+11) + '"/></line><line x1="' + w*0.281 + '" y1="' + h*0.126 + '" x2="' + (w*0.281-3) + '" y2="' + (h*0.126+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.126 + ';' + (h*0.126+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.126+11) + ';' + (h*0.126+h*0.55+11) + '"/></line><line x1="' + w*0.294 + '" y1="' + h*0.486 + '" x2="' + (w*0.294-3) + '" y2="' + (h*0.486+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.486 + ';' + (h*0.486+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.486+11) + ';' + (h*0.486+h*0.55+11) + '"/></line><line x1="' + w*0.218 + '" y1="' + h*0.532 + '" x2="' + (w*0.218-3) + '" y2="' + (h*0.532+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.532 + ';' + (h*0.532+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.532+11) + ';' + (h*0.532+h*0.55+11) + '"/></line><line x1="' + w*0.857 + '" y1="' + h*0.033 + '" x2="' + (w*0.857-3) + '" y2="' + (h*0.033+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.033 + ';' + (h*0.033+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.033+11) + ';' + (h*0.033+h*0.55+11) + '"/></line><line x1="' + w*0.386 + '" y1="' + h*0.295 + '" x2="' + (w*0.386-3) + '" y2="' + (h*0.295+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.295 + ';' + (h*0.295+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.295+11) + ';' + (h*0.295+h*0.55+11) + '"/></line><line x1="' + w*0.052000000000000005 + '" y1="' + h*0.255 + '" x2="' + (w*0.052000000000000005-3) + '" y2="' + (h*0.255+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.255 + ';' + (h*0.255+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.255+11) + ';' + (h*0.255+h*0.55+11) + '"/></line><line x1="' + w*0.882 + '" y1="' + h*0.067 + '" x2="' + (w*0.882-3) + '" y2="' + (h*0.067+11) + '" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"><animate attributeName="y1" dur="0.7s" repeatCount="indefinite" values="' + h*0.067 + ';' + (h*0.067+h*0.55) + '"/><animate attributeName="y2" dur="0.7s" repeatCount="indefinite" values="' + (h*0.067+11) + ';' + (h*0.067+h*0.55+11) + '"/></line><text x="' + w*0.5 + '" y="' + h*0.42 + '" font-size="26" text-anchor="middle" dominant-baseline="central">\u26A1<animate attributeName="opacity" dur="2.4s" repeatCount="indefinite" values="0;0;1;0;1;0;0"/></text>' : '') +
+      (icon === "spider" ? (function () {
+        var out = innerSpiderWebSvg(w, h, radius, webColor, spiderClipId);
+        out += '<g style="filter:drop-shadow(0 0 4px rgba(255,255,255,.8)) drop-shadow(0 0 6px rgba(239,68,68,.7))">' +
+          '<path d="' + path + '" fill="none" stroke="' + webColor + '" stroke-width="1.7" opacity="0.9"/>' +
+          '<path d="' + orbitPath(w, h, 8) + '" fill="none" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="5 6" opacity="0.75"/>' +
+          '<path d="' + orbitPath(w, h, 15) + '" fill="none" stroke="#fca5a5" stroke-width="0.9" stroke-dasharray="3 7" opacity="0.55"/></g>';
+        return out + walkingSpiderSvg(path, h, speed, spiderColor);
+      })() : '') +
       '</svg>' +
       '<span class="prince-meteor-btn__label"></span>';
     btn.querySelector(".prince-meteor-btn__label").textContent = options.text || "Enroll Now";
@@ -211,14 +421,17 @@ function createMeteorButton(options) {
     }).observe(btn);
   }
   var musicUrl = options.music || options.musicUrl || options.soundUrl || (typeof options.sound === "string" ? options.sound : null);
-  var soundOn = options.sound != null ? !!options.sound : icon === "santa";
-  if ((musicUrl || soundOn) && btn.addEventListener) {
+  var soundOn = options.sound != null ? !!options.sound : icon === "santa" || icon === "spider";
+  if ((musicUrl || soundOn || icon === "spider") && btn.addEventListener) {
     btn.addEventListener("click", function () {
-      if (musicUrl) playMusicUrl(musicUrl, options.loopMusic); else playJingle();
+      if (icon === "spider") shootSpiderWeb(btn, webColor); // jal shoot!
+      if (musicUrl) playMusicUrl(musicUrl, options.loopMusic);
+      else if (soundOn) { if (icon === "spider") playThwip(); else playJingle(); }
     });
   }
   if (options.autoMusic) {
-    if (musicUrl) playMusicUrl(musicUrl, options.loopMusic !== false); else playJingle();
+    if (musicUrl) playMusicUrl(musicUrl, options.loopMusic !== false);
+    else if (icon === "spider") playThwip(); else playJingle();
   }
   return btn;
 }
@@ -322,10 +535,13 @@ function createWaveButton(options) {
 function createKingButton(options) {
   return createMeteorButton(Object.assign({ icon: "king", color: "#16a34a", colorTo: "#22c55e" }, options || {}));
 }
+function createSpiderButton(options) {
+  return createMeteorButton(Object.assign({ icon: "spider", color: "#dc2626", colorTo: "#1d4ed8", meteorColor: "#fca5a5" }, options || {}));
+}
 function createSantaButton(options) {
   return createMeteorButton(Object.assign({ icon: "santa" }, options || {}));
 }
-var PrinceMeteorButtonExports = { createMeteorButton: createMeteorButton, createRocketButton: createRocketButton, createSatelliteButton: createSatelliteButton, createStarButton: createStarButton, createCarButton: createCarButton, createPlaneButton: createPlaneButton, createGunButton: createGunButton, createTrainButton: createTrainButton, createShipButton: createShipButton, createHeartButton: createHeartButton, createFireButton: createFireButton, createMoonButton: createMoonButton, createSunButton: createSunButton, createCrownButton: createCrownButton, createBallButton: createBallButton, createButterflyButton: createButterflyButton, createTomJerryButton: createTomJerryButton, createSparkleButton: createSparkleButton, createSantaButton: createSantaButton, createKingButton: createKingButton, createWaveButton: createWaveButton, createPrinceKingButton: createPrinceKingButton, createPlanetsButton: createPlanetsButton, createDinoButton: createDinoButton, createMoonlightButton: createMoonlightButton, createSaturnButton: createSaturnButton, createMoonStarButton: createMoonStarButton, createEarthButton: createEarthButton, createJupiterButton: createJupiterButton, createGalaxyButton: createGalaxyButton, createStoneButton: createStoneButton, createZigzagButton: createZigzagButton, createTornButton: createTornButton, createDogWalkButton: createDogWalkButton, createRainButton: createRainButton };
+var PrinceMeteorButtonExports = { createMeteorButton: createMeteorButton, createRocketButton: createRocketButton, createSatelliteButton: createSatelliteButton, createStarButton: createStarButton, createCarButton: createCarButton, createPlaneButton: createPlaneButton, createGunButton: createGunButton, createTrainButton: createTrainButton, createShipButton: createShipButton, createHeartButton: createHeartButton, createFireButton: createFireButton, createMoonButton: createMoonButton, createSunButton: createSunButton, createCrownButton: createCrownButton, createBallButton: createBallButton, createButterflyButton: createButterflyButton, createTomJerryButton: createTomJerryButton, createSparkleButton: createSparkleButton, createSantaButton: createSantaButton, createKingButton: createKingButton, createWaveButton: createWaveButton, createPrinceKingButton: createPrinceKingButton, createPlanetsButton: createPlanetsButton, createDinoButton: createDinoButton, createMoonlightButton: createMoonlightButton, createSaturnButton: createSaturnButton, createMoonStarButton: createMoonStarButton, createEarthButton: createEarthButton, createJupiterButton: createJupiterButton, createGalaxyButton: createGalaxyButton, createStoneButton: createStoneButton, createZigzagButton: createZigzagButton, createTornButton: createTornButton, createDogWalkButton: createDogWalkButton, createRainButton: createRainButton, createSpiderButton: createSpiderButton };
 PrinceMeteorButtonExports.default = createMeteorButton;
 if (typeof module !== "undefined" && module.exports) { module.exports = PrinceMeteorButtonExports; }
 if (typeof window !== "undefined") { window.PrinceMeteorButton = PrinceMeteorButtonExports; }

@@ -1,4 +1,4 @@
-# ☄️ prince-meteor-button
+# ☄️ prince-bangladesh
 
 A unique animated button with a **glowing meteor orbiting its border** — the meteor travels around the button's radius with a light trail, like a shooting star circling your call-to-action.
 
@@ -7,13 +7,13 @@ Works with **React**, **Next.js**, **Tailwind CSS** and **plain JavaScript**. Ze
 ## Install
 
 ```bash
-npm install prince-meteor-button
+npm install prince-bangladesh
 ```
 
 ## React / Next.js
 
 ```jsx
-import { PrinceMeteor } from "prince-meteor-button";
+import { PrinceMeteor } from "prince-bangladesh";
 
 export default function Page() {
   return (
@@ -46,21 +46,21 @@ export default function Page() {
 Same button, but **only a rocket orbits the radius** — no meteor dot, no trail:
 
 ```jsx
-import { PrinceRocket } from "prince-meteor-button";
+import { PrinceRocket } from "prince-bangladesh";
 
 <PrinceRocket>Enroll Now</PrinceRocket>
 ```
 
 Or use the `icon` prop on the main button: `<MeteorButton icon="rocket">Enroll Now</MeteorButton>`
 
-Plain JavaScript: `createRocketButton({ text: "Enroll Now" })` from `prince-meteor-button/vanilla`.
+Plain JavaScript: `createRocketButton({ text: "Enroll Now" })` from `prince-bangladesh/vanilla`.
 
 ## 🛰️ Satellite button (third button)
 
 Only a **satellite orbits the radius**:
 
 ```jsx
-import { PrinceSatellite } from "prince-meteor-button";
+import { PrinceSatellite } from "prince-bangladesh";
 
 <PrinceSatellite>Enroll Now</PrinceSatellite>
 ```
@@ -70,7 +70,7 @@ import { PrinceSatellite } from "prince-meteor-button";
 Only a **star orbits the radius**:
 
 ```jsx
-import { PrinceStar } from "prince-meteor-button";
+import { PrinceStar } from "prince-bangladesh";
 
 <PrinceStar>Enroll Now</PrinceStar>
 ```
@@ -80,7 +80,7 @@ import { PrinceStar } from "prince-meteor-button";
 Only a **car drives on top of the radius**. The developer can fully customize the car — `carColor`, `carSize`, `windowColor`, `wheelColor` and `speed`:
 
 ```jsx
-import { PrinceCar } from "prince-meteor-button";
+import { PrinceCar } from "prince-bangladesh";
 
 <PrinceCar
   carColor="#2563eb"
@@ -98,7 +98,7 @@ import { PrinceCar } from "prince-meteor-button";
 Only a **plane flies around the radius**:
 
 ```jsx
-import { PrincePlane } from "prince-meteor-button";
+import { PrincePlane } from "prince-bangladesh";
 
 <PrincePlane>Enroll Now</PrincePlane>
 ```
@@ -153,7 +153,7 @@ Every button (all 19) can orbit in **any direction** the developer chooses — `
 ## Plain JavaScript (no React)
 
 ```js
-const { createMeteorButton } = require("prince-meteor-button/vanilla");
+const { createMeteorButton } = require("prince-bangladesh/vanilla");
 
 const btn = createMeteorButton({
   text: "Enroll Now",
@@ -198,7 +198,7 @@ MIT © Prince — Made in Bangladesh 🇧🇩
 A gun fires, its **bullet orbits the radius** (target is off by default; `showTarget` turns it on):
 
 ```jsx
-import { PrinceGun } from "prince-meteor-button";
+import { PrinceGun } from "prince-bangladesh";
 
 <PrinceGun
   gunColor="#dc2626"
@@ -217,7 +217,7 @@ import { PrinceGun } from "prince-meteor-button";
 A train with two bogies runs around the radius:
 
 ```jsx
-import { PrinceTrain } from "prince-meteor-button";
+import { PrinceTrain } from "prince-bangladesh";
 
 <PrinceTrain>Enroll Now</PrinceTrain>
 ```
@@ -226,7 +226,7 @@ import { PrinceTrain } from "prince-meteor-button";
 ### 9–12. PrinceShip 🚢 · PrinceHeart ❤️ · PrinceFire 🔥 · PrinceMoon 🌙
 
 ```jsx
-import { PrinceShip, PrinceHeart, PrinceFire, PrinceMoon } from "prince-meteor-button";
+import { PrinceShip, PrinceHeart, PrinceFire, PrinceMoon } from "prince-bangladesh";
 
 <PrinceShip>Enroll Now</PrinceShip>
 <PrinceHeart>Enroll Now</PrinceHeart>
@@ -238,7 +238,7 @@ import { PrinceShip, PrinceHeart, PrinceFire, PrinceMoon } from "prince-meteor-b
 ### 13–16. PrinceSun ☀️ · PrinceCrown 👑 · PrinceBall ⚽ · PrinceButterfly 🦋
 
 ```jsx
-import { PrinceSun, PrinceCrown, PrinceBall, PrinceButterfly } from "prince-meteor-button";
+import { PrinceSun, PrinceCrown, PrinceBall, PrinceButterfly } from "prince-bangladesh";
 
 <PrinceSun>Enroll Now</PrinceSun>
 <PrinceCrown>Enroll Now</PrinceCrown>
@@ -252,7 +252,7 @@ import { PrinceSun, PrinceCrown, PrinceBall, PrinceButterfly } from "prince-mete
 Tom chases Jerry around the radius:
 
 ```jsx
-import { PrinceTomJerry } from "prince-meteor-button";
+import { PrinceTomJerry } from "prince-bangladesh";
 
 <PrinceTomJerry>Enroll Now</PrinceTomJerry>
 ```
@@ -263,7 +263,7 @@ import { PrinceTomJerry } from "prince-meteor-button";
 Sparkles twinkle around the radius:
 
 ```jsx
-import { PrinceSparkle } from "prince-meteor-button";
+import { PrinceSparkle } from "prince-bangladesh";
 
 <PrinceSparkle>Enroll Now</PrinceSparkle>
 ```
@@ -284,7 +284,7 @@ Click korle **jingle-bell sound** ashbe 🔔 Developer chaile **nijer music** di
 Note: browser auto music majhe majhe block kore — prothom click er por theke bajbe.
 
 ```jsx
-import { PrinceSanta } from "prince-meteor-button";
+import { PrinceSanta } from "prince-bangladesh";
 
 <PrinceSanta>Enroll Now</PrinceSanta>
 ```
@@ -299,7 +299,7 @@ Radius light keeps changing color and the button wobbles like water 🌊 (no cro
 ```
 
 ```jsx
-import { PrinceWave } from "prince-meteor-button";
+import { PrinceWave } from "prince-bangladesh";
 
 <PrinceWave>Enroll Now</PrinceWave>
 ```
@@ -310,7 +310,7 @@ import { PrinceWave } from "prince-meteor-button";
 Crown (mukut) orbits the radius. Developer can change button color, size, direction and crown color:
 
 ```jsx
-import { PrinceKing } from "prince-meteor-button";
+import { PrinceKing } from "prince-bangladesh";
 
 <PrinceKing crownColor="#f59e0b">Enroll Now</PrinceKing>
 ```
@@ -321,7 +321,7 @@ import { PrinceKing } from "prince-meteor-button";
 Sun, Earth, Saturn, Mars, Moon and star all move around the radius:
 
 ```jsx
-import { PrincePlanets } from "prince-meteor-button";
+import { PrincePlanets } from "prince-bangladesh";
 
 <PrincePlanets>Enroll Now</PrincePlanets>
 ```
@@ -332,7 +332,7 @@ import { PrincePlanets } from "prince-meteor-button";
 Dinosaur egg design inside the button, dinosaur orbits the radius:
 
 ```jsx
-import { PrinceDino } from "prince-meteor-button";
+import { PrinceDino } from "prince-bangladesh";
 
 <PrinceDino>Enroll Now</PrinceDino>
 ```
@@ -343,7 +343,7 @@ import { PrinceDino } from "prince-meteor-button";
 Moon design inside the button (craters), moon + star orbit the radius:
 
 ```jsx
-import { PrinceMoonlight } from "prince-meteor-button";
+import { PrinceMoonlight } from "prince-bangladesh";
 
 <PrinceMoonlight>Enroll Now</PrinceMoonlight>
 ```
@@ -354,7 +354,7 @@ import { PrinceMoonlight } from "prince-meteor-button";
 Saturn-color (golden) button, ring planet orbits. Developer can change color:
 
 ```jsx
-import { PrinceSaturn } from "prince-meteor-button";
+import { PrinceSaturn } from "prince-bangladesh";
 
 <PrinceSaturn>Enroll Now</PrinceSaturn>
 ```
@@ -365,7 +365,7 @@ import { PrinceSaturn } from "prince-meteor-button";
 Moon + stars inside the button — they twinkle, they do not orbit:
 
 ```jsx
-import { PrinceMoonStar } from "prince-meteor-button";
+import { PrinceMoonStar } from "prince-bangladesh";
 
 <PrinceMoonStar>Enroll Now</PrinceMoonStar>
 ```
@@ -376,7 +376,7 @@ import { PrinceMoonStar } from "prince-meteor-button";
 Earth-like button — blue ocean, green continents inside, Earth + Moon orbit:
 
 ```jsx
-import { PrinceEarth } from "prince-meteor-button";
+import { PrinceEarth } from "prince-bangladesh";
 
 <PrinceEarth>Enroll Now</PrinceEarth>
 ```
@@ -387,7 +387,7 @@ import { PrinceEarth } from "prince-meteor-button";
 Jupiter-color button — cream/orange/brown bands + Great Red Spot, satellite light orbits:
 
 ```jsx
-import { PrinceJupiter } from "prince-meteor-button";
+import { PrinceJupiter } from "prince-bangladesh";
 
 <PrinceJupiter>Enroll Now</PrinceJupiter>
 ```
@@ -398,7 +398,7 @@ import { PrinceJupiter } from "prince-meteor-button";
 Galaxy effect inside — purple/pink nebula + stars, star orbits:
 
 ```jsx
-import { PrinceGalaxy } from "prince-meteor-button";
+import { PrinceGalaxy } from "prince-bangladesh";
 
 <PrinceGalaxy>Enroll Now</PrinceGalaxy>
 ```
@@ -412,7 +412,7 @@ Earth alternate designs: `<PrinceEarth design="real" />` (default), `design="cla
 Stone-shaped irregular button with cracks, rock orbits:
 
 ```jsx
-import { PrinceStone } from "prince-meteor-button";
+import { PrinceStone } from "prince-bangladesh";
 
 <PrinceStone>Enroll Now</PrinceStone>
 ```
@@ -428,7 +428,7 @@ Stone smooth: `<PrinceStone design="smooth" />` — broken removed, normal shape
 Zigzag-edge button, lightning orbits:
 
 ```jsx
-import { PrinceZigzag } from "prince-meteor-button";
+import { PrinceZigzag } from "prince-bangladesh";
 
 <PrinceZigzag>Enroll Now</PrinceZigzag>
 ```
@@ -439,7 +439,7 @@ import { PrinceZigzag } from "prince-meteor-button";
 Torn-paper edge button, scissors orbit:
 
 ```jsx
-import { PrinceTorn } from "prince-meteor-button";
+import { PrinceTorn } from "prince-bangladesh";
 
 <PrinceTorn>Enroll Now</PrinceTorn>
 ```
@@ -451,7 +451,7 @@ Torn alter: `<PrinceTorn design="radius" />` — dashed radius line visible, sci
 Man walks holding dog leash around the radius:
 
 ```jsx
-import { PrinceDogWalk } from "prince-meteor-button";
+import { PrinceDogWalk } from "prince-bangladesh";
 
 <PrinceDogWalk>Enroll Now</PrinceDogWalk>
 ```
@@ -464,8 +464,33 @@ Any animal instead of dog: `<PrinceDogWalk animal="🐱" />` (cat, rabbit 🐰, 
 Rain falls inside, lightning flashes:
 
 ```jsx
-import { PrinceRain } from "prince-meteor-button";
+import { PrinceRain } from "prince-bangladesh";
 
 <PrinceRain>Enroll Now</PrinceRain>
 ```
 Rain alternate: `<PrinceRain design="static" />` — clouds stay still.
+
+
+### 35. PrinceSpider 🕷️
+
+Spider-Man effect button — red/blue gradient, a proper radial web inside
+(hub, spokes, sagging concentric arcs, dew-drop dots, blue-to-red glow,
+clipped inside the button), and a premium glossy code-drawn spider
+(red abdomen with highlight/pattern, blue cephalothorax, big shiny eyes,
+fangs, jointed segmented legs),
+and a **code-drawn spider (not the common emoji) walks ON the button
+radius/border, like on a web strand** — glowing web strands run along the
+radius, its 8 legs stepping, face toward travel direction all the way round.
+**Click korle jal (web) shoot hoy + thwip sound baje**
+(synthesized, no audio file needed):
+
+```jsx
+import { PrinceSpider } from "prince-bangladesh";
+
+<PrinceSpider>Enroll Now</PrinceSpider>
+```
+
+Customize: `color` / `colorTo` (red/blue default), `webColor`, `spiderColor`, `textColor`,
+`size`, `direction="left|right"`. Sound off: `<PrinceSpider sound={false} />`
+(web still shoots). Own sound: `music="https://.../thwip.mp3"`.
+Plain JS: `createSpiderButton({ text: "Enroll Now" })`.

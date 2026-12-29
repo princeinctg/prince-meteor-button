@@ -22,7 +22,7 @@
     "README.md",
     "LICENSE"
   ],
-  "homepage": "https://www.npmjs.com/package/prince-meteor-button",
+  "homepage": "https://www.npmjs.com/package/prince-bangladesh",
   "keywords": [
     "button",
     "react",
@@ -38,7 +38,7 @@
   "license": "MIT",
   "main": "src/index.js",
   "module": "src/index.js",
-  "name": "prince-meteor-button",
+  "name": "prince-bangladesh",
   "peerDependencies": {
     "react": ">=16.8.0"
   },
